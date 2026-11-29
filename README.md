@@ -1,0 +1,36 @@
+# 嵌入式工程文档 Skill
+
+用中文撰写、改写、校对和审阅嵌入式工程文档。它把芯片手册、源码、接口定义和实验记录整理成工程师能直接使用的规格、指南与报告，同时保留原有的数值、限制条件和证据出处。
+
+例如，给它一份电机控制算法草稿和离线仿真记录，可以要求它重排推导、画出控制闭环，并列出还需上板测量的指标。给它一份驱动接入指南，也可以只做校对，保留寄存器名、初始化顺序和日志原文。
+
+## 使用
+
+从 [Releases](https://github.com/disnox/embedded-engineering-docs/releases) 下载 `embedded-engineering-docs-<版本>.zip`，解压后将整个 `embedded-engineering-docs/` 文件夹放入所用工具的技能目录。入口为 [SKILL.md](SKILL.md)。
+
+调用时给出原始资料、目标读者和希望得到的文档。下面是一条驱动指南的改写请求。
+
+> 用 embedded-engineering-docs 把这份 UART 驱动草稿改成新同事能照做的接入指南。保留接口名和原始日志，把缓冲区所有权和超时恢复写清楚，交付 Markdown。
+
+覆盖设计规格、集成教程、测试验证、技术参考和应用分析五个家族，共 12 类文档。仓库文档可使用 Markdown、Mermaid 和独立 SVG，单文件评审稿可使用带内联 SVG 的静态 HTML。测试报告和故障分析可引用上游实验编号、固件版本、指标和真实波形。
+
+## 检查 Markdown
+
+在仓库根目录用 Python 运行以下命令，将路径换成实际文档和实验目录。脚本仅使用 Python 标准库。
+
+```sh
+python scripts/lint_embedded_doc.py path/to/guide.md
+python scripts/lint_embedded_doc.py path/to/report.md --evidence-dir path/to/experiment
+```
+
+## 参与改进
+
+遇到风格问题，可以在 [Issues](https://github.com/disnox/embedded-engineering-docs/issues) 贴出可公开的短样例、实际输出和你希望的写法。修改规则时，欢迎在合并请求中用同一份输入展示改前和改后的效果。
+
+在仓库根目录运行已有的回归测试。
+
+```sh
+python -m unittest discover -s tests -v
+```
+
+本项目采用 [MIT 许可证](LICENSE)。
