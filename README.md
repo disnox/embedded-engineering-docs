@@ -8,6 +8,8 @@
 
 从 [Releases](https://github.com/disnox/embedded-engineering-docs/releases) 下载 `embedded-engineering-docs-<版本>.zip`，解压后将整个 `embedded-engineering-docs/` 文件夹放入所用工具的技能目录。入口为 [SKILL.md](SKILL.md)。
 
+撰写新文档时，技能会在初稿完成后做一轮深度润色，保留章节、公式、数据、图表和证据状态，默认只交付终稿。已有稿件可以用“深度润色，保留结构和推导”启动同样的文字整理。
+
 调用时给出原始资料、目标读者和希望得到的文档。下面是一条驱动指南的改写请求。
 
 > 用 embedded-engineering-docs 把这份 UART 驱动草稿改成新同事能照做的接入指南。保留接口名和原始日志，把缓冲区所有权和超时恢复写清楚，交付 Markdown。
