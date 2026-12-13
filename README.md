@@ -6,6 +6,8 @@
 
 ## 使用
 
+收到五个 Skill 的联合复测结果时，按[多轮复测报告](references/trial-report.md)核对数据并生成可追溯的 Markdown 报告。
+
 从 [Releases](https://github.com/disnox/embedded-engineering-docs/releases) 下载 `embedded-engineering-docs-<版本>.zip`，解压后将整个 `embedded-engineering-docs/` 文件夹放入所用工具的技能目录。入口为 [SKILL.md](SKILL.md)。
 
 撰写新文档时，技能会在初稿完成后做一轮深度润色，保留章节、公式、数据、图表和证据状态，默认只交付终稿。已有稿件可以用“深度润色，保留结构和推导”启动同样的文字整理。
