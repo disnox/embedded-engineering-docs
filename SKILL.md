@@ -52,7 +52,9 @@ description: 编写、改写、校对与审阅嵌入式工程文档（需求规�
 - 基础写作、表格美学与排版：`references/core/writing-and-ste.md`（撰写、改写、校对必读）。
 - 去 AI 味与一线工程语感：`references/core/de-ai-and-voice.md`（撰写、改写、审阅必读）。
 - 证据分层与缺口声明：`references/core/evidence-and-layers.md`（涉及平台参数、实测结论或资料缺失时必读）。
-- 结构化实验证据包对接：`references/core/evidence-bundle-contract.md`（输入含 `experiment.yaml` / `triage.json` / `waveforms/` 证据目录时必读）。
+- 收到实验证据包时读 `references/core/evidence-bundle-contract.md`，按需核对元数据、用例结果、结论、分诊和波形。
+- 核对实验后决定是否写报告、增加文档类型或图表、分析代码变更影响时读 `references/extensions.md`。普通文档可独立离线处理。
+- 与测试和调试环节交接实验时，先核对[公共交接摘要](references/interop.md)中的验证层次、结论和观测范围。
 - 项目覆盖模板：`references/core/project-overrides-tpl.md`（仅在需要为项目初始化覆盖配置时读取）。
 - 图示选型与真伪隔离：`references/visuals/diagram-selection.md`（含图任务必读）。
 - 精排版开放画布与高清矢量框图：`references/visuals/editorial-html-and-svg.md`（输出精排版 HTML、整体思维导图或现代架构矢量图时必读）。
@@ -77,7 +79,7 @@ python3 scripts/lint_embedded_doc.py <target.md> --evidence-dir <experiments/EXP
 ```
 
 - 脱机单文件改写暂缺本地图片时，加 `--warn-missing-assets`（或用 `--asset-root <repo_dir>` 指定根目录），严禁为通过校验而删除真实实测图链接。
-- 传入 `--evidence-dir` 时，脚本自动校验 `experiment_id` 与 `firmware_commit` 引用完整性、拦截离线仿真层次越级宣称“实板通过”、核查 `triage.json` 三段覆盖与 `waveforms/` 真实图片引用。
+- 传入 `--evidence-dir` 时，脚本核对已有的实验编号、固件版本、分诊段落和波形引用，拦截把主机或仿真结果写成实板通过的表述。遇到 v1 用例结果时，另核对可选声明和明确写出的用例状态。
 - 退出码为 `1` 表示存在 `error` 级阻断项。修复本模式授权范围内的问题。深度润色遇到受保护原文里的阻断项时，列出位置并明确文档发布门禁未通过。其他模式确需豁免单行时，可使用行末标记 `<!-- doc-lint-disable-line -->`。
 - 批量修复中文段落硬换行（自动保护代码块、表格、列表与图片行）：
 

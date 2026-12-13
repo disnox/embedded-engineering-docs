@@ -20,6 +20,12 @@ import sys
 from pathlib import Path
 from typing import Dict, List, Sequence, Set, Tuple
 
+if __package__:
+    from . import evidence_checks, evidence_io
+else:
+    import evidence_checks
+    import evidence_io
+
 DISABLE_MARKER = "<!-- doc-lint-disable-line -->"
 
 INLINE_CODE_RE = re.compile(r"`([^`\n]*)`")
@@ -287,154 +293,6 @@ def _analyze_mermaid_block(
     return findings
 
 
-
-
-OFFLINE_LEVEL_RE = re.compile(
-    r"\b(OFFLINE|SIL|MIL|SIMULATION|SYNTHETIC|MOCK|SIL_OFFLINE)\b", re.IGNORECASE
-)
-REAL_BOARD_PASS_RE = re.compile(
-    r"(实板(?:验证)?通过|实机(?:验证)?通过|上板(?:验证)?通过|真机(?:验证)?通过)"
-)
-EMPTY_FAULT_OVERCLAIM_RE = re.compile(
-    r"(证明(?:无|零)漏采|确认无任何漏采|证明(?:无|零)故障)"
-)
-PLACEHOLDER_VAL_RE = re.compile(r"^(?:<.*>|待填写.*|待分配.*|TBD|TODO|N/A|none|null|)$", re.IGNORECASE)
-
-
-def _parse_simple_yaml_kv(yaml_path: Path) -> dict[str, str]:
-    """Minimal stdlib-only parser for top-level key: value lines in experiment.yaml."""
-    data: dict[str, str] = {}
-    for raw in yaml_path.read_text(encoding="utf-8").splitlines():
-        line = raw.strip()
-        if not line or line.startswith("#") or raw.startswith((" ", "\t", "-")):
-            continue
-        if ":" not in line:
-            continue
-        key, val = line.split(":", 1)
-        key = key.strip()
-        val = val.split("#", 1)[0].strip()
-        if len(val) >= 2 and ((val[0] == val[-1] == '"') or (val[0] == val[-1] == "'")):
-            val = val[1:-1].strip()
-        data[key] = val
-    return data
-
-
-def _check_evidence_bundle(
-    text: str,
-    evidence_dir: Path,
-    findings: List[Finding],
-) -> None:
-    """Validate Markdown report consistency against a structured experiment evidence directory."""
-    if not evidence_dir.exists() or not evidence_dir.is_dir():
-        findings.append(
-            Finding(
-                "error",
-                "evidence-dir-missing",
-                1,
-                f"指定的实验证据包目录不存在：{evidence_dir}",
-            )
-        )
-        return
-
-    exp_yaml = evidence_dir / "experiment.yaml"
-    if exp_yaml.exists():
-        kv = _parse_simple_yaml_kv(exp_yaml)
-        exp_id = kv.get("experiment_id", "")
-        if exp_id and not PLACEHOLDER_VAL_RE.match(exp_id):
-            if exp_id not in text:
-                findings.append(
-                    Finding(
-                        "error",
-                        "evidence-missing-experiment-id",
-                        1,
-                        f"文档未引用证据包 experiment.yaml 中的实验编号 `{exp_id}`，无法建立追溯链。",
-                    )
-                )
-
-        commit = kv.get("firmware_commit", "")
-        if commit and not PLACEHOLDER_VAL_RE.match(commit):
-            short_commit = commit[:7] if len(commit) >= 7 else commit
-            if commit not in text and short_commit not in text:
-                findings.append(
-                    Finding(
-                        "error",
-                        "evidence-missing-firmware-commit",
-                        1,
-                        f"文档环境锁定区未引用证据包中的固件 Commit `{commit}`。",
-                    )
-                )
-
-        vlevel = kv.get("verification_level", "")
-        if vlevel and OFFLINE_LEVEL_RE.search(vlevel):
-            for idx, line in enumerate(text.splitlines(), 1):
-                if "doc-lint-disable-line" in line:
-                    continue
-                if REAL_BOARD_PASS_RE.search(line):
-                    findings.append(
-                        Finding(
-                            "error",
-                            "evidence-level-escalation",
-                            idx,
-                            f"证据包 verification_level 为离线层次（`{vlevel}`），严禁在正文宣称“实板/实机通过”。",
-                        )
-                    )
-
-        fault_ids = kv.get("fault_episode_ids", "")
-        if fault_ids.replace(" ", "") == "[]":
-            for idx, line in enumerate(text.splitlines(), 1):
-                if "doc-lint-disable-line" in line:
-                    continue
-                if EMPTY_FAULT_OVERCLAIM_RE.search(line):
-                    findings.append(
-                        Finding(
-                            "warning",
-                            "evidence-empty-fault-episode-overclaim",
-                            idx,
-                            "证据包 fault_episode_ids 为空集合，不等同于“证明无漏采或零故障”，建议保留采样覆盖边界。",
-                        )
-                    )
-
-    triage_json = evidence_dir / "triage.json"
-    if triage_json.exists():
-        try:
-            triage = json.loads(triage_json.read_text(encoding="utf-8"))
-        except json.JSONDecodeError:
-            triage = {}
-        if isinstance(triage, dict):
-            missing_parts = []
-            if triage.get("observations") and not re.search(r"(现象观察|observations|客观现象)", text, re.I):
-                missing_parts.append("observations（现象观察）")
-            if triage.get("hypotheses") and not re.search(r"(候选原因|假设|hypotheses|根因)", text, re.I):
-                missing_parts.append("hypotheses（候选原因）")
-            if triage.get("next_checks") and not re.search(r"(下一步排查|排查步骤|next_checks|区分实验)", text, re.I):
-                missing_parts.append("next_checks（下一步排查）")
-            if missing_parts:
-                findings.append(
-                    Finding(
-                        "warning",
-                        "evidence-missing-triage-sections",
-                        1,
-                        "证据包含 triage.json，但文档缺少对应分诊段落：" + "、".join(missing_parts) + "。",
-                    )
-                )
-
-    waveforms_dir = evidence_dir / "waveforms"
-    if waveforms_dir.exists() and waveforms_dir.is_dir():
-        real_imgs = [
-            p for p in waveforms_dir.iterdir()
-            if p.is_file() and p.suffix.lower() in {".png", ".jpg", ".jpeg", ".webp", ".svg"}
-        ]
-        if real_imgs and not re.search(r"!\[[^\]]*\]\([^)]+\)", text):
-            findings.append(
-                Finding(
-                    "warning",
-                    "evidence-unreferenced-waveform",
-                    1,
-                    f"证据包 waveforms/ 目录包含 {len(real_imgs)} 个真实素材，但文档未引用任何实测图片。",
-                )
-            )
-
-
 def lint_markdown(
     text: str,
     doc_path: Path | None = None,
@@ -469,6 +327,7 @@ def lint_markdown(
     section_has_evidence: Dict[int, bool] = {0: False}
     has_baseline_evidence = False
     measured_pass_claims: List[Tuple[int, int]] = []  # (line_no, section_id)
+    report_lines: List[Tuple[int, str]] = []
 
     # Orphan figure tracking
     declared_figures: Dict[int, int] = {}  # fig_num -> caption_line
@@ -553,6 +412,9 @@ def lint_markdown(
             if stripped.endswith("$$"):
                 in_math_block = False
             continue
+
+        if evidence_dir is not None and not line_disabled:
+            report_lines.append((idx, raw_line))
 
         # Track consecutive AI abstract-label bullets
         if not line_disabled and AI_ABSTRACT_LABEL_BULLET_RE.match(raw_line):
@@ -684,7 +546,7 @@ def lint_markdown(
             )
 
         # Record "measured pass" claims for section-scoped verification
-        if MEASURED_PASS_RE.search(protected_stripped):
+        if evidence_checks.asserts(protected_stripped, MEASURED_PASS_RE):
             measured_pass_claims.append((idx, current_section_id))
 
         # Style: AI-flavor phrases
@@ -830,7 +692,11 @@ def lint_markdown(
         )
 
     if evidence_dir is not None:
-        _check_evidence_bundle(text, evidence_dir, findings)
+        if not evidence_dir.is_dir():
+            findings.append(Finding("error", "evidence-dir-missing", 1, f"找不到实验证据包目录 {evidence_dir}。"))
+        else:
+            bundle = evidence_io.read_bundle(evidence_dir)
+            findings.extend(Finding(*issue) for issue in evidence_checks.check_bundle(text, report_lines, bundle))
 
     findings.sort(key=lambda f: (f.line, f.severity, f.rule))
     return findings
@@ -856,7 +722,7 @@ def main(argv: Sequence[str] | None = None) -> int:
         "--evidence-dir",
         type=Path,
         default=None,
-        help="Optional experiment evidence directory (experiment.yaml, triage.json, waveforms/) to validate against.",
+        help="Optional experiment directory (experiment.yaml, triage.json, waveforms/, v1 results.json and claims.json).",
     )
     parser.add_argument(
         "--json", action="store_true", dest="as_json", help="Emit findings as JSON."

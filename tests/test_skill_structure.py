@@ -54,17 +54,19 @@ class TestSkillStructure(unittest.TestCase):
             )
 
     def test_scripts_use_only_stdlib(self) -> None:
-        stdlib = sys.stdlib_module_names
-        for script in (SKILL_ROOT / "scripts").glob("*.py"):
+        scripts = list((SKILL_ROOT / "scripts").glob("*.py"))
+        # Local modules are scanned by this same test, including their imports.
+        allowed = sys.stdlib_module_names | {script.stem for script in scripts}
+        for script in scripts:
             tree = ast.parse(script.read_text(encoding="utf-8"), filename=str(script))
             for node in ast.walk(tree):
                 if isinstance(node, ast.Import):
                     for alias in node.names:
                         top = alias.name.split(".")[0]
-                        self.assertIn(top, stdlib, f"Non-stdlib import {top} in {script.name}")
+                        self.assertIn(top, allowed, f"External import {top} in {script.name}")
                 elif isinstance(node, ast.ImportFrom) and node.module:
                     top = node.module.split(".")[0]
-                    self.assertIn(top, stdlib, f"Non-stdlib import {top} in {script.name}")
+                    self.assertIn(top, allowed, f"External import {top} in {script.name}")
 
 
 if __name__ == "__main__":
