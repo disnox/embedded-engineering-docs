@@ -9,7 +9,7 @@ description: 编写、改写、校对与审阅嵌入式工程文档（需求规�
 
 ## 适用场景
 
-收到 `embedded-trial-v1` 联合实验目录时，用 `scripts/trial_report.py` 核查各轮比较、判据和结论。见[多轮复测报告](references/trial-report.md)。
+收到 `embedded-exp-v2` 实验目录时，用 `scripts/trial_report.py` 核查验证/回归结论并自动生成报告与 `claims.json`。见[多轮复测报告](references/trial-report.md)。
 
 - 撰写（Write）：基于需求、芯片手册、源码头文件、实验证据包或实测记录起草 12 类嵌入式工程文档。初稿完成后默认深度润色，再交付终稿。
 - 改写（Rewrite）：按授权重构草稿，或只对成稿做深度润色。保留技术事实、约束与证据状态。
@@ -73,11 +73,22 @@ description: 编写、改写、校对与审阅嵌入式工程文档（需求规�
 
 ## 双重门禁与脚本用法
 
-在交付 Markdown 文档前，运行零依赖 Python 校验脚本：
+在交付文档前，按需运行零依赖 Python 门禁与文风体检脚本：
 
 ```bash
-python3 scripts/lint_embedded_doc.py <target.md>
+# 1. Markdown 结构、去 AI 味与 v2 证据一致性门禁
 python3 scripts/lint_embedded_doc.py <target.md> --evidence-dir <experiments/EXP-xxx>
+
+# 2. 量化文风体检（先出 A/B/C 分级报告再精准清理，改后运行保真复测）
+python3 scripts/style_checkup.py checkup <target.md>
+python3 scripts/style_checkup.py compare <before.md> <after.md>
+
+# 3. 矢量 SVG 与自包含 HTML 门禁
+python3 scripts/lint_visuals.py <diagram.svg> <report.html>
+
+# 4. 代码头文件变更影响分析与受管章节幂等更新
+python3 scripts/doc_sync.py impact --before <old_src> --after <new_src> --docs <docs_dir>
+python3 scripts/doc_sync.py update-section <target.md> --section summary --content <snippet.md> --in-place
 ```
 
 - 脱机单文件改写暂缺本地图片时，加 `--warn-missing-assets`（或用 `--asset-root <repo_dir>` 指定根目录），严禁为通过校验而删除真实实测图链接。

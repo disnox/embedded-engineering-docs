@@ -48,6 +48,8 @@ def unwrap_markdown(text: str) -> str:
 
     in_fence = False
     fence_char = ""
+    in_math = False
+    in_comment = False
 
     def flush_para() -> None:
         if not para_buf:
@@ -61,7 +63,7 @@ def unwrap_markdown(text: str) -> str:
     for line in lines:
         stripped = line.strip()
         fence_match = re.match(r"^(```+|~~~+)", stripped)
-        if fence_match:
+        if fence_match and not in_math and not in_comment:
             flush_para()
             marker = fence_match.group(1)
             if not in_fence:
@@ -75,6 +77,29 @@ def unwrap_markdown(text: str) -> str:
 
         if in_fence:
             out.append(line)
+            continue
+
+        if stripped.startswith("$$") and not in_comment:
+            flush_para()
+            out.append(line)
+            if stripped == "$$" or stripped.count("$$") == 1:
+                in_math = not in_math
+            continue
+
+        if in_math:
+            out.append(line)
+            continue
+
+        if "<!--" in stripped and "-->" not in stripped:
+            flush_para()
+            in_comment = True
+            out.append(line)
+            continue
+
+        if in_comment:
+            out.append(line)
+            if "-->" in stripped:
+                in_comment = False
             continue
 
         if _is_structural_line(line):

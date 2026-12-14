@@ -43,8 +43,8 @@
 - **严格最多 2 行（最多 1 个 `<br/>`）**：采用“**加粗模块名** + `<br/>` + 简短参数/动作”结构；**严禁出现 3 行文本，严禁把完整代码表达式或长数学公式塞进方框**（例如不要把 `k = (h*a+trunc(NF6))%512` 塞进节点，只写 `正弦查表计算<br/>Float32 乘法`）。
 - **单行宽度红线**：每行不超过 **12–14 个汉字**（或 **24 个半角字符**）。
 - **菱形极简原则**：Mermaid 菱形 `{...}` 面积随字数平方膨胀，**菱形内严禁换行，且不超过 6 个汉字 / 12 个半角字符**（例如写 `{"空桶?"}`、`{"γ ≥ 10?"}`、`{"h ≤ 12?"}`，绝不写 2 行中文长问句）。
-- **六边形慎用**：六边形 `{{...}}` 两端尖角极占宽度，仅允许放 ≤ 6 字的单行短标签（如 `{{"NF[3]"}}`），否则改用圆角矩形。
-- **边标签精简**：箭头文字不超过 **6–8 个汉字**，紧贴求和点 `(("+"))` 的输入边标签不超过 6 个半角字符（如 `|"u6"`、`|"c204"`），避免与小圆节点文字重叠。
+- **六边形慎用**：六边形 `{{...}}` 两端尖角极占宽度，仅允许放 ≤ 6 字的单行短标签（如 `{{"MODE"}}`），否则改用圆角矩形。
+- **边标签精简**：箭头文字不超过 **6–8 个汉字**，紧贴求和点 `(("+"))` 的输入边标签不超过 6 个半角字符（如 `|"u_cmd"`、`|"u_ff"`），避免与小圆节点文字重叠。
 - **双引号保护**：节点文本只要包含 `()`、`:`、`/`、`[]`、`<>`、逗号或 HTML 标签，一律用双引号包裹。
 
 ### 2.2 布局防错乱 7 条细则
@@ -65,16 +65,16 @@
 flowchart TB
     subgraph HOST["主机离线侧"]
         direction LR
-        H1("<b>采集审核</b><br/>Ch 9 / Ch 6") --> H2("<b>共用学习</b><br/>512 桶 + Smooth")
-        H2 --> H3("<b>参数生成</b><br/>NT 表 / NF 正弦")
+        H1("<b>采集审核</b><br/>双通道对齐") --> H2("<b>离线辨识</b><br/>分段滤波")
+        H2 --> H3("<b>参数生成</b><br/>查表 / 谐波")
         H3 --> H4("<b>范围与读回</b><br/>安全下发")
     end
 
     subgraph DRIVE["驱动器实时侧"]
         direction LR
         D1("<b>位置 / 速度环</b><br/>控制器前馈") -->|"u6"| D2(("+"))
-        D4[("<b>电角度</b><br/>Ch 9")] --> D5("<b>补偿引擎</b><br/>NF[3] 切换")
-        D5 -->|"c204"| D2
+        D4[("<b>反馈源</b><br/>传感输入")] --> D5("<b>前馈补偿</b><br/>模式切换")
+        D5 -->|"u_ff"| D2
         D2 -->|"u111"| D3("<b>电流环与电机</b><br/>PWM 执行")
     end
 
@@ -96,7 +96,7 @@ flowchart TB
 ```mermaid
 %%{init: {'theme': 'base', 'themeVariables': {'fontFamily': 'PingFang SC, Microsoft YaHei, sans-serif', 'fontSize': '13px', 'lineColor': '#475569', 'clusterBkg': '#F8FAFC', 'clusterBorder': '#CBD5E1', 'edgeLabelBackground': '#FFFFFF'}, 'flowchart': {'curve': 'basis', 'nodeSpacing': 38, 'rankSpacing': 44, 'padding': 16}}}%%
 flowchart TB
-    IN(["<b>正反向录波</b><br/>Ch 9 / Ch 6"]) --> P1
+    IN(["<b>双向采样</b><br/>基准与反馈"]) --> P1
 
     subgraph PRE["阶段 1：共用预处理"]
         direction LR
@@ -108,15 +108,15 @@ flowchart TB
     subgraph PATH_A["阶段 2A：表式路径"]
         direction TB
         A1("<b>两点合并</b><br/>512 -> 256 项") --> A2("<b>标尺舍入</b><br/>RoundEven 5 位")
-        A2 --> A3[("<b>下发 NT 表</b><br/>Float32 读回")]
+        A2 --> A3[("<b>下发查表</b><br/>Float32 读回")]
     end
 
     subgraph PATH_B["阶段 2B：正弦路径"]
         direction TB
         B1("<b>原版 FFT</b><br/>1..255 阶选频") --> B2{"γ ≥ 10?"}
         B2 -->|"否"| E2(["<b>终止拟合</b><br/>保持原参"])
-        B2 -->|"是"| B3("<b>A33 拟合</b><br/>幅值与相移")
-        B3 --> B4[("<b>范围校验下发</b><br/>NF[5] ∈ 0..12")]
+        B2 -->|"是"| B3("<b>谐波拟合</b><br/>幅值与相移")
+        B3 --> B4[("<b>范围校验下发</b><br/>参数边界核对")]
     end
 
     P3 --> A1
@@ -144,21 +144,21 @@ sequenceDiagram
     participant Alg as 算法模块
     participant Drv as 驱动器
 
-    Exec->>Drv: 备份原参数并写 NF[3] = 0 关闭注入
-    Exec->>Drv: 正反向运动采集 Ch 9 / Ch 6
+    Exec->>Drv: 备份原参数并关闭补偿注入
+    Exec->>Drv: 执行双工况同步采集
     Exec->>Alg: 数据审核后调用 learn_table / learn_sine
     Alg-->>Exec: 返回数值意图、命令文本与范围检查
 
-    opt 学习失败或 NF[5] 越界
+    opt 辨识失败或参数越界
         Exec->>Drv: 保持关闭并恢复原备份（终止流程）
     end
 
-    Exec->>Drv: 逐项写入 NT / NF 并读回核对 Float32
+    Exec->>Drv: 逐项写入参数表并读回核对 Float32
     opt 任意项写入或读回异常
-        Exec->>Drv: 写 NF[3] = 0 并用原命令文本回退
+        Exec->>Drv: 关闭注入并按原参数回退
     end
 
-    Exec->>Drv: 写 NF[3] = 6 或 5 启用补偿并执行 Verify
+    Exec->>Drv: 启用目标补偿模式并执行 Verify
 ```
 
 ### 3.4 状态机（`stateDiagram-v2`）

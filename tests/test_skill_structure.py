@@ -37,8 +37,10 @@ class TestSkillStructure(unittest.TestCase):
 
     def test_all_routed_files_exist(self) -> None:
         text = SKILL_MD.read_text(encoding="utf-8")
-        referenced = re.findall(r"`((?:references|scripts)/[A-Za-z0-9_./-]+)`", text)
-        self.assertGreaterEqual(len(referenced), 13)
+        backtick_refs = re.findall(r"`((?:references|scripts)/[A-Za-z0-9_./-]+)`", text)
+        link_refs = re.findall(r"\]\(((?:references|scripts)/[A-Za-z0-9_./-]+)(?:#[^)]+)?\)", text)
+        referenced = sorted(set(backtick_refs) | set(link_refs))
+        self.assertGreaterEqual(len(referenced), 15)
         for rel in referenced:
             target = SKILL_ROOT / rel
             self.assertTrue(target.exists(), f"Routed file missing: {rel}")
