@@ -25,7 +25,7 @@ import sys
 SKILL_ROOT = Path(__file__).resolve().parent.parent
 TOKENS_PATH = SKILL_ROOT / "assets" / "style_b_tokens.json"
 
-MATH_TOKEN_RE = re.compile(r"([A-Za-z\u0370-\u03ff])_([A-Za-z0-9]+)(\*)?")
+MATH_TOKEN_RE = re.compile(r"([A-Za-z\u0370-\u03ff])_([A-Za-z0-9\u0370-\u03ff]+)(\*)?")
 MERMAID_FENCE_RE = re.compile(r"(```mermaid\s*\n)(.*?)(\n```)", re.S)
 
 
