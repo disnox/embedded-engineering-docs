@@ -16,6 +16,17 @@
     "axis": "#1A1A1A",
     "grid": "#CBD5E1"
   },
+  "waveform_layout": {
+    "style": "pure-ieee-style-b",
+    "frame": "four-sided-closed-0.9pt-inward-ticks",
+    "title_align": "center",
+    "legend_default": "per-panel-centered-frameless",
+    "single_series_legend": false,
+    "shared_legend_optional": true,
+    "wrap_default": "vertical",
+    "gap_rendering": "clean-break-no-shading",
+    "mathtext_fontset": "stix"
+  },
   "themes": {
     "blueprint": {
       "label": "Style B-Blueprint (C++ 工业蓝图默认)",

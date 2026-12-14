@@ -61,7 +61,7 @@
 ### 3.1 双域分层交互架构图（外层 `TB` + 子图内 `LR`，杜绝回边坍塌）
 
 ```mermaid
-%%{init: {'theme': 'base', 'themeVariables': {'fontFamily': 'PingFang SC, Microsoft YaHei, sans-serif', 'fontSize': '13px', 'lineColor': '#475569', 'clusterBkg': '#F8FAFC', 'clusterBorder': '#CBD5E1', 'edgeLabelBackground': '#FFFFFF'}, 'flowchart': {'curve': 'basis', 'nodeSpacing': 40, 'rankSpacing': 48, 'padding': 16}}}%%
+%%{init: {'theme': 'base', 'themeVariables': {'fontFamily': 'Microsoft YaHei, PingFang SC, Segoe UI, sans-serif', 'fontSize': '13px', 'primaryColor': '#FFFFFF', 'primaryTextColor': '#1A1A1A', 'primaryBorderColor': '#374151', 'lineColor': '#475569', 'secondaryColor': '#F1F5F9', 'tertiaryColor': '#FFFFFF', 'clusterBkg': '#F8FAFC', 'clusterBorder': '#94A3B8', 'edgeLabelBackground': '#FFFFFF'}, 'flowchart': {'curve': 'basis', 'nodeSpacing': 40, 'rankSpacing': 48, 'padding': 16}}}%%
 flowchart TB
     subgraph HOST["主机离线侧"]
         direction LR
@@ -72,19 +72,19 @@ flowchart TB
 
     subgraph DRIVE["驱动器实时侧"]
         direction LR
-        D1("<b>位置 / 速度环</b><br/>控制器前馈") -->|"u6"| D2(("+"))
+        D1("<b>位置 / 速度环</b><br/>控制器前馈") -->|"u_ctrl"| D2(("+"))
         D4[("<b>反馈源</b><br/>传感输入")] --> D5("<b>前馈补偿</b><br/>模式切换")
         D5 -->|"u_ff"| D2
-        D2 -->|"u111"| D3("<b>电流环与电机</b><br/>PWM 执行")
+        D2 -->|"u_sum"| D3("<b>电流环与电机</b><br/>PWM 执行")
     end
 
     H4 -->|"写参校验"| D5
     D3 -.->|"录波回传"| H1
 
-    classDef sw fill:#EFF6FF,stroke:#1D4ED8,color:#0F172A,stroke-width:1.5px
-    classDef hw fill:#F0FDFA,stroke:#0F766E,color:#0F172A,stroke-width:1.5px
-    classDef data fill:#F8FAFC,stroke:#475569,color:#0F172A,stroke-width:1.5px
-    classDef node fill:#FFFFFF,stroke:#0F172A,color:#0F172A,stroke-width:1.5px
+    classDef sw fill:#EEF4F8,stroke:#1B4F72,color:#1A1A1A,stroke-width:1.5px
+    classDef hw fill:#FFFFFF,stroke:#374151,color:#1A1A1A,stroke-width:1.15px
+    classDef data fill:#F1F5F9,stroke:#64748B,color:#1A1A1A,stroke-width:1.15px
+    classDef node fill:#FFFFFF,stroke:#1A1A1A,color:#1A1A1A,stroke-width:1.35px
     class H1,H2,H3,H4 sw
     class D1,D3,D5 hw
     class D4 data
@@ -94,15 +94,15 @@ flowchart TB
 ### 3.2 分阶段与平衡双路径算法流水线（短菱形 + 均衡子图）
 
 ```mermaid
-%%{init: {'theme': 'base', 'themeVariables': {'fontFamily': 'PingFang SC, Microsoft YaHei, sans-serif', 'fontSize': '13px', 'lineColor': '#475569', 'clusterBkg': '#F8FAFC', 'clusterBorder': '#CBD5E1', 'edgeLabelBackground': '#FFFFFF'}, 'flowchart': {'curve': 'basis', 'nodeSpacing': 38, 'rankSpacing': 44, 'padding': 16}}}%%
+%%{init: {'theme': 'base', 'themeVariables': {'fontFamily': 'Microsoft YaHei, PingFang SC, Segoe UI, sans-serif', 'fontSize': '13px', 'primaryColor': '#FFFFFF', 'primaryTextColor': '#1A1A1A', 'primaryBorderColor': '#374151', 'lineColor': '#475569', 'secondaryColor': '#F1F5F9', 'tertiaryColor': '#FFFFFF', 'clusterBkg': '#F8FAFC', 'clusterBorder': '#94A3B8', 'edgeLabelBackground': '#FFFFFF'}, 'flowchart': {'curve': 'basis', 'nodeSpacing': 38, 'rankSpacing': 44, 'padding': 16}}}%%
 flowchart TB
     IN(["<b>双向采样</b><br/>基准与反馈"]) --> P1
 
     subgraph PRE["阶段 1：共用预处理"]
         direction LR
-        P1("<b>裁边分桶</b><br/>512 角桶") --> P2{"空桶?"}
-        P2 -->|"锚点不足"| E1(["<b>学习失败</b><br/>保留旧参"])
-        P2 -->|"完整/插值"| P3("<b>半和去 DC</b><br/>原版 Smooth")
+        P1("<b>裁边分桶</b><br/>512 角桶") --> P2{"◆ 空桶?"}
+        P2 -->|"锚点不足"| E1(["<b>× 学习失败</b><br/>保留旧参"])
+        P2 -->|"完整/插值"| P3("<b>半和去 DC</b><br/>平滑滤波")
     end
 
     subgraph PATH_A["阶段 2A：表式路径"]
@@ -113,8 +113,8 @@ flowchart TB
 
     subgraph PATH_B["阶段 2B：正弦路径"]
         direction TB
-        B1("<b>原版 FFT</b><br/>1..255 阶选频") --> B2{"γ ≥ 10?"}
-        B2 -->|"否"| E2(["<b>终止拟合</b><br/>保持原参"])
+        B1("<b>频谱分析</b><br/>1..255 阶选频") --> B2{"◆ γ ≥ 10?"}
+        B2 -->|"否"| E2(["<b>× 终止拟合</b><br/>保持原参"])
         B2 -->|"是"| B3("<b>谐波拟合</b><br/>幅值与相移")
         B3 --> B4[("<b>范围校验下发</b><br/>参数边界核对")]
     end
@@ -122,12 +122,12 @@ flowchart TB
     P3 --> A1
     P3 --> B1
 
-    classDef io fill:#F8FAFC,stroke:#475569,color:#0F172A,stroke-width:1.5px
-    classDef sw fill:#EFF6FF,stroke:#1D4ED8,color:#0F172A,stroke-width:1.5px
-    classDef hw fill:#F0FDFA,stroke:#0F766E,color:#0F172A,stroke-width:1.5px
-    classDef gate fill:#FFFBEB,stroke:#B45309,color:#0F172A,stroke-width:1.5px
-    classDef err fill:#FEF2F2,stroke:#B91C1C,color:#7F1D1D,stroke-width:1.5px
-    class IN,A3,B4 io
+    classDef data fill:#F1F5F9,stroke:#64748B,color:#1A1A1A,stroke-width:1.15px
+    classDef sw fill:#EEF4F8,stroke:#1B4F72,color:#1A1A1A,stroke-width:1.5px
+    classDef hw fill:#FFFFFF,stroke:#374151,color:#1A1A1A,stroke-width:1.15px
+    classDef gate fill:#FFFFFF,stroke:#1B4F72,color:#1A1A1A,stroke-width:1.5px
+    classDef err fill:#FBF2F1,stroke:#B03A2E,color:#922B21,stroke-width:1.5px
+    class IN,A3,B4 data
     class P1,P3,B1,B3 sw
     class A1,A2 hw
     class P2,B2 gate
@@ -137,7 +137,7 @@ flowchart TB
 ### 3.3 扁平化时序图（`sequenceDiagram` + `autonumber`，禁嵌套 `alt`）
 
 ```mermaid
-%%{init: {'theme': 'base', 'themeVariables': {'fontFamily': 'PingFang SC, Microsoft YaHei, sans-serif', 'fontSize': '13px', 'actorBkg': '#EFF6FF', 'actorBorder': '#1D4ED8', 'actorTextColor': '#0F172A', 'signalColor': '#334155', 'noteBkgColor': '#FFFBEB', 'noteBorderColor': '#D97706', 'noteTextColor': '#0F172A'}}}%%
+%%{init: {'theme': 'base', 'themeVariables': {'fontFamily': 'Microsoft YaHei, PingFang SC, Segoe UI, sans-serif', 'fontSize': '13px', 'actorBkg': '#EEF4F8', 'actorBorder': '#1B4F72', 'actorTextColor': '#1A1A1A', 'signalColor': '#374151', 'noteBkgColor': '#F8FAFC', 'noteBorderColor': '#94A3B8', 'noteTextColor': '#1A1A1A'}}}%%
 sequenceDiagram
     autonumber
     participant Exec as 主机执行器
@@ -164,7 +164,7 @@ sequenceDiagram
 ### 3.4 状态机（`stateDiagram-v2`）
 
 ```mermaid
-%%{init: {'theme': 'base', 'themeVariables': {'fontFamily': 'PingFang SC, Microsoft YaHei, sans-serif', 'fontSize': '13px', 'primaryColor': '#EFF6FF', 'primaryBorderColor': '#1D4ED8', 'primaryTextColor': '#0F172A', 'lineColor': '#475569'}}}%%
+%%{init: {'theme': 'base', 'themeVariables': {'fontFamily': 'Microsoft YaHei, PingFang SC, Segoe UI, sans-serif', 'fontSize': '13px', 'primaryColor': '#EEF4F8', 'primaryBorderColor': '#1B4F72', 'primaryTextColor': '#1A1A1A', 'lineColor': '#475569'}}}%%
 stateDiagram-v2
     [*] --> Idle: 上电复位
     Idle --> Running: 初始化完成且使能外设
@@ -179,26 +179,26 @@ stateDiagram-v2
 用于单文件交付场景，确保打开 `.md` 即可直接看到清晰的控制闭环图（使用 `stepAfter` 正交折线 + 独立圆形求和点 + 虚线反馈回路）：
 
 ```mermaid
-%%{init: {'theme': 'base', 'themeVariables': {'fontFamily': 'PingFang SC, Microsoft YaHei, sans-serif', 'fontSize': '13px', 'lineColor': '#475569', 'edgeLabelBackground': '#FFFFFF'}, 'flowchart': {'curve': 'stepAfter', 'nodeSpacing': 42, 'rankSpacing': 48, 'padding': 16}}}%%
+%%{init: {'theme': 'base', 'themeVariables': {'fontFamily': 'Microsoft YaHei, PingFang SC, Segoe UI, sans-serif', 'fontSize': '13px', 'primaryColor': '#FFFFFF', 'primaryTextColor': '#1A1A1A', 'primaryBorderColor': '#374151', 'lineColor': '#475569', 'edgeLabelBackground': '#FFFFFF'}, 'flowchart': {'curve': 'stepAfter', 'nodeSpacing': 42, 'rankSpacing': 48, 'padding': 16}}}%%
 flowchart LR
     REF(["<b>速度参考</b><br/>ω*"]) -->|"+"| SUM1(("+ / -"))
     SUM1 --> CTRL("<b>反馈控制器 C</b><br/>输出: A")
     CTRL -->|"u_c"| SUM2(("+"))
-    COMP(["<b>补偿前馈 c</b><br/>Ch 204"]) -->|"+"| SUM2
+    COMP(["<b>补偿前馈 c</b><br/>前馈注入"]) -->|"+"| SUM2
     SUM2 -->|"u_c + c"| PLANT("<b>被控对象 P</b><br/>输入: A")
     PLANT --> SUM3(("+"))
     DIST(["<b>机械扰动</b><br/>D · τ_d"]) -->|"+"| SUM3
     SUM3 --> OUT(["<b>实际速度</b><br/>ω"])
     OUT -.->|"速度负反馈 (-)"| SUM1
 
-    classDef io fill:#F8FAFC,stroke:#475569,color:#0F172A,stroke-width:1.5px
-    classDef sw fill:#EFF6FF,stroke:#1D4ED8,color:#0F172A,stroke-width:1.5px
-    classDef hw fill:#F0FDFA,stroke:#0F766E,color:#0F172A,stroke-width:1.5px
-    classDef comp fill:#FFFBEB,stroke:#B45309,color:#0F172A,stroke-width:1.5px
-    classDef node fill:#FFFFFF,stroke:#0F172A,color:#0F172A,stroke-width:1.5px
-    class REF,DIST,OUT io
+    classDef data fill:#F1F5F9,stroke:#64748B,color:#1A1A1A,stroke-width:1.15px
+    classDef sw fill:#EEF4F8,stroke:#1B4F72,color:#1A1A1A,stroke-width:1.5px
+    classDef hw fill:#FFFFFF,stroke:#374151,color:#1A1A1A,stroke-width:1.15px
+    classDef gate fill:#FFFFFF,stroke:#1B4F72,color:#1A1A1A,stroke-width:1.5px
+    classDef node fill:#FFFFFF,stroke:#1A1A1A,color:#1A1A1A,stroke-width:1.35px
+    class REF,DIST,OUT data
     class CTRL sw
     class PLANT hw
-    class COMP comp
+    class COMP gate
     class SUM1,SUM2,SUM3 node
 ```

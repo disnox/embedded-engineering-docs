@@ -5,7 +5,7 @@ description: 编写、改写、校对与审阅嵌入式工程文档（需求规�
 
 # embedded-engineering-docs
 
-平台中立的嵌入式工程文档生产与质量治理独立技能。默认支持 Markdown 仓库交付（配合独立 `assets/*.svg` 与精修 Mermaid）以及面向单文件评审汇报的自包含精排版静态 HTML 交付（开放画布 + 内联高清矢量 SVG）；表格遵循单位上提与数值右对齐排版，中文引号默认采用弯引号“”（嵌套用‘’），支持只读对接上游实验证据包（`experiment.yaml`、`metrics.json`、`triage.json`），并在交付前执行零依赖 Python 确定性校验与家族审阅清单双重门禁。
+平台中立的嵌入式工程文档生产与质量治理独立技能。默认支持 Markdown 仓库交付（配合 `Style B-Blueprint` 确定性 `assets/*.svg`、同源配色 Mermaid 与纯 IEEE Style B 实测波形图）以及面向单文件评审汇报的自包含精排版静态 HTML 交付（开放画布 + 内联高清矢量 SVG）；表格遵循单位上提与数值右对齐排版，中文引号默认采用弯引号“”（嵌套用‘’），支持只读对接上游实验证据包（`experiment.yaml`、`metrics.json`、`triage.json`），并在交付前执行零依赖 Python 确定性校验与家族审阅清单双重门禁。
 
 ## 适用场景
 

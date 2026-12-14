@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import json
 from pathlib import Path
+import re
 import sys
 import tempfile
 import unittest
@@ -175,6 +176,32 @@ class RenderDiagramTests(unittest.TestCase):
             self.assertEqual(rc, 0)
             self.assertTrue(out_svg.exists())
             self.assertEqual(lint_visuals.main(["--theme", "blueprint", str(out_svg)]), 0)
+
+    def test_waveform_layout_contract_locked_in_tokens(self):
+        raw = json.loads(rd.TOKENS_PATH.read_text(encoding="utf-8"))
+        wf = raw["waveform_layout"]
+        self.assertEqual(wf["style"], "pure-ieee-style-b")
+        self.assertEqual(wf["title_align"], "center")
+        self.assertEqual(wf["legend_default"], "per-panel-centered-frameless")
+        self.assertFalse(wf["single_series_legend"])
+        self.assertEqual(wf["wrap_default"], "vertical")
+        self.assertEqual(wf["gap_rendering"], "clean-break-no-shading")
+
+    def test_reference_visual_templates_comply_with_blueprint_palette(self):
+        skill_root = Path(__file__).resolve().parents[1]
+        svg_guide = (skill_root / "references" / "visuals" / "svg-precision-guide.md").read_text(encoding="utf-8")
+        svgs = re.findall(r"```xml\s*\n(<svg\b.*?</svg>)\s*\n```", svg_guide, re.S)
+        self.assertGreaterEqual(len(svgs), 2)
+        for idx, svg in enumerate(svgs, 1):
+            issues = lint_visuals.lint_svg_text(svg, label=f"svg-guide#{idx}", theme="blueprint")
+            self.assertEqual(issues, [], f"svg-precision-guide template #{idx} failed blueprint lint: {issues}")
+
+        mermaid_guide = (skill_root / "references" / "visuals" / "mermaid-patterns.md").read_text(encoding="utf-8")
+        m_issues = lint_visuals.lint_markdown_mermaid(mermaid_guide, label="mermaid-patterns.md", theme="blueprint")
+        self.assertEqual(m_issues, [], f"mermaid-patterns.md failed blueprint lint: {m_issues}")
+        for legacy in ("#1D4ED8", "#0F766E", "#EFF6FF", "#F0FDFA", "#FFFBEB"):
+            self.assertNotIn(legacy, mermaid_guide)
+            self.assertNotIn(legacy, svg_guide)
 
 
 if __name__ == "__main__":
