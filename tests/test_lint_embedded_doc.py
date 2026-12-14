@@ -344,11 +344,21 @@ class TestLintEmbeddedDoc(unittest.TestCase):
             ev_dir = Path(tmp) / "EXP-20261128-001"
             (ev_dir / "waveforms").mkdir(parents=True)
             (ev_dir / "waveforms" / "step_resp.png").write_bytes(b"PNG")
-            (ev_dir / "experiment.yaml").write_text(
-                "experiment_id: EXP-20261128-001\n"
-                "firmware_commit: a1b2c3d4e5f6\n"
-                "verification_level: SIL_OFFLINE\n"
-                "fault_episode_ids: []\n",
+            (ev_dir / "experiment.json").write_text(
+                json.dumps(
+                    {
+                        "format": "embedded-exp-v2",
+                        "version": 2,
+                        "experiment_id": "EXP-20261128-001",
+                        "kind": "verification",
+                        "level": "simulation",
+                        "baseline": {"firmware_commit": "a1b2c3d4e5f6"},
+                        "conditions": {},
+                        "remaining_validation": ["实板测试"],
+                        "fault_episode_ids": [],
+                    },
+                    ensure_ascii=False,
+                ),
                 encoding="utf-8",
             )
             (ev_dir / "triage.json").write_text(
