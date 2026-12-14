@@ -2,40 +2,40 @@
 
 本规范提供高可读、克制且跨渲染器（VS Code、Typora、GitHub、Obsidian、Canvas、PDF 导出）一致美观的嵌入式 Mermaid 绘图标准。重点根治“默认紫黄配色丑、巨型菱形撑爆画布、3 行公式塞满方框、LR+子图回边布局坍塌、斜穿直线打架、时序图嵌套 alt 重叠”六类真实渲染痛点。
 
-## 1. 统一工程视觉主题与语义配色
+## 1. 统一 Style B-Blueprint 视觉主题与语义配色
 
-中大型流程图（节点数 >= 6 或包含 `subgraph`）**禁止裸用 Mermaid 默认紫黄配色**。必须在图表顶部声明统一 `base` 工程主题，连线统一使用 `'curve': 'basis'`（柔和绕行，适合多分支流水线）或 `'curve': 'stepAfter'`（正交直角，适合控制闭环与双域架构）——**禁止在多分支/含子图流程中使用 `'curve': 'linear'`**（会产生斜穿节点的锯齿直线）：
+中大型流程图（节点数 >= 6 或包含 `subgraph`）**禁止裸用 Mermaid 默认紫黄配色**。统一与 `assets/style_b_tokens.json`（默认 `blueprint` 主题）及 Style B 波形图保持同源，可用 `python3 scripts/render_diagram.py mermaid-theme --sync <doc.md> --in-place` 自动注入或同步标准 `%%{init}%%` 头部；连线统一使用 `'curve': 'basis'`（多分支流水线）或 `'curve': 'stepAfter'`（正交闭环），**禁止在多分支/含子图流程中使用 `'curve': 'linear'`**。
 
 ```mermaid
 %%{init: {
   'theme': 'base',
   'themeVariables': {
-    'fontFamily': 'PingFang SC, Microsoft YaHei, Segoe UI, sans-serif',
+    'fontFamily': 'Microsoft YaHei, PingFang SC, Segoe UI, sans-serif',
     'fontSize': '13px',
-    'primaryColor': '#F8FAFC',
-    'primaryTextColor': '#0F172A',
-    'primaryBorderColor': '#64748B',
+    'primaryColor': '#FFFFFF',
+    'primaryTextColor': '#1A1A1A',
+    'primaryBorderColor': '#374151',
     'lineColor': '#475569',
     'secondaryColor': '#F1F5F9',
     'tertiaryColor': '#FFFFFF',
     'clusterBkg': '#F8FAFC',
-    'clusterBorder': '#CBD5E1',
+    'clusterBorder': '#94A3B8',
     'edgeLabelBackground': '#FFFFFF'
   },
   'flowchart': { 'curve': 'basis', 'nodeSpacing': 40, 'rankSpacing': 48, 'padding': 16 }
 }}%%
 ```
 
-标准 `classDef` 语义色板（按需引入，单图最多使用 3–4 种强调色，其余节点保持中性灰白，全图描边统一 `1.5px`）：
+标准 `classDef` 蓝图色板（与 Style B 波形图同色系，黑白打印亦清晰区分）：
 
-| 语义角色 | class 名 | 推荐样式（浅底高对比，深浅主题与打印均清晰） | 适用节点 |
+| 语义角色 | class 名 | 推荐样式（Style B-Blueprint 默认） | 适用节点 |
 | :--- | :--- | :--- | :--- |
-| **主机 / 应用 / 软件层** | `sw` | `fill:#EFF6FF,stroke:#1D4ED8,color:#0F172A,stroke-width:1.5px` | 上位机、任务层、核心算法节点 |
-| **驱动 / 实时 / 硬件层** | `hw` | `fill:#F0FDFA,stroke:#0F766E,color:#0F172A,stroke-width:1.5px` | 固件实时环路、外设控制器、DMA、物理执行层 |
-| **数据 / 寄存器 / 表存储** | `data` | `fill:#F8FAFC,stroke:#475569,color:#0F172A,stroke-width:1.5px` | 参数表、缓冲区、采集通道、输入输出 |
-| **分支判断 / 模式开关** | `gate` | `fill:#FFFBEB,stroke:#B45309,color:#0F172A,stroke-width:1.5px` | 资格门禁、阈值判定、模式选择器 |
-| **异常 / 失败 / 禁发终态** | `err` | `fill:#FEF2F2,stroke:#B91C1C,color:#7F1D1D,stroke-width:1.5px` | 学习失败、校验异常、硬件保护锁死 |
-| **求和点 / 信号节点** | `node` | `fill:#FFFFFF,stroke:#0F172A,color:#0F172A,stroke-width:1.5px` | 闭环加减求和节点、分叉汇合点 |
+| **核心主干 / 主控软件** | `sw` / `focus` | `fill:#EEF4F8,stroke:#1B4F72,color:#1A1A1A,stroke-width:1.5px` | 核心控制链路、主任务层、关键算法节点 |
+| **常规模块 / 硬件实时** | `hw` | `fill:#FFFFFF,stroke:#374151,color:#1A1A1A,stroke-width:1.15px` | 固件实时环路、外设驱动、执行模块 |
+| **数据 / 寄存器 / 缓存** | `data` | `fill:#F1F5F9,stroke:#64748B,color:#1A1A1A,stroke-width:1.15px` | 参数表、缓冲区、采集通道、输入输出 |
+| **门禁判断 / 模式开关** | `gate` | `fill:#FFFFFF,stroke:#1B4F72,color:#1A1A1A,stroke-width:1.5px` | 资格门禁、阈值判定、模式选择器（配 `◆` 标记） |
+| **异常 / 保护 / 红线** | `err` | `fill:#FBF2F1,stroke:#B03A2E,color:#922B21,stroke-width:1.5px` | 校验阻断、硬件保护锁死、故障终态（配 `×` 标记） |
+| **求和点 / 信号节点** | `node` | `fill:#FFFFFF,stroke:#1A1A1A,color:#1A1A1A,stroke-width:1.35px` | 闭环加减求和节点、分叉汇合点 |
 
 ## 2. 节点排版、形状语义与 7 条细节打磨铁律
 

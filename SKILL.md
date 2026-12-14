@@ -83,10 +83,14 @@ python3 scripts/lint_embedded_doc.py <target.md> --evidence-dir <experiments/EXP
 python3 scripts/style_checkup.py checkup <target.md>
 python3 scripts/style_checkup.py compare <before.md> <after.md>
 
-# 3. 矢量 SVG 与自包含 HTML 门禁
-python3 scripts/lint_visuals.py <diagram.svg> <report.html>
+# 3. 确定性 Style B-Blueprint 矢量图生成与 Mermaid 主题同步（令牌：assets/style_b_tokens.json）
+python3 scripts/render_diagram.py <mindmap|architecture|pipeline|bitfield|control-loop> <spec.json> --out <assets/diagram.svg>
+python3 scripts/render_diagram.py mermaid-theme --sync <target.md> --in-place
 
-# 4. 代码头文件变更影响分析与受管章节幂等更新
+# 4. 矢量 SVG、自包含 HTML 与 Markdown Mermaid 风格门禁
+python3 scripts/lint_visuals.py --theme blueprint <diagram.svg> <report.html> <target.md>
+
+# 5. 代码头文件变更影响分析与受管章节幂等更新
 python3 scripts/doc_sync.py impact --before <old_src> --after <new_src> --docs <docs_dir>
 python3 scripts/doc_sync.py update-section <target.md> --section summary --content <snippet.md> --in-place
 ```

@@ -17,7 +17,7 @@
 2. **显式 `viewBox` 与无溢出文字**：根元素 `<svg>` 必须设置 `xmlns="http://www.w3.org/2000/svg"`、`viewBox="0 0 W H"` 与 `role="img"`；所有文本与图框之间保留足够内边距，严禁文字压线、截断或重叠。
 3. **正交布线与统一箭头**：信号连线采用横平竖直的 `<path>` / `<line>`，统一通过 `<defs><marker id="arrow">...</marker></defs>` 绘制利落箭头，求和点用半径 14–16 px 的圆并在入口旁标注 `+` / `-`。
 4. **字体与字号**：优先使用通用无衬线与等宽字体栈（`PingFang SC, Microsoft YaHei, sans-serif` / `monospace`），主标题 14–15 px、模块标签 12–13 px、信号标注与位编号不小于 10–11 px。
-5. **克制的工程配色**：与 `mermaid-patterns.md` 保持同色系——主线条深灰黑（`#0F172A` / `#334155`），辅助线浅灰（`#CBD5E1`），关键模块最多使用 2–3 种浅底高对比强调色（钴蓝 `#1D4ED8`/`#EFF6FF`、青绿 `#0F766E`/`#F0FDFA`、警示橙 `#B45309`/`#FFFBEB`）。
+5. **Style B-Blueprint 工程配色与确定性生成**：优先用 `scripts/render_diagram.py` 从 JSON 规范生成（自动对齐 `assets/style_b_tokens.json` 默认蓝图令牌）：主墨 `#1A1A1A` / `#374151`，辅助线 `#CBD5E1`，核心主干深钢蓝 `#1B4F72`（淡底 `#EEF4F8`），安全红线砖红 `#B03A2E`（淡底 `#FBF2F1`），保留位使用 45° 斜灰线填充纹理，数学量采用真实 SVG `<tspan>` 上下标。
 6. **概念声明**：在 SVG 图内角标或 Markdown 图题中明确标注“概念示意图”或“基于已核对平台 X”，绝不伪装成实测示波器截屏。
 
 ## 3. 骨架模板 A：寄存器位域 / 帧结构示意
