@@ -59,6 +59,7 @@ description: 编写、改写、校对与审阅嵌入式工程文档（需求规�
 - 与测试和调试环节交接实验时，先核对[公共交接摘要](references/interop.md)中的验证层次、结论和观测范围。
 - 项目覆盖模板：`references/core/project-overrides-tpl.md`（仅在需要为项目初始化覆盖配置时读取）。
 - 图示选型与真伪隔离：`references/visuals/diagram-selection.md`（含图任务必读）。
+- 用户想看图例或挑选样式时，可直接提供[离线工程图册](assets/atlas.html)。图 21 至图 44 为配套探针工具绘制的模拟波形，仅供选型和排版参考。
 - 比较版本、绘制或审阅热力图、参数扫描图、偏差图、相位图时读[科学数据图](references/visuals/scientific-charts.md)。先判断读者要区分组别、大小、方向还是周期。核对同组色标、缺测、超差与离群点。原始波形保留来源和原图，深度润色、校对和审阅不擅自重绘。
 - 精排版开放画布与高清矢量框图：`references/visuals/editorial-html-and-svg.md`（输出精排版 HTML、整体思维导图或现代架构矢量图时必读）。
 - Mermaid 逻辑框图与视觉范式：`references/visuals/mermaid-patterns.md`（在 Markdown 中绘制基础架构/时序/状态机时读取）。
