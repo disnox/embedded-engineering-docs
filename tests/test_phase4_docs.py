@@ -74,7 +74,7 @@ class Phase4DocsTests(unittest.TestCase):
         self.assertIn("images", checks)
 
     def test_lint_visuals_svg_and_self_contained_html(self):
-        good_svg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 120"><text x="10" y="24" fill="#0F172A" font-size="14">UART DMA</text></svg>'
+        good_svg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 120"><rect width="320" height="120" fill="#FFFFFF"/><text x="10" y="24" fill="#17222A" font-size="14">UART DMA</text></svg>'
         self.assertEqual(lint_visuals.lint_svg_text(good_svg), [])
 
         bad_svg = '<svg xmlns="http://www.w3.org/2000/svg"><script>alert(1)</script><foreignObject/><text font-size="8">tiny</text></svg>'

@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""Deterministic Style B-Blueprint SVG diagram renderer & Mermaid theme synchronizer.
+"""Deterministic engineering SVG diagram renderer & Mermaid theme synchronizer.
 
 Zero external dependencies (pure Python stdlib).
-Visual tokens are loaded from assets/style_b_tokens.json (default theme: 'blueprint' / C++).
+Visual tokens are loaded from assets/publication.json.
 
 Subcommands:
   mindmap       Render horizontal numbered mindmap SVG from JSON spec
@@ -23,18 +23,15 @@ import re
 import sys
 
 SKILL_ROOT = Path(__file__).resolve().parent.parent
-TOKENS_PATH = SKILL_ROOT / "assets" / "style_b_tokens.json"
+TOKENS_PATH = SKILL_ROOT / "assets" / "publication.json"
 
 MATH_TOKEN_RE = re.compile(r"([A-Za-z\u0370-\u03ff])_([A-Za-z0-9\u0370-\u03ff]+)(\*)?")
 MERMAID_FENCE_RE = re.compile(r"(```mermaid\s*\n)(.*?)(\n```)", re.S)
 
 
-def load_tokens(theme_name: str | None = None) -> tuple[dict, dict]:
+def load_tokens() -> tuple[dict, dict]:
     raw = json.loads(TOKENS_PATH.read_text(encoding="utf-8"))
-    chosen = theme_name or raw["default_theme"]
-    if chosen not in raw["themes"]:
-        raise ValueError(f"unknown theme {chosen!r}; choose from {sorted(raw['themes'])}")
-    return raw["fonts"], raw["themes"][chosen]
+    return raw["fonts"], raw
 
 
 def estimate_text_px(text: str, font_size: float = 12.0) -> float:
@@ -84,15 +81,15 @@ def _svg_defs(theme: dict, pid: str = "sb") -> str:
       <path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="{theme['roles']['alert']['stroke']}"/>
     </marker>
     <pattern id="{pid}_hatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
-      <rect width="7" height="7" fill="#F8FAFC"/>
-      <line x1="0" y1="0" x2="0" y2="7" stroke="#CBD5E1" stroke-width="1.2"/>
+      <rect width="7" height="7" fill="#F1F4F5"/>
+      <line x1="0" y1="0" x2="0" y2="7" stroke="#CBD5D8" stroke-width="1.2"/>
     </pattern>
   </defs>"""
 
 
 def _svg_header(title: str, subtitle: str, width: float, fonts: dict, theme: dict) -> tuple[str, float]:
-    if not title and not subtitle:
-        return "", 16.0
+    if not subtitle:
+        return f"  <title>{escape(title)}</title>" if title else "", 16.0
     parts = []
     y = 28.0
     if title:
@@ -120,35 +117,38 @@ def _draw_box(
     fonts: dict,
     theme: dict,
     *,
-    rx_override: float | None = None,
     badge: str = "",
     math_sub: bool = False,
+    boundary: bool = True,
 ) -> str:
     r = theme["roles"].get(role, theme["roles"]["regular"])
-    rx = theme["rx"] if rx_override is None else rx_override
     sw = theme["stroke_focus_w"] if role in ("primary", "gate", "alert") else theme["stroke_w"]
-    out = [
-        f'  <rect x="{x:g}" y="{y:g}" width="{w:g}" height="{h:g}" rx="{rx:g}" fill="{r["fill"]}" stroke="{r["stroke"]}" stroke-width="{sw:g}"/>'
-    ]
+    ink = theme["ink"]
+    fill = theme["bg"]
+    if role in ("primary", "alert"):
+        ink = r["stroke"]
+    out = []
+    if boundary:
+        out.append(f'  <rect x="{x:g}" y="{y:g}" width="{w:g}" height="{h:g}" fill="{fill}" stroke="{r["stroke"]}" stroke-width="{sw:g}"/>')
     cx = x + w / 2
     t_str = f"{badge} {title}".strip() if badge else title
     if sub:
         sub_svg = format_math_tspans(sub, 10.0) if math_sub else escape(sub)
         out.append(
-            f'  <text x="{cx:g}" y="{y + h * 0.43:g}" text-anchor="middle" font-family="{fonts["sans"]}" font-size="12.5" font-weight="700" fill="{theme["ink"]}">{escape(t_str)}</text>'
+            f'  <text x="{cx:g}" y="{y + h * 0.43:g}" text-anchor="middle" font-family="{fonts["sans"]}" font-size="12.5" font-weight="700" fill="{ink}">{escape(t_str)}</text>'
         )
         out.append(
             f'  <text x="{cx:g}" y="{y + h * 0.77:g}" text-anchor="middle" font-family="{fonts["mono"]}" font-size="10.8" fill="{r["sub"]}">{sub_svg}</text>'
         )
     else:
         out.append(
-            f'  <text x="{cx:g}" y="{y + h * 0.57:g}" text-anchor="middle" font-family="{fonts["sans"]}" font-size="12.5" font-weight="700" fill="{theme["ink"]}">{escape(t_str)}</text>'
+            f'  <text x="{cx:g}" y="{y + h * 0.57:g}" text-anchor="middle" font-family="{fonts["sans"]}" font-size="12.5" font-weight="700" fill="{ink}">{escape(t_str)}</text>'
         )
     return "\n".join(out)
 
 
-def render_mindmap(spec: dict, theme_name: str | None = None) -> str:
-    fonts, theme = load_tokens(theme_name)
+def render_mindmap(spec: dict) -> str:
+    fonts, theme = load_tokens()
     root = spec.get("root") or {}
     root_title = str(root.get("title", spec.get("title", "System")))
     root_sub = str(root.get("sub", ""))
@@ -168,7 +168,8 @@ def render_mindmap(spec: dict, theme_name: str | None = None) -> str:
     x_root = 26.0
     x_branch = x_root + rw + 54.0
     x_leaf = x_branch + bw + 54.0
-    width = max(680.0, round(x_leaf + max_leaf_w + 46.0))
+    id_width = max(estimate_text_px(str(b.get("id", "00")), 11) for b in branches)
+    width = max(680.0, round(x_leaf + max_leaf_w + id_width + 50.0))
 
     header_svg, top_y = _svg_header(str(spec.get("title", "")), str(spec.get("subtitle", "")), width, fonts, theme)
 
@@ -200,8 +201,9 @@ def render_mindmap(spec: dict, theme_name: str | None = None) -> str:
         _svg_defs(theme, "mm"),
         f'  <rect width="{width:g}" height="{height:g}" fill="{theme["bg"]}"/>',
         header_svg,
-        f'  <rect x="{x_root:g}" y="{y_root:g}" width="{rw:g}" height="{rh:g}" rx="3" fill="{theme["root_fill"]}"/>',
     ]
+    trunk = x_root + rw + 26
+    parts.append(f'  <path d="M{x_root+rw:g} {root_cy:g} H{trunk:g} M{trunk:g} {branch_centers[0]:g} V{branch_centers[-1]:g}" fill="none" stroke="{theme["ink"]}"/>')
     if root_sub:
         parts.append(
             f'  <text x="{x_root + rw/2:g}" y="{y_root + 23:g}" text-anchor="middle" font-family="{fonts["sans"]}" font-size="12.8" font-weight="700" fill="{theme["root_text"]}">{escape(root_title)}</text>'
@@ -220,41 +222,24 @@ def render_mindmap(spec: dict, theme_name: str | None = None) -> str:
         role = str(b.get("role", "primary" if is_focal else "regular"))
         r = theme["roles"].get(role, theme["roles"]["regular"])
         stroke = r["stroke"]
-        fill = r["fill"]
-        sw = theme["stroke_focus_w"] if is_focal or role in ("primary", "alert") else theme["stroke_w"]
-        mx = (x_root + rw + x_branch) / 2.0
-        parts.append(
-            f'  <path d="M {x_root + rw:g} {root_cy:g} C {mx:g} {root_cy:g}, {mx:g} {cy:g}, {x_branch:g} {cy:g}" fill="none" stroke="{stroke}" stroke-width="{1.5 if is_focal else 1.2:g}"/>'
-        )
-        by = cy - bh / 2.0
-        parts.append(
-            f'  <rect x="{x_branch:g}" y="{by:g}" width="{bw:g}" height="{bh:g}" rx="{theme["rx"]:g}" fill="{fill}" stroke="{stroke}" stroke-width="{sw:g}"/>'
-        )
-        parts.append(
-            f'  <rect x="{x_branch + 5:g}" y="{by + 6:g}" width="24" height="22" rx="1.5" fill="{stroke}" fill-opacity="0.12"/>'
-        )
-        parts.append(
-            f'  <text x="{x_branch + 17:g}" y="{cy + 4:g}" text-anchor="middle" font-family="{fonts["mono"]}" font-size="10.2" font-weight="700" fill="{stroke}">{escape(num)}</text>'
-        )
-        parts.append(
-            f'  <text x="{x_branch + 37:g}" y="{cy + 4.5:g}" font-family="{fonts["sans"]}" font-size="12" font-weight="700" fill="{theme["ink"]}">{escape(str(b["label"]))}</text>'
-        )
-        for leaf, ly in zip(b.get("leaves") or [], lys):
-            pmx = (x_branch + bw + x_leaf) / 2.0
-            parts.append(
-                f'  <path d="M {x_branch + bw:g} {cy:g} C {pmx:g} {cy:g}, {pmx:g} {ly:g}, {x_leaf:g} {ly:g}" fill="none" stroke="{theme["line_dash"]}" stroke-width="1.0"/>'
-            )
-            parts.append(f'  <rect x="{x_leaf - 2.2:g}" y="{ly - 2.2:g}" width="4.4" height="4.4" rx="1" fill="{stroke}"/>')
-            parts.append(
-                f'  <text x="{x_leaf + 10:g}" y="{ly + 4:g}" font-family="{fonts["sans"]}" font-size="11.8" fill="{theme["ink_sub"]}">{escape(str(leaf))}</text>'
-            )
+        parts.append(f'  <path d="M{trunk:g} {cy:g} H{x_branch:g}" stroke="{theme["line_dash"]}"/>')
+        parts.append(f'  <circle cx="{trunk:g}" cy="{cy:g}" r="2.6" fill="{theme["ink"]}"/>')
+        parts.append(f'  <text x="{x_branch+12:g}" y="{cy+4.5:g}" font-family="{fonts["sans"]}" font-size="13" font-weight="600" fill="{stroke}">{escape(str(b["label"]))}</text>')
+        parts.append(f'  <text x="{width-14:g}" y="{cy+4:g}" text-anchor="end" font-family="{fonts["mono"]}" font-size="11" fill="{theme["ink_sub"]}">{escape(num)}</text>')
+        if lys:
+            fork = x_leaf - 26
+            parts.append(f'  <path d="M{x_branch+bw:g} {cy:g} H{fork:g} M{fork:g} {lys[0]:g} V{lys[-1]:g}" stroke="{theme["band_border"]}" fill="none"/>')
+            for leaf, ly in zip(b["leaves"], lys):
+                parts.append(f'  <path d="M{fork:g} {ly:g} H{x_leaf:g}" stroke="{theme["band_border"]}"/>')
+                parts.append(f'  <circle cx="{x_leaf:g}" cy="{ly:g}" r="2.1" fill="{stroke}"/>')
+                parts.append(f'  <text x="{x_leaf+10:g}" y="{ly+4:g}" font-family="{fonts["sans"]}" font-size="11.8" fill="{theme["ink"]}">{escape(str(leaf))}</text>')
 
     parts.append("</svg>")
     return "\n".join(p for p in parts if p) + "\n"
 
 
-def render_architecture(spec: dict, theme_name: str | None = None) -> str:
-    fonts, theme = load_tokens(theme_name)
+def render_architecture(spec: dict) -> str:
+    fonts, theme = load_tokens()
     layers = spec.get("layers") or []
     if not layers:
         raise ValueError("architecture requires at least one layer")
@@ -295,13 +280,8 @@ def render_architecture(spec: dict, theme_name: str | None = None) -> str:
     for li, layer in enumerate(layers):
         by = top_y + 6.0 + li * (band_h + band_gap)
         badge = str(layer.get("badge", f"L{li + 1}"))
-        parts.append(
-            f'  <rect x="{pad_x:g}" y="{by:g}" width="{band_w:g}" height="{band_h:g}" rx="{theme["rx"]:g}" fill="{theme["band_bg"]}" stroke="{theme["band_border"]}" stroke-width="0.9" stroke-dasharray="4 3"/>'
-        )
         bw_badge = max(66.0, estimate_text_px(badge, 10.2) + 18.0)
-        parts.append(
-            f'  <rect x="{pad_x + 8:g}" y="{by - 8:g}" width="{bw_badge:g}" height="16" rx="1.5" fill="#FFFFFF" stroke="{theme["band_border"]}" stroke-width="0.8"/>'
-        )
+        parts.append(f'  <path d="M{pad_x+bw_badge+16:g} {by:g} H{width-pad_x:g}" stroke="{theme["panel_border"]}"/>')
         parts.append(
             f'  <text x="{pad_x + 8 + bw_badge/2:g}" y="{by + 3.5:g}" text-anchor="middle" font-family="{fonts["mono"]}" font-size="10" font-weight="700" fill="{theme["ink_sub"]}">{escape(badge)}</text>'
         )
@@ -313,9 +293,10 @@ def render_architecture(spec: dict, theme_name: str | None = None) -> str:
         for ni, nd in enumerate(nodes):
             nx = start_x + ni * (max_node_w + col_gap)
             role = str(nd.get("role", "regular"))
-            nbadge = str(nd.get("badge", "×" if role == "alert" else ""))
+            nbadge = str(nd.get("badge", ""))
             parts.append(
-                _draw_box(nx, ny, max_node_w, node_h, str(nd["title"]), str(nd.get("sub", "")), role, fonts, theme, badge=nbadge)
+                _draw_box(nx, ny, max_node_w, node_h, str(nd["title"]), str(nd.get("sub", "")), role, fonts, theme,
+                          badge=nbadge, boundary=False)
             )
             node_geom[str(nd["id"])] = (nx, ny, max_node_w, node_h, li)
 
@@ -368,9 +349,10 @@ def render_architecture(spec: dict, theme_name: str | None = None) -> str:
             if label:
                 lx = (cx1 + cx2) / 2.0
                 pw = max(56.0, estimate_text_px(label, 10.2) + 16.0)
-                parts.append(
-                    f'  <rect x="{lx - pw/2:g}" y="{gap_y - 8.5:g}" width="{pw:g}" height="17" rx="8.5" fill="#FFFFFF" stroke="{theme["panel_border"]}" stroke-width="0.8"/>'
-                )
+                lx += pw / 2 if lx + pw < width else -pw / 2
+                if abs(cx1 - cx2) >= 1:
+                    lx = (cx1 + cx2) / 2
+                    gap_y -= 11
                 parts.append(
                     f'  <text x="{lx:g}" y="{gap_y + 3.5:g}" text-anchor="middle" font-family="{fonts["sans"]}" font-size="10.2" fill="{theme["ink_sub"]}">{escape(label)}</text>'
                 )
@@ -379,8 +361,8 @@ def render_architecture(spec: dict, theme_name: str | None = None) -> str:
     return "\n".join(p for p in parts if p) + "\n"
 
 
-def render_pipeline(spec: dict, theme_name: str | None = None) -> str:
-    fonts, theme = load_tokens(theme_name)
+def render_pipeline(spec: dict) -> str:
+    fonts, theme = load_tokens()
     steps = spec.get("steps") or []
     if not steps:
         raise ValueError("pipeline requires at least one step")
@@ -401,7 +383,10 @@ def render_pipeline(spec: dict, theme_name: str | None = None) -> str:
     header_svg, top_y = _svg_header(str(spec.get("title", "")), str(spec.get("subtitle", "")), width, fonts, theme)
     row_y = top_y + 18.0
     row_h = 50.0
+    loop_offset = 122.0 if has_reject else 74.0
     height = round(row_y + row_h + (122.0 if (has_reject or has_loops) else 32.0))
+    if has_loops:
+        height = round(row_y + row_h + loop_offset + 26 * len(spec["loops"]))
 
     parts = [
         f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {width:g} {height:g}" role="img" aria-label="{escape(str(spec.get("title", "Pipeline")))}">',
@@ -415,20 +400,16 @@ def render_pipeline(spec: dict, theme_name: str | None = None) -> str:
     for i, (st, w) in enumerate(zip(steps, step_ws)):
         is_gate = bool(st.get("gate", st.get("role") == "gate"))
         role = str(st.get("role", "gate" if is_gate else "regular"))
-        badge = str(st.get("badge", "◆" if is_gate else ("×" if role == "alert" else "")))
-        h = 46.0 if is_gate else row_h
-        y = row_y + (row_h - h) / 2.0
-        parts.append(
-            _draw_box(
-                cur_x, y, w, h, str(st["title"]), str(st.get("sub", "")), role, fonts, theme,
-                rx_override=theme["pill_rx"] if is_gate else None, badge=badge
-            )
-        )
+        cx, cy = cur_x + w / 2, row_y + row_h / 2
+        parts.append(_draw_box(cur_x, cy - 48, w, 40, str(st["title"]), str(st.get("sub", "")),
+                               role, fonts, theme, badge=str(st.get("badge", "")), boundary=False))
+        parts.append(f'  <circle cx="{cx:g}" cy="{cy:g}" r="5" fill="#FFFFFF" stroke="{theme["roles"]["gate" if is_gate else "regular"]["stroke"]}" stroke-width="1.5"/>')
+        y, h = cy - 5, 10
         geom[str(st["id"])] = (cur_x, y, w, h)
 
         if i < len(steps) - 1:
             g = gaps[i]
-            x1, x2 = cur_x + w, cur_x + w + g - 2.0
+            x1, x2 = cur_x + w / 2 + 5, cur_x + w + g + step_ws[i+1] / 2 - 6
             ym = row_y + row_h / 2.0
             focus = role in ("primary", "gate")
             col = theme["line_focus"] if focus else theme["line"]
@@ -439,7 +420,7 @@ def render_pipeline(spec: dict, theme_name: str | None = None) -> str:
             plab = str(st.get("pass_label", ""))
             if plab:
                 parts.append(
-                    f'  <text x="{(x1 + x2)/2:g}" y="{ym - 8:g}" text-anchor="middle" font-family="{fonts["sans"]}" font-size="10.2" font-weight="700" fill="{theme["line_focus"]}">{escape(plab)}</text>'
+                    f'  <text x="{cur_x+w+g/2:g}" y="{ym - 8:g}" text-anchor="middle" font-family="{fonts["sans"]}" font-size="10.2" font-weight="700" fill="{theme["line_focus"]}">{escape(plab)}</text>'
                 )
 
         rej = st.get("reject")
@@ -457,7 +438,8 @@ def render_pipeline(spec: dict, theme_name: str | None = None) -> str:
                     f'  <text x="{cx + 8:g}" y="{y + h + (ry_box - (y + h))/2 + 3:g}" font-family="{fonts["sans"]}" font-size="10.2" font-weight="700" fill="{theme["roles"]["alert"]["stroke"]}">{escape(rlab)}</text>'
                 )
             parts.append(
-                _draw_box(rx_box, ry_box, rw, 46.0, str(rej["title"]), str(rej.get("sub", "")), "alert", fonts, theme, badge="×")
+                _draw_box(rx_box, ry_box, rw, 46.0, str(rej["title"]), str(rej.get("sub", "")), "alert", fonts, theme,
+                          boundary=False)
             )
 
         cur_x += w + (gaps[i] if i < len(gaps) else 0.0)
@@ -471,17 +453,14 @@ def render_pipeline(spec: dict, theme_name: str | None = None) -> str:
         sy = src[1] + src[3]
         dx = dst[0] + dst[2] / 2.0
         dy = dst[1] + dst[3]
-        loop_y = row_y + row_h + 74.0 + li * 26.0
+        loop_y = row_y + row_h + loop_offset + li * 26.0
         parts.append(
             f'  <path d="M {sx:g} {sy:g} L {sx:g} {loop_y:g} L {dx:g} {loop_y:g} L {dx:g} {dy + 2:g}" fill="none" stroke="{theme["line_dash"]}" stroke-width="1.2" stroke-dasharray="5 4" marker-end="url(#pl_arr)"/>'
         )
         llab = str(lp.get("label", ""))
         if llab:
-            lw = max(84.0, estimate_text_px(llab, 10.2) + 18.0)
             lx = (sx + dx) / 2.0
-            parts.append(
-                f'  <rect x="{lx - lw/2:g}" y="{loop_y - 10:g}" width="{lw:g}" height="20" rx="10" fill="#FFFFFF" stroke="{theme["panel_border"]}" stroke-width="0.8"/>'
-            )
+            loop_y += 13
             parts.append(
                 f'  <text x="{lx:g}" y="{loop_y + 3.5:g}" text-anchor="middle" font-family="{fonts["sans"]}" font-size="10.2" fill="{theme["ink_sub"]}">{escape(llab)}</text>'
             )
@@ -490,8 +469,8 @@ def render_pipeline(spec: dict, theme_name: str | None = None) -> str:
     return "\n".join(p for p in parts if p) + "\n"
 
 
-def render_bitfield(spec: dict, theme_name: str | None = None) -> str:
-    fonts, theme = load_tokens(theme_name)
+def render_bitfield(spec: dict) -> str:
+    fonts, theme = load_tokens()
     total_bits = int(spec.get("bits", 32))
     fields = spec.get("fields") or []
     if total_bits <= 0 or not fields:
@@ -531,7 +510,7 @@ def render_bitfield(spec: dict, theme_name: str | None = None) -> str:
         x_left = x0 + (total_bits - 1 - msb) * bw
         x_right = x0 + (total_bits - lsb) * bw
         parts.append(
-            f'  <line x1="{x_left:.1f}" y1="{y_box - 17:g}" x2="{x_left:.1f}" y2="{y_box:g}" stroke="#CBD5E1" stroke-width="0.8"/>'
+            f'  <line x1="{x_left:.1f}" y1="{y_box - 17:g}" x2="{x_left:.1f}" y2="{y_box:g}" stroke="#CBD5D8" stroke-width="0.8"/>'
         )
         parts.append(
             f'  <text x="{x_left + 3.5:.1f}" y="{y_box - 6:g}" font-family="{fonts["mono"]}" font-size="10" fill="{theme["ink_muted"]}">{msb}</text>'
@@ -541,7 +520,7 @@ def render_bitfield(spec: dict, theme_name: str | None = None) -> str:
                 f'  <text x="{x_right - 3.5:.1f}" y="{y_box - 6:g}" text-anchor="end" font-family="{fonts["mono"]}" font-size="10" fill="{theme["ink_muted"]}">{lsb}</text>'
             )
     parts.append(
-        f'  <line x1="{x0 + total_w:.1f}" y1="{y_box - 17:g}" x2="{x0 + total_w:.1f}" y2="{y_box:g}" stroke="#CBD5E1" stroke-width="0.8"/>'
+        f'  <line x1="{x0 + total_w:.1f}" y1="{y_box - 17:g}" x2="{x0 + total_w:.1f}" y2="{y_box:g}" stroke="#CBD5D8" stroke-width="0.8"/>'
     )
 
     for f in fields:
@@ -552,13 +531,13 @@ def render_bitfield(spec: dict, theme_name: str | None = None) -> str:
         x_left = x0 + (total_bits - 1 - msb) * bw
         w = (msb - lsb + 1) * bw
         if role == "reserved":
-            stroke, fill, sub_col, sw = "#94A3B8", "url(#bf_hatch)", "#64748B", 1.05
+            stroke, fill, sub_col, sw = "#9CABB0", "url(#bf_hatch)", "#4E6069", 1.05
         else:
             r = theme["roles"].get(role, theme["roles"]["regular"])
             stroke, fill, sub_col = r["stroke"], r["fill"], r["sub"]
             sw = theme["stroke_focus_w"] if role in ("primary", "alert") else theme["stroke_w"]
         parts.append(
-            f'  <rect x="{x_left:.1f}" y="{y_box:g}" width="{w:.1f}" height="{h_box:g}" rx="1.5" fill="{fill}" stroke="{stroke}" stroke-width="{sw:g}"/>'
+            f'  <rect x="{x_left:.1f}" y="{y_box:g}" width="{w:.1f}" height="{h_box:g}" fill="{fill}" stroke="{stroke}" stroke-width="{sw:g}"/>'
         )
         cx = x_left + w / 2.0
         bit_cnt = msb - lsb + 1
@@ -580,11 +559,11 @@ def render_bitfield(spec: dict, theme_name: str | None = None) -> str:
         role = str(f.get("role", "reserved" if name.upper().startswith("RES") else "regular"))
         if role == "reserved":
             parts.append(
-                f'  <rect x="{tx:g}" y="{ty - 9.5:g}" width="9" height="9" rx="1.5" fill="url(#bf_hatch)" stroke="#94A3B8" stroke-width="0.8"/>'
+                f'  <rect x="{tx:g}" y="{ty - 9.5:g}" width="9" height="9" fill="url(#bf_hatch)" stroke="#9CABB0" stroke-width="0.8"/>'
             )
         else:
             r = theme["roles"].get(role, theme["roles"]["regular"])
-            parts.append(f'  <rect x="{tx:g}" y="{ty - 9.5:g}" width="9" height="9" rx="1.5" fill="{r["stroke"]}"/>')
+            parts.append(f'  <rect x="{tx:g}" y="{ty - 9.5:g}" width="9" height="9" fill="{r["stroke"]}"/>')
         parts.append(
             f'  <text x="{tx + 15:g}" y="{ty - 1:g}" font-family="{fonts["mono"]}" font-size="10.8" font-weight="700" fill="{theme["ink"]}">[{f["msb"]}:{f["lsb"]}] {escape(name)}</text>'
         )
@@ -596,8 +575,8 @@ def render_bitfield(spec: dict, theme_name: str | None = None) -> str:
     return "\n".join(p for p in parts if p) + "\n"
 
 
-def render_control_loop(spec: dict, theme_name: str | None = None) -> str:
-    fonts, theme = load_tokens(theme_name)
+def render_control_loop(spec: dict) -> str:
+    fonts, theme = load_tokens()
     blocks = spec.get("blocks") or []
     if not blocks:
         raise ValueError("control-loop requires at least one forward block")
@@ -679,7 +658,7 @@ def render_control_loop(spec: dict, theme_name: str | None = None) -> str:
                 f'  <text x="{(prev_x + bx)/2:g}" y="{y_mid - 8:g}" text-anchor="middle" font-family="{fonts["mono"]}" font-size="11" fill="{theme["ink_sub"]}">{format_math_tspans(in_lab)}</text>'
             )
         role = str(b.get("role", "primary" if idx == 0 else "regular"))
-        badge = str(b.get("badge", "×" if role == "alert" else ""))
+        badge = str(b.get("badge", ""))
         parts.append(
             _draw_box(bx, y_mid - 28.0, bw, 56.0, str(b["title"]), str(b.get("sub", "")), role, fonts, theme, badge=badge, math_sub=True)
         )
@@ -733,35 +712,30 @@ def render_control_loop(spec: dict, theme_name: str | None = None) -> str:
         )
         fb_lab = str(fb.get("label", ""))
         if fb_lab:
-            lw = max(84.0, estimate_text_px(fb_lab, 10.2) + 18.0)
             lx = (sum1_cx + fb_x) / 2.0
             parts.append(
-                f'  <rect x="{lx - lw/2:g}" y="{fb_y - 10:g}" width="{lw:g}" height="20" rx="10" fill="#FFFFFF" stroke="{theme["panel_border"]}" stroke-width="0.8"/>'
-            )
-            parts.append(
-                f'  <text x="{lx:g}" y="{fb_y + 3.5:g}" text-anchor="middle" font-family="{fonts["sans"]}" font-size="10.2" fill="{theme["ink_sub"]}">{format_math_tspans(fb_lab)}</text>'
+                f'  <text x="{lx:g}" y="{fb_y - 8:g}" text-anchor="middle" font-family="{fonts["sans"]}" font-size="10.2" fill="{theme["ink_sub"]}">{format_math_tspans(fb_lab)}</text>'
             )
 
     parts.append("</svg>")
     return "\n".join(p for p in parts if p) + "\n"
 
 
-def sync_mermaid_markdown(md_text: str, theme_name: str | None = None) -> tuple[str, int]:
-    """Ensure every flowchart/graph/sequenceDiagram Mermaid block carries the Style B theme header."""
-    _, theme = load_tokens(theme_name)
+def sync_mermaid_markdown(md_text: str) -> tuple[str, int]:
+    """Set the selected theme on flowcharts and sequence diagrams."""
+    _, theme = load_tokens()
     mcfg = theme["mermaid"]
     updated = 0
 
     def _replace(match: re.Match[str]) -> str:
         nonlocal updated
         prefix, body, suffix = match.group(1), match.group(2), match.group(3)
-        stripped = body.lstrip()
         # Strip existing %%{init:...}%% header if present
         body_no_init = re.sub(r"^\s*%%\{init:.*?\}%%\s*\n?", "", body, count=1, flags=re.S)
         first_line = body_no_init.lstrip().splitlines()[0] if body_no_init.strip() else ""
         if first_line.startswith("sequenceDiagram"):
             init_line = mcfg["sequence_init"]
-        elif first_line.startswith(("flowchart", "graph")):
+        elif first_line.startswith(("flowchart", "graph", "stateDiagram-v2")):
             init_line = mcfg["init"]
         else:
             return match.group(0)
@@ -774,8 +748,8 @@ def sync_mermaid_markdown(md_text: str, theme_name: str | None = None) -> tuple[
     return new_text, updated
 
 
-def mermaid_snippet(theme_name: str | None = None) -> str:
-    _, theme = load_tokens(theme_name)
+def mermaid_snippet() -> str:
+    _, theme = load_tokens()
     mcfg = theme["mermaid"]
     return "\n".join(
         [
@@ -792,27 +766,25 @@ def mermaid_snippet(theme_name: str | None = None) -> str:
 
 
 def main(argv: list[str] | None = None) -> int:
-    parser = argparse.ArgumentParser(description="Deterministic Style B-Blueprint SVG diagram renderer.")
+    parser = argparse.ArgumentParser(description=__doc__)
     sub = parser.add_subparsers(dest="cmd", required=True)
 
     for name in ("mindmap", "architecture", "pipeline", "bitfield", "control-loop"):
         sp = sub.add_parser(name)
         sp.add_argument("spec", type=Path, help="Input JSON specification")
         sp.add_argument("--out", required=True, type=Path, help="Output SVG path")
-        sp.add_argument("--theme", choices=("blueprint", "semantic"), default=None)
 
     mp = sub.add_parser("mermaid-theme")
-    mp.add_argument("--theme", choices=("blueprint", "semantic"), default=None)
     mp.add_argument("--sync", type=Path, default=None, help="Sync Mermaid blocks inside a Markdown file")
     mp.add_argument("--in-place", action="store_true", help="Write synchronized Markdown back in place")
 
     args = parser.parse_args(argv)
     if args.cmd == "mermaid-theme":
         if args.sync is None:
-            print(mermaid_snippet(args.theme))
+            print(mermaid_snippet())
             return 0
         raw = args.sync.read_text(encoding="utf-8")
-        new_text, count = sync_mermaid_markdown(raw, args.theme)
+        new_text, count = sync_mermaid_markdown(raw)
         if args.in_place and count:
             args.sync.write_text(new_text, encoding="utf-8")
         print(json.dumps({"file": str(args.sync), "blocks_updated": count, "in_place": args.in_place}, ensure_ascii=False))
@@ -826,7 +798,7 @@ def main(argv: list[str] | None = None) -> int:
         "bitfield": render_bitfield,
         "control-loop": render_control_loop,
     }
-    svg = dispatch[args.cmd](spec, args.theme)
+    svg = dispatch[args.cmd](spec)
     args.out.parent.mkdir(parents=True, exist_ok=True)
     args.out.write_text(svg, encoding="utf-8")
     print(str(args.out))

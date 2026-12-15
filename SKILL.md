@@ -1,11 +1,11 @@
 ---
 name: embedded-engineering-docs
-description: 编写、改写、校对与审阅嵌入式工程文档（需求规格、架构说明、详细设计、开发与集成指南、教学教程、测试计划/用例/报告、模块技术说明、产品使用说明、算法分析与应用笔记、故障根因诊断）。适用于固件、驱动、硬件接口、电机控制、DSP、协议栈和板级系统的中文技术写作、去 AI 味润色与审阅，也用于报告中的版本对比图、工况热力图、误差分布、相位图和色标核查。支持 Markdown、SVG、Mermaid、自包含 HTML、实验证据包和零依赖 Python 校验。不用于非技术类通用文章润色。
+description: 编写、改写、校对与审阅嵌入式工程文档（需求规格、架构说明、详细设计、开发与集成指南、教学教程、测试计划/用例/报告、模块技术说明、产品使用说明、算法分析与应用笔记、故障根因诊断）。适用于固件、驱动、硬件接口、电机控制、DSP、协议栈和板级系统的中文技术写作、去 AI 味润色与审阅，也用于绘制架构图、控制框图、位域图、时序图、波形标注、版本对比图、工况热力图、误差分布和相位图，以及色标核查。支持 Markdown、SVG、Mermaid、自包含 HTML、实验证据包和零依赖 Python 校验。不用于非技术类通用文章润色。
 ---
 
 # embedded-engineering-docs
 
-平台中立的嵌入式工程文档生产与质量治理独立技能。默认支持 Markdown 仓库交付（配合 `Style B-Blueprint` 确定性 `assets/*.svg`、同源配色 Mermaid 与纯 IEEE Style B 实测波形图）以及面向单文件评审汇报的自包含精排版静态 HTML 交付（开放画布 + 内联高清矢量 SVG）；表格遵循单位上提与数值右对齐排版，中文引号默认采用弯引号“”（嵌套用‘’），支持只读对接上游实验证据包（`experiment.yaml`、`metrics.json`、`triage.json`），并在交付前执行零依赖 Python 确定性校验与家族审阅清单双重门禁。
+为嵌入式项目编写可核查的中文工程文档。仓库交付使用 Markdown 和相对路径 SVG，单文件评审使用自包含静态 HTML。绘图统一采用工程出版风格，按读者需要核对的接口、时间、位置或数值选图。表格把单位放在表头，数值右对齐。只读使用上游实验证据，交付前运行标准库脚本并按文档家族审阅。
 
 ## 适用场景
 
@@ -59,7 +59,7 @@ description: 编写、改写、校对与审阅嵌入式工程文档（需求规�
 - 与测试和调试环节交接实验时，先核对[公共交接摘要](references/interop.md)中的验证层次、结论和观测范围。
 - 项目覆盖模板：`references/core/project-overrides-tpl.md`（仅在需要为项目初始化覆盖配置时读取）。
 - 图示选型与真伪隔离：`references/visuals/diagram-selection.md`（含图任务必读）。
-- 用户想看图例或挑选样式时，可直接提供[离线工程图册](assets/atlas.html)。图 21 至图 44 为配套探针工具绘制的模拟波形，仅供选型和排版参考。
+- 绘制新图时从 [48 张 SVG 与图注](assets/figures/README.md) 中按编号选最接近的范例。结构图用工程符号，调度图用共同时间轴，波形把可复核的量标在相应样本旁。先用项目输入重新计算，再排图。用户挑选样式时提供[离线图册](assets/atlas.html)，其中所有波形和统计结果均为模拟数据。
 - 比较版本、绘制或审阅热力图、参数扫描图、偏差图、相位图时读[科学数据图](references/visuals/scientific-charts.md)。先判断读者要区分组别、大小、方向还是周期。核对同组色标、缺测、超差与离群点。原始波形保留来源和原图，深度润色、校对和审阅不擅自重绘。
 - 精排版开放画布与高清矢量框图：`references/visuals/editorial-html-and-svg.md`（输出精排版 HTML、整体思维导图或现代架构矢量图时必读）。
 - Mermaid 逻辑框图与视觉范式：`references/visuals/mermaid-patterns.md`（在 Markdown 中绘制基础架构/时序/状态机时读取）。
@@ -85,17 +85,17 @@ python3 scripts/lint_embedded_doc.py <target.md> --evidence-dir <experiments/EXP
 python3 scripts/style_checkup.py checkup <target.md>
 python3 scripts/style_checkup.py compare <before.md> <after.md>
 
-# 3. 确定性 Style B-Blueprint 矢量图生成与 Mermaid 主题同步（令牌：assets/style_b_tokens.json）
+# 3. 从项目 JSON 生成工程图，绘图与校验共用 assets/publication.json
 python3 scripts/render_diagram.py <mindmap|architecture|pipeline|bitfield|control-loop> <spec.json> --out <assets/diagram.svg>
 python3 scripts/render_diagram.py mermaid-theme --sync <target.md> --in-place
 
 # 4. 矢量 SVG、自包含 HTML 与 Markdown Mermaid 风格门禁
-python3 scripts/lint_visuals.py --theme blueprint <diagram.svg> <report.html> <target.md>
+python3 scripts/lint_visuals.py <diagram.svg> <report.html> <target.md>
 
 # 需要新数据图时，从已核对的输入生成。将要直接比较的独立图放在同一次检查里。
 python3 scripts/data_chart.py <charts.json> --out <report.html>
 python3 scripts/data_chart.py <charts.json> --check <report.html>
-python3 scripts/lint_visuals.py --theme blueprint <report.html>
+python3 scripts/lint_visuals.py <report.html>
 
 # 5. 代码头文件变更影响分析与受管章节幂等更新
 python3 scripts/doc_sync.py impact --before <old_src> --after <new_src> --docs <docs_dir>

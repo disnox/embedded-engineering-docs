@@ -8,7 +8,7 @@
 
 收到五个 Skill 的联合复测结果时，按[多轮复测报告](references/trial-report.md)核对数据并生成可追溯的 Markdown 报告。
 
-从 [Releases](https://github.com/disnox/embedded-engineering-docs/releases) 下载 `embedded-engineering-docs-<版本>.zip`，解压后将整个 `embedded-engineering-docs/` 文件夹放入所用工具的技能目录。入口为 [SKILL.md](SKILL.md)。
+要使用当前主分支，下载 [main 源码包](https://github.com/disnox/embedded-engineering-docs/archive/refs/heads/main.zip)，解压后将顶层文件夹改名为 `embedded-engineering-docs`，放入所用工具的技能目录。入口为 [SKILL.md](SKILL.md)。需要固定版本时可选 [Releases](https://github.com/disnox/embedded-engineering-docs/releases)。
 
 撰写新文档时，技能会在初稿完成后做一轮深度润色，保留章节、公式、数据、图表和证据状态，默认只交付终稿。已有稿件可以用“深度润色，保留结构和推导”启动同样的文字整理。
 
@@ -20,9 +20,18 @@
 
 ## 浏览工程图和模拟波形
 
-下载[离线工程图册](assets/atlas.html)，用浏览器打开即可查看 48 个图例。页面支持按目录跳转、放大和灰度预览。想看波形时，点击页首的“直接看波形”即可跳到图 21。
+打开 [48 张 SVG 与逐图说明](assets/figures/README.md)，或下载[离线工程图册](assets/atlas.html)后用浏览器查看。图册支持按图号跳转、放大、灰度预览及打印，附八份参考资料的具体图号。图 21 至 44 使用模拟波形，全部定量示例均不代表实板结果。
 
-图 21 至图 44 的 24 组模拟波形由 [embedded-probe-debug](https://github.com/disnox/embedded-probe-debug) 的离线工具绘制，涵盖转速阶跃响应、三相电流、PWM 时序、FFT 频谱和 Bode 幅相响应。图册使用模拟数据演示绘图方式，实板结论需另附原始记录。
+所有新图使用同一套[工程出版规范](references/visuals/diagram-selection.md)。图 11 展示缓冲区的读写位置，图 12 将处理时间与覆盖时刻对齐，图 39 在两个上升沿间标出延迟。绘制项目文档时换用项目自己的定义和数据。
+
+![图 12　双缓冲算例中，读完 A 区后还剩 0.28 ms](assets/figures/12.svg)
+
+用以下命令试画流程。绘图器还支持 `mindmap`、`architecture`、`bitfield`、`control-loop` 和 Mermaid 样式同步。
+
+```sh
+python scripts/render_diagram.py pipeline assets/example_pipeline.json --out flow.svg
+python scripts/lint_visuals.py flow.svg
+```
 
 ## 对比版本和工况
 
@@ -33,7 +42,7 @@
 ```sh
 python scripts/data_chart.py assets/data_charts.json --out preview.html
 python scripts/data_chart.py assets/data_charts.json --check preview.html
-python scripts/lint_visuals.py --theme blueprint preview.html
+python scripts/lint_visuals.py preview.html
 ```
 
 单个 JSON 对象也能输出独立 SVG。输入字段、原始证据保护和人工复核项见[科学数据图](references/visuals/scientific-charts.md)。分享前核对图内嵌入的数值和来源是否适合公开。

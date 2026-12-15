@@ -13,9 +13,10 @@ import xml.etree.ElementTree as ET
 ASSETS = Path(__file__).resolve().parents[1] / 'assets'
 PALETTES = json.loads((ASSETS / 'data_palettes.json').read_text(encoding='utf-8'))
 MARKER = 'data-engineering-chart'
-VERSION = 'v1'
+VERSION = 'v2'
 METADATA = '{http://www.w3.org/2000/svg}metadata'
-INK, MUTED, BLUE = '#1A1A1A', '#475569', '#1B4F72'
+STYLE = json.loads((ASSETS / 'publication.json').read_text(encoding='utf-8'))
+INK, MUTED, BLUE = STYLE['ink'], STYLE['ink_sub'], STYLE['line_focus']
 
 
 def require(ok, message):
@@ -197,7 +198,6 @@ def render_svg(spec):
                                      'font-size': str(font), 'font-weight': str(weight)}).text = label
 
     rect(0, 0, w, h, '#FFFFFF')
-    rect(24, 12, 36, 3, BLUE)
     text(24, 43, title, font=21, weight=700)
     text(24, 70, subtitle, MUTED, font=14)
     step = area / max(1, len(cols))
@@ -209,9 +209,9 @@ def render_svg(spec):
         for j, value in enumerate(values):
             x = left + j*step
             if value is None:
-                rect(x, y, step-2, 43, '#F1F5F9')
+                rect(x, y, step-2, 43, '#F1F4F5')
                 for k in range(0, int(step)-23, 10):
-                    ET.SubElement(root, 'path', {'d': f'M{x+k} {y+43} l20 -43', 'fill': 'none', 'stroke': '#CBD5E1'})
+                    ET.SubElement(root, 'path', {'d': f'M{x+k} {y+43} l20 -43', 'fill': 'none', 'stroke': '#CBD5D8'})
                 text(x+step/2, y+26, '缺测', INK, 'middle', weight=700)
                 continue
             frac = (value-lo)/(hi-lo)
@@ -220,9 +220,8 @@ def render_svg(spec):
                     fill = BLUE if label == spec['focus'] else '#B0B5BA'
                 else:
                     fill = palette['colors'][i]
-                rect(x, y+10, area, 22, '#F1F5F9')
                 rect(x, y+10, area*frac, 22, fill)
-                text(left+area+12, y+26, reading(value), weight=600)
+                text(left+area*frac+10, y+26, reading(value), weight=600)
             else:
                 fill = ramp(kind, frac)
                 rect(x, y, step-2, 43, fill)
@@ -236,7 +235,7 @@ def render_svg(spec):
     text(left+area, bottom+39, scale_labels[-1], MUTED, 'end', 14)
     if len(scale_labels) == 3:
         text(left+area/2, bottom+39, scale_labels[1], MUTED, 'middle', 14)
-    rect(24, bottom+54, w-48, 1, '#CBD5E1')
+    rect(24, bottom+54, w-48, 1, '#CBD5D8')
     text(24, bottom+80, note, MUTED, font=14)
     return ET.tostring(root, encoding='unicode')
 
@@ -259,8 +258,8 @@ def render_html(specs):
         panels.append(f'<figure><div style="min-width:{math.ceil(panel_width * .9)}px">{svg}</div></figure>')
     return '''<!doctype html><html lang="zh-CN"><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1"><title>工程数据图</title>
-<style>body{margin:0;color:#1a1a1a;font:16px/1.6 "Microsoft YaHei",sans-serif}
-main{max-width:900px;margin:auto;padding:20px 12px}h1{font-size:22px;color:#1b4f72}
+<style>body{margin:0;color:#17222a;font:16px/1.6 "Microsoft YaHei",sans-serif}
+main{max-width:900px;margin:auto;padding:20px 12px}h1{font-size:22px;color:#15556b}
 figure{margin:22px 0;overflow-x:auto;break-inside:avoid}figure svg{display:block;width:100%}label{margin-right:12px}
 #gray:checked~figure{filter:grayscale(1)}#deutan:checked~figure{filter:url(#green-weak)}
 @media print{label,input{display:none}figure>div{min-width:0!important}figure{overflow:visible}}</style>

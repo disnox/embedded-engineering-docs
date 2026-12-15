@@ -1,8 +1,11 @@
-"""Tests for deterministic Style B-Blueprint diagram renderer and visual theme linting."""
+"""Publication diagrams, layout semantics and visual checks."""
 
 from __future__ import annotations
 
 import json
+import base64
+import io
+from contextlib import redirect_stderr
 from pathlib import Path
 import re
 import sys
@@ -15,18 +18,18 @@ import render_diagram as rd  # noqa: E402
 
 
 class RenderDiagramTests(unittest.TestCase):
-    def test_tokens_default_blueprint_and_waveform_alignment(self):
-        fonts, bp = rd.load_tokens("blueprint")
+    def test_publication_is_the_only_style(self):
+        fonts, style = rd.load_tokens()
         self.assertIn("Microsoft YaHei", fonts["sans"])
-        self.assertEqual(bp["line_focus"], "#1B4F72")
-        self.assertEqual(bp["roles"]["alert"]["stroke"], "#B03A2E")
-        self.assertEqual(bp["rx"], 2.5)
-        _, sem = rd.load_tokens("semantic")
-        self.assertEqual(sem["roles"]["hardware"]["stroke"], "#1E8449")
-        with self.assertRaises(ValueError):
-            rd.load_tokens("nonexistent-theme")
+        self.assertEqual(style["line_focus"], "#15556B")
+        self.assertEqual(style["roles"]["alert"]["stroke"], "#B24B2E")
+        self.assertNotIn("themes", style)
+        for entry, args in ((rd.main, ["mermaid-theme"]), (lint_visuals.main, ["flow.svg"])):
+            with self.assertRaises(SystemExit) as err, redirect_stderr(io.StringIO()):
+                entry([*args, "--theme", "other"])
+            self.assertEqual(err.exception.code, 2)
 
-    def test_all_five_diagram_types_render_and_pass_blueprint_visual_gate(self):
+    def test_all_five_diagram_types_render_and_pass_visual_gate(self):
         specs = {
             "mindmap": {
                 "title": "嵌入式 AI 五 Skill 体系",
@@ -120,38 +123,41 @@ class RenderDiagramTests(unittest.TestCase):
             "control-loop": rd.render_control_loop,
         }
         for kind, spec in specs.items():
-            for theme in ("blueprint", "semantic"):
-                svg = dispatch[kind](spec, theme)
-                issues = lint_visuals.lint_svg_text(svg, label=f"{kind}-{theme}", theme=theme)
-                self.assertEqual(issues, [], f"{kind} ({theme}) failed visual lint: {issues}")
+            with self.subTest(kind=kind):
+                svg = dispatch[kind](spec)
+                issues = lint_visuals.lint_svg_text(svg, label=kind)
+                self.assertEqual(issues, [])
+                self.assertNotIn(' rx="', svg)
+                if kind in ("architecture", "mindmap", "pipeline"):
+                    self.assertNotIn('<rect x=', svg)
                 if kind == "bitfield":
                     self.assertIn("url(#bf_hatch)", svg)
                 if kind == "pipeline":
-                    self.assertIn("◆ Flash 匹配?", svg)
-                    self.assertIn("× 拒绝读取 RAM", svg)
+                    self.assertIn(">Flash 匹配?<", svg)
+                    self.assertIn(">拒绝读取 RAM<", svg)
+                    self.assertEqual(svg.count('<circle '), len(spec['steps']))
                 if kind == "control-loop":
                     self.assertIn("<tspan", svg)
 
     def test_mermaid_theme_sync_and_lint_catches_bare_and_neon(self):
         bare_md = "# 架构\n\n```mermaid\nflowchart LR\n    A --> B\n```\n"
         # Lint flags missing %%{init:...}%%
-        pre_issues = lint_visuals.lint_markdown_mermaid(bare_md, label="doc.md", theme="blueprint")
+        pre_issues = lint_visuals.lint_markdown_mermaid(bare_md, label="doc.md")
         self.assertTrue(any(i["rule"] == "mermaid-missing-theme-init" for i in pre_issues))
 
-        # Sync adds Style B-Blueprint theme header idempotently
-        synced1, c1 = rd.sync_mermaid_markdown(bare_md, "blueprint")
+        synced1, c1 = rd.sync_mermaid_markdown(bare_md)
         self.assertEqual(c1, 1)
         self.assertIn("%%{init:", synced1)
-        synced2, c2 = rd.sync_mermaid_markdown(synced1, "blueprint")
+        synced2, c2 = rd.sync_mermaid_markdown(synced1)
         self.assertEqual(c2, 0)
         self.assertEqual(synced1, synced2)
 
-        post_issues = lint_visuals.lint_markdown_mermaid(synced1, label="doc.md", theme="blueprint")
+        post_issues = lint_visuals.lint_markdown_mermaid(synced1, label="doc.md")
         self.assertEqual(post_issues, [])
 
-        # Counterexample: off-palette neon SVG is caught when --theme blueprint is enabled
+        # Off-palette colors are detected without an extra option.
         neon_svg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 100"><rect width="200" height="100" fill="#FFFFFF"/><rect x="10" y="10" width="80" height="40" fill="#9370DB"/></svg>'
-        neon_issues = lint_visuals.lint_svg_text(neon_svg, label="bad.svg", theme="blueprint")
+        neon_issues = lint_visuals.lint_svg_text(neon_svg, label="bad.svg")
         self.assertTrue(any(i["rule"] == "svg-off-palette" for i in neon_issues))
 
     def test_cli_end_to_end(self):
@@ -175,30 +181,52 @@ class RenderDiagramTests(unittest.TestCase):
             rc = rd.main(["bitfield", str(spec_path), "--out", str(out_svg)])
             self.assertEqual(rc, 0)
             self.assertTrue(out_svg.exists())
-            self.assertEqual(lint_visuals.main(["--theme", "blueprint", str(out_svg)]), 0)
+            self.assertEqual(lint_visuals.main([str(out_svg)]), 0)
 
     def test_waveform_layout_contract_locked_in_tokens(self):
         raw = json.loads(rd.TOKENS_PATH.read_text(encoding="utf-8"))
         wf = raw["waveform_layout"]
-        self.assertEqual(wf["style"], "pure-ieee-style-b")
-        self.assertEqual(wf["title_align"], "center")
-        self.assertEqual(wf["legend_default"], "per-panel-centered-frameless")
+        self.assertEqual(wf["frame"], "four-sided-inward-ticks")
+        self.assertEqual(wf["label"], "measured-point-or-interval-with-unit")
+        self.assertEqual(wf["legend"], "shared-for-comparable-traces")
         self.assertFalse(wf["single_series_legend"])
-        self.assertEqual(wf["wrap_default"], "vertical")
+        self.assertEqual(wf["wrap"], "explicit-per-plot")
         self.assertEqual(wf["gap_rendering"], "clean-break-no-shading")
 
-    def test_reference_visual_templates_comply_with_blueprint_palette(self):
+    def test_atlas_contains_only_the_48_published_examples(self):
+        assets = rd.TOKENS_PATH.parent
+        atlas = (assets / 'atlas.html').read_text(encoding='utf-8')
+        examples = sorted((assets / 'figures').glob('*.svg'))
+        self.assertEqual(len(examples), 48)
+        self.assertEqual(atlas.count('<figcaption>'), 48)
+        self.assertEqual(atlas.count('<img '), 96)
+        self.assertNotIn('<script', atlas)
+        blobs = re.findall(r'src="data:image/svg\+xml;base64,([^"]+)"', atlas)
+        self.assertEqual(len(blobs), 96)
+        self.assertEqual(blobs[:48], blobs[48:])
+        for n, path in enumerate(examples, 1):
+            svg = path.read_text(encoding='utf-8')
+            self.assertEqual(path.name, f'{n:02}.svg')
+            self.assertEqual(base64.b64decode(blobs[n-1], validate=True).decode(), svg)
+            self.assertIn(f'id="f{n:02}"', atlas)
+            issues = lint_visuals.lint_svg_text(svg)
+            if n in (6, 7, 8, 9, 45, 46, 47):
+                # The static quantitative plates have their own continuous color scales.
+                issues = [i for i in issues if i['rule'] != 'svg-off-palette']
+            self.assertEqual(issues, [], path.name)
+
+    def test_reference_visual_templates_comply_with_palette(self):
         skill_root = Path(__file__).resolve().parents[1]
         svg_guide = (skill_root / "references" / "visuals" / "svg-precision-guide.md").read_text(encoding="utf-8")
         svgs = re.findall(r"```xml\s*\n(<svg\b.*?</svg>)\s*\n```", svg_guide, re.S)
         self.assertGreaterEqual(len(svgs), 2)
         for idx, svg in enumerate(svgs, 1):
-            issues = lint_visuals.lint_svg_text(svg, label=f"svg-guide#{idx}", theme="blueprint")
-            self.assertEqual(issues, [], f"svg-precision-guide template #{idx} failed blueprint lint: {issues}")
+            issues = lint_visuals.lint_svg_text(svg, label=f"svg-guide#{idx}")
+            self.assertEqual(issues, [], f"template #{idx}: {issues}")
 
         mermaid_guide = (skill_root / "references" / "visuals" / "mermaid-patterns.md").read_text(encoding="utf-8")
-        m_issues = lint_visuals.lint_markdown_mermaid(mermaid_guide, label="mermaid-patterns.md", theme="blueprint")
-        self.assertEqual(m_issues, [], f"mermaid-patterns.md failed blueprint lint: {m_issues}")
+        m_issues = lint_visuals.lint_markdown_mermaid(mermaid_guide, label="mermaid-patterns.md")
+        self.assertEqual(m_issues, [], f"Mermaid patterns failed publication lint: {m_issues}")
         for legacy in ("#1D4ED8", "#0F766E", "#EFF6FF", "#F0FDFA", "#FFFBEB"):
             self.assertNotIn(legacy, mermaid_guide)
             self.assertNotIn(legacy, svg_guide)

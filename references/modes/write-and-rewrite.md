@@ -66,5 +66,5 @@
 
 1. 动笔润色前先运行 `python3 scripts/style_checkup.py checkup <before.md>` 取得 A/B/C 分层体检基线（重点盯 A 层高置信病灶与 B 层密度信号，不把 C 层整篇句长分布硬改成单行挑错）。
 2. 按 `references/core/de-ai-and-voice.md` 压缩套话与重复解说。删掉段落或句子之前，确认其承载的独有技术信息仍在原章。若图表已有某个数字，正文可只解释它如何影响工程取舍。论证依赖的数字仍随推导和结论保留。
-3. 润色完成后运行 `python3 scripts/style_checkup.py compare <before.md> <after.md>` 执行保真门禁（确认标题骨架、代码块、LaTeX 公式、图片链接与表内数值零篡改、零丢失），并逐节核查推导步骤、因果与限定条件、证据状态及引用。交付格式为 Markdown 时同步运行 `lint_embedded_doc.py` 与 `lint_visuals.py --theme blueprint`。
+3. 润色完成后运行 `python3 scripts/style_checkup.py compare <before.md> <after.md>` 核对标题骨架、代码块、LaTeX 公式、图片链接与表内数值，逐节核查推导步骤、因果与限定条件、证据状态及引用。交付 Markdown 时同步运行 `lint_embedded_doc.py` 与 `lint_visuals.py`。润色时保留原始证据图，不擅自重绘。
 4. 按原章序交付润色后的完整全文，包含中间推导。单次消息放不下时，每次交付一至两章完整内容，在未完成的批次末尾写“请回复继续以输出下一章”。保持后续章节的原有编号和引用。对已有稿件做独立深度润色时，在全文交付后附《修改摘要》，列出主要删减的套话类型、前后体检指标变化和实际待核项。

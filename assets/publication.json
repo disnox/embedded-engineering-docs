@@ -1,0 +1,83 @@
+{
+  "fonts": {
+    "sans": "'Microsoft YaHei', 'PingFang SC', 'Segoe UI', sans-serif",
+    "mono": "'Cascadia Mono', 'Consolas', 'DejaVu Sans Mono', monospace"
+  },
+  "label": "Engineering publication",
+  "bg": "#FFFFFF",
+  "panel_border": "#CBD5D8",
+  "band_border": "#9CABB0",
+  "ink": "#17222A",
+  "ink_sub": "#4E6069",
+  "ink_muted": "#4E6069",
+  "line": "#17222A",
+  "line_focus": "#15556B",
+  "line_dash": "#4E6069",
+  "stroke_w": 1.15,
+  "stroke_focus_w": 1.5,
+  "root_text": "#17222A",
+  "root_sub": "#4E6069",
+  "waveform": {
+    "axis": "#17191B",
+    "text": "#202327",
+    "reference": "#596069",
+    "guide": "#8A969D",
+    "grid": "#C2CBD0",
+    "primary": "#15556B",
+    "event": "#B24B2E"
+  },
+  "roles": {
+    "primary": {
+      "stroke": "#15556B",
+      "fill": "#E1EEF2",
+      "sub": "#15556B"
+    },
+    "regular": {
+      "stroke": "#17222A",
+      "fill": "#FFFFFF",
+      "sub": "#4E6069"
+    },
+    "hardware": {
+      "stroke": "#17222A",
+      "fill": "#FFFFFF",
+      "sub": "#4E6069"
+    },
+    "gate": {
+      "stroke": "#15556B",
+      "fill": "#FFFFFF",
+      "sub": "#15556B"
+    },
+    "alert": {
+      "stroke": "#B24B2E",
+      "fill": "#FAEEE9",
+      "sub": "#B24B2E"
+    },
+    "neutral": {
+      "stroke": "#4E6069",
+      "fill": "#F1F4F5",
+      "sub": "#4E6069"
+    }
+  },
+  "mermaid": {
+    "init": "%%{init: {'theme': 'base', 'themeVariables': {'fontFamily': 'Microsoft YaHei, PingFang SC, sans-serif', 'fontSize': '14px', 'primaryColor': '#FFFFFF', 'primaryTextColor': '#17222A', 'primaryBorderColor': '#4E6069', 'lineColor': '#17222A', 'secondaryColor': '#F1F4F5', 'tertiaryColor': '#FFFFFF', 'clusterBkg': '#FFFFFF', 'clusterBorder': '#CBD5D8', 'edgeLabelBackground': '#FFFFFF'}, 'flowchart': {'curve': 'stepAfter', 'nodeSpacing': 40, 'rankSpacing': 48, 'padding': 12}}}%%",
+    "sequence_init": "%%{init: {'theme': 'base', 'themeVariables': {'fontFamily': 'Microsoft YaHei, PingFang SC, sans-serif', 'fontSize': '14px', 'actorBkg': '#FFFFFF', 'actorBorder': '#4E6069', 'actorTextColor': '#17222A', 'signalColor': '#17222A', 'noteBkgColor': '#FFFFFF', 'noteBorderColor': '#CBD5D8', 'noteTextColor': '#17222A'}}}%%",
+    "class_defs": [
+      "classDef focus fill:#FFFFFF,stroke:#15556B,color:#15556B,stroke-width:1.5px",
+      "classDef sw fill:#FFFFFF,stroke:#4E6069,color:#17222A,stroke-width:1.15px",
+      "classDef hw fill:#FFFFFF,stroke:#4E6069,color:#17222A,stroke-width:1.15px",
+      "classDef data fill:#F1F4F5,stroke:#4E6069,color:#17222A",
+      "classDef gate fill:#FFFFFF,stroke:#15556B,color:#17222A",
+      "classDef err fill:#FFFFFF,stroke:#B24B2E,color:#B24B2E",
+      "classDef node fill:#FFFFFF,stroke:#17222A,color:#17222A"
+    ]
+  },
+  "guide": "#9CA9AF",
+  "waveform_layout": {
+    "frame": "four-sided-inward-ticks",
+    "legend": "shared-for-comparable-traces",
+    "single_series_legend": false,
+    "label": "measured-point-or-interval-with-unit",
+    "wrap": "explicit-per-plot",
+    "gap_rendering": "clean-break-no-shading"
+  }
+}

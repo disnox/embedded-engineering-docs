@@ -25,18 +25,17 @@ class ChartTests(unittest.TestCase):
         self.specs = dc.load_json(self.sample.read_text(encoding='utf-8'))
         self.groups, self.magnitude, self.delta, self.phase = self.specs
 
-    def test_reproducible_and_compatible(self):
+    def test_reproducible_publication_charts(self):
         for spec in self.specs:
             svg = dc.render_svg(spec)
             self.assertEqual(svg, dc.render_svg(dict(reversed(list(spec.items())))))
             self.assertEqual(json.loads(ET.fromstring(svg).findtext(dc.METADATA)), spec)
-            for theme in ('blueprint', 'semantic', None):
-                self.assertEqual(lint.lint_svg_text(svg, theme=theme), [])
+            self.assertEqual(lint.lint_svg_text(svg), [])
         html = dc.render_html(self.specs)
         self.assertIn('灰度预览', html)
         self.assertIn('绿色盲模拟', html)
         self.assertNotIn('<script', html)
-        self.assertEqual(lint.lint_html_text(html, theme='blueprint'), [])
+        self.assertEqual(lint.lint_html_text(html), [])
 
     def test_categorical_focus_and_equal_groups(self):
         svg = dc.render_svg(self.groups)
@@ -107,24 +106,24 @@ class ChartTests(unittest.TestCase):
         svg = dc.render_svg(dict(self.delta, title=special))
         self.assertNotIn('<script>', svg)
         self.assertIn(special, texts(svg))
-        self.assertEqual(lint.lint_svg_text(svg, theme='blueprint'), [])
+        self.assertEqual(lint.lint_svg_text(svg), [])
 
     def test_detect_tampering_even_with_valid_theme_colors(self):
         svg = dc.render_svg(self.delta)
-        for before, after in [('>缺测<', '>0<'), ('>-66 !<', '>+66<'), ('#053061', '#1B4F72'),
+        for before, after in [('>缺测<', '>0<'), ('>-66 !<', '>+66<'), ('#053061', '#15556B'),
                               ('"center":0', '"center":3'), ('"values":', '"bogus":'),
-                              ('data-engineering-chart="v1"', ''), ('</svg>', '<rect width="600" height="300"/></svg>')]:
+                              ('data-engineering-chart="v2"', ''), ('</svg>', '<rect width="600" height="300"/></svg>')]:
             self.assertIn(before, svg)
             broken = svg.replace(before, after, 1)
             self.assertIn('data-chart-invalid', {i['rule'] for i in lint.lint_svg_text(broken)})
 
     def test_unmanaged_graphics_keep_their_original_rules(self):
         svg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 10 10"><metadata>{"domain":1}</metadata><rect fill="#440154"/></svg>'
-        rules = {i['rule'] for i in lint.lint_svg_text(svg, theme='blueprint')}
+        rules = {i['rule'] for i in lint.lint_svg_text(svg)}
         self.assertIn('svg-off-palette', rules)
         self.assertNotIn('data-chart-invalid', rules)
-        forged = svg.replace('<svg ', '<svg data-engineering-chart="v1" ')
-        self.assertTrue({'svg-off-palette', 'data-chart-invalid'} <= {i['rule'] for i in lint.lint_svg_text(forged, theme='blueprint')})
+        forged = svg.replace('<svg ', '<svg data-engineering-chart="v2" ')
+        self.assertTrue({'svg-off-palette', 'data-chart-invalid'} <= {i['rule'] for i in lint.lint_svg_text(forged)})
 
     def test_shared_scale_and_unrelated_panels(self):
         self.delta['compare'] = 'D'
@@ -170,7 +169,7 @@ class ChartTests(unittest.TestCase):
             self.assertEqual(dc.main([str(source), '--out', str(source)]), 1)
             page = str(root / '稿件.html')
             self.assertEqual(dc.main([str(self.sample), '--out', page]), 0)
-            self.assertEqual(lint.main(['--theme', 'blueprint', page]), 0)
+            self.assertEqual(lint.main([page]), 0)
 
 
 if __name__ == '__main__':

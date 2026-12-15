@@ -31,7 +31,7 @@
 python scripts/data_chart.py speed.json --out assets/speed.svg
 python scripts/data_chart.py assets/data_charts.json --out preview.html
 python scripts/data_chart.py assets/data_charts.json --check preview.html
-python scripts/lint_visuals.py --theme blueprint assets/speed.svg preview.html
+python scripts/lint_visuals.py assets/speed.svg preview.html
 ```
 
 - `title` 写出有数据支持的发现。`metric`、`unit` 和 `source` 会显示在图上。无量纲用 `1`。来源给出可以回查的记录编号和验证层次，正文另列版本和工况。交付前检查内嵌 JSON 中的数值与路径能否分享。
@@ -44,7 +44,7 @@ python scripts/lint_visuals.py --theme blueprint assets/speed.svg preview.html
 ## 发布前复核
 
 1. 回查源表。核对行列对应的工况、采样窗口、参考方向、统计和归一化口径。比较同一个物理量时使用同一范围和色带。数据过密时按工况分面并提供原表，保留异常和缺测位置。
-2. 在最终尺寸下检查灰度和色觉可辨性。组名、线型、点形、符号和缺测纹理应能独立帮助读者判断。图例放在数据区外或已核实的空白区，检查极值、离群点、超调峰、断线和裁剪边缘。原始实测波形继续遵循 [IEEE 波形约定](diagram-selection.md)。
+2. 在最终尺寸下检查灰度和色觉可辨性。组名、线型、点形、符号和缺测纹理应能独立帮助读者判断。图例放在数据区外或已核实的空白区，检查极值、离群点、超调峰、断线和裁剪边缘。实测波形按[工程图选型与证据规则](diagram-selection.md)保留原件和出处。
 3. 对脚本直接生成的完整 SVG 或 HTML，用 `--check` 从原始 JSON 重绘并逐字核对。它只读成品，可发现整图缺失、源表变化或样式更改。手工拼入其他报告的图使用 `lint_visuals.py` 逐图校验，并对照原始清单核对数量。Markdown 中引用的 SVG 需要另外传入。内嵌数据能用于复核图形和文字，无法证明源表真实或判断外部 CSS 遮挡。普通外来图、PNG 和未附数据的截图需要人工核对。
 
 ## 色带来源

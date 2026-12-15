@@ -1,0 +1,12 @@
+{
+  "title": "工况不一致时停止比较，重新采集",
+  "steps": [
+    {"id": "sample", "title": "采集工况"},
+    {"id": "check", "title": "核对条件", "gate": true, "pass_label": "一致",
+     "reject": {"title": "停止比较，重新采集", "label": "不一致"}},
+    {"id": "error", "title": "计算偏差"},
+    {"id": "review", "title": "复核异常"},
+    {"id": "report", "title": "生成报告"}
+  ],
+  "loops": [{"from": "review", "to": "error", "label": "核对后重算"}]
+}
