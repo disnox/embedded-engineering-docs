@@ -1,6 +1,6 @@
 ---
 name: embedded-engineering-docs
-description: 编写、改写、校对与审阅嵌入式工程文档（需求规格、架构说明、详细设计、开发与集成指南、教学教程、测试计划/用例/报告、模块技术说明、产品使用说明、算法分析与应用笔记、故障根因诊断）。采用三轴按需路由、高清矢量 SVG 与工程配色 Mermaid 视觉体系、可选自包含精排版 HTML 输出、结构化实验证据包对接、弯引号规范、结构级去 AI 味及零依赖 Python 双重门禁。凡涉及嵌入式固件、驱动、外设、硬件接口、电机控制/DSP 算法、协议栈或板级系统的中文技术文档写作、重构、润色、校对或质量评审时触发，不用于非技术类的通用文章去 AI 味润色。
+description: 编写、改写、校对与审阅嵌入式工程文档（需求规格、架构说明、详细设计、开发与集成指南、教学教程、测试计划/用例/报告、模块技术说明、产品使用说明、算法分析与应用笔记、故障根因诊断）。适用于固件、驱动、硬件接口、电机控制、DSP、协议栈和板级系统的中文技术写作、去 AI 味润色与审阅，也用于报告中的版本对比图、工况热力图、误差分布、相位图和色标核查。支持 Markdown、SVG、Mermaid、自包含 HTML、实验证据包和零依赖 Python 校验。不用于非技术类通用文章润色。
 ---
 
 # embedded-engineering-docs
@@ -59,6 +59,7 @@ description: 编写、改写、校对与审阅嵌入式工程文档（需求规�
 - 与测试和调试环节交接实验时，先核对[公共交接摘要](references/interop.md)中的验证层次、结论和观测范围。
 - 项目覆盖模板：`references/core/project-overrides-tpl.md`（仅在需要为项目初始化覆盖配置时读取）。
 - 图示选型与真伪隔离：`references/visuals/diagram-selection.md`（含图任务必读）。
+- 比较版本、绘制或审阅热力图、参数扫描图、偏差图、相位图时读[科学数据图](references/visuals/scientific-charts.md)。先判断读者要区分组别、大小、方向还是周期。核对同组色标、缺测、超差与离群点。原始波形保留来源和原图，深度润色、校对和审阅不擅自重绘。
 - 精排版开放画布与高清矢量框图：`references/visuals/editorial-html-and-svg.md`（输出精排版 HTML、整体思维导图或现代架构矢量图时必读）。
 - Mermaid 逻辑框图与视觉范式：`references/visuals/mermaid-patterns.md`（在 Markdown 中绘制基础架构/时序/状态机时读取）。
 - 独立 SVG 精密绘图规范：`references/visuals/svg-precision-guide.md`（绘制帧结构/位时序/控制闭环/寄存器/内存布局时读取）。
@@ -89,6 +90,11 @@ python3 scripts/render_diagram.py mermaid-theme --sync <target.md> --in-place
 
 # 4. 矢量 SVG、自包含 HTML 与 Markdown Mermaid 风格门禁
 python3 scripts/lint_visuals.py --theme blueprint <diagram.svg> <report.html> <target.md>
+
+# 需要新数据图时，从已核对的输入生成。将要直接比较的独立图放在同一次检查里。
+python3 scripts/data_chart.py <charts.json> --out <report.html>
+python3 scripts/data_chart.py <charts.json> --check <report.html>
+python3 scripts/lint_visuals.py --theme blueprint <report.html>
 
 # 5. 代码头文件变更影响分析与受管章节幂等更新
 python3 scripts/doc_sync.py impact --before <old_src> --after <new_src> --docs <docs_dir>

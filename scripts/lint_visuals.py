@@ -11,6 +11,11 @@ import re
 import sys
 import xml.etree.ElementTree as ET
 
+if __package__:
+    from . import data_chart
+else:
+    import data_chart
+
 
 EXTERNAL_URL_RE = re.compile(r"^(?:https?:)?//", re.I)
 FONT_SIZE_RE = re.compile(r"font-size\s*:\s*([0-9.]+)\s*(?:px|pt)?", re.I)
@@ -66,7 +71,7 @@ def _parse_font_size(elem: ET.Element) -> float | None:
     return float(sm.group(1)) if sm else None
 
 
-def lint_svg_text(svg_text: str, label: str = "<inline-svg>", *, theme: str | None = None) -> list[dict]:
+def lint_svg_text(svg_text: str, label: str = "<inline-svg>", *, theme: str | None = None, scales=None) -> list[dict]:
     issues: list[dict] = []
     try:
         root = ET.fromstring(svg_text)
@@ -89,7 +94,15 @@ def lint_svg_text(svg_text: str, label: str = "<inline-svg>", *, theme: str | No
         except ValueError:
             issues.append({"severity": "error", "rule": "svg-invalid-viewbox", "target": label, "message": f"viewBox 非法：{vb}"})
 
-    allowed_hex = _allowed_theme_colors(theme) if theme else set()
+    # Only an exact, validated render may use the independent scientific palette.
+    managed = False
+    if data_chart.MARKER in root.attrib or any(data_chart.MARKER in m.attrib for m in root.findall(data_chart.METADATA)):
+        try:
+            data_chart.verify(root, scales if scales is not None else {})
+            managed = True
+        except (ValueError, RecursionError) as exc:
+            issues.append({'severity': 'error', 'rule': 'data-chart-invalid', 'target': label, 'message': str(exc)})
+    allowed_hex = _allowed_theme_colors(theme) if theme and not managed else set()
     off_palette: set[str] = set()
     has_white_bg = False
 
@@ -106,7 +119,7 @@ def lint_svg_text(svg_text: str, label: str = "<inline-svg>", *, theme: str | No
                 issues.append({"severity": "error", "rule": "svg-banned-event-attr", "target": label, "message": f"SVG 禁止事件属性 {attr_name}"})
             if attr_name.lower().endswith("href") and EXTERNAL_URL_RE.match(elem.attrib[attr_name].strip()):
                 issues.append({"severity": "error", "rule": "svg-external-ref", "target": label, "message": f"SVG 禁止外部网络引用 {elem.attrib[attr_name]}"})
-            if theme and attr_name.lower() in ("fill", "stroke", "style"):
+            if theme and not managed and attr_name.lower() in ("fill", "stroke", "style"):
                 for hx in HEX_COLOR_RE.findall(elem.attrib[attr_name]):
                     u = hx.upper()
                     if u in BANNED_NEON_HEXES or (allowed_hex and u not in allowed_hex):
@@ -146,12 +159,14 @@ class _HtmlInspector(HTMLParser):
             self.issues.append({"severity": "warning", "rule": "html-external-image", "target": self.label, "message": f"HTML 引用外部图片链接：{attr_map['src']}"})
 
 
-def lint_html_text(html_text: str, label: str = "<html-doc>", *, theme: str | None = None) -> list[dict]:
+def lint_html_text(html_text: str, label: str = "<html-doc>", *, theme: str | None = None, scales=None) -> list[dict]:
     inspector = _HtmlInspector(label)
     inspector.feed(html_text)
     issues = list(inspector.issues)
+    if scales is None:
+        scales = {}
     for idx, match in enumerate(re.finditer(r"<svg\b[^>]*>.*?</svg>", html_text, re.I | re.S), 1):
-        issues.extend(lint_svg_text(match.group(0), label=f"{label}#svg-{idx}", theme=theme))
+        issues.extend(lint_svg_text(match.group(0), label=f"{label}#svg-{idx}", theme=theme, scales=scales))
     return issues
 
 
@@ -179,13 +194,13 @@ def lint_markdown_mermaid(md_text: str, label: str = "<markdown>", *, theme: str
     return issues
 
 
-def lint_file(path: Path, *, theme: str | None = None) -> list[dict]:
+def lint_file(path: Path, *, theme: str | None = None, scales=None) -> list[dict]:
     text = path.read_text(encoding="utf-8-sig")
     suffix = path.suffix.lower()
     if suffix == ".svg":
-        return lint_svg_text(text, label=str(path), theme=theme)
+        return lint_svg_text(text, label=str(path), theme=theme, scales=scales)
     if suffix in (".html", ".htm"):
-        return lint_html_text(text, label=str(path), theme=theme)
+        return lint_html_text(text, label=str(path), theme=theme, scales=scales)
     if suffix in (".md", ".markdown"):
         return lint_markdown_mermaid(text, label=str(path), theme=theme)
     raise ValueError(f"unsupported visual file type: {path.suffix}")
@@ -199,10 +214,11 @@ def main(argv=None) -> int:
     args = parser.parse_args(argv)
 
     all_issues: dict[str, list[dict]] = {}
+    scales = {}
     has_error = False
     try:
         for f in args.files:
-            issues = lint_file(f, theme=args.theme)
+            issues = lint_file(f, theme=args.theme, scales=scales)
             all_issues[str(f)] = issues
             if any(i["severity"] == "error" for i in issues):
                 has_error = True

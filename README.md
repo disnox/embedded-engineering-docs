@@ -18,6 +18,20 @@
 
 覆盖设计规格、集成教程、测试验证、技术参考和应用分析五个家族，共 12 类文档。仓库文档可使用 Markdown、Mermaid 和独立 SVG，单文件评审稿可使用带内联 SVG 的静态 HTML。测试报告和故障分析可引用上游实验编号、固件版本、指标和真实波形。
 
+## 对比版本和工况
+
+> 按反馈转速减目标转速绘制误差热图。两版固件共用色标，缺测单独标出。保留正负号，超过 ±50 r/min 的格子另加标记。给我一份可打印的离线 HTML。
+
+在技能根目录可以用[构造数据](assets/data_charts.json)生成四张示例图，切换灰度和绿色盲模拟检查组名、方向、超差和缺测。只需 Python 3.10 或更高版本。
+
+```sh
+python scripts/data_chart.py assets/data_charts.json --out preview.html
+python scripts/data_chart.py assets/data_charts.json --check preview.html
+python scripts/lint_visuals.py --theme blueprint preview.html
+```
+
+单个 JSON 对象也能输出独立 SVG。输入字段、原始证据保护和人工复核项见[科学数据图](references/visuals/scientific-charts.md)。分享前核对图内嵌入的数值和来源是否适合公开。
+
 ## 检查 Markdown
 
 在仓库根目录用 Python 运行以下命令，将路径换成实际文档和实验目录。脚本仅使用 Python 标准库。
