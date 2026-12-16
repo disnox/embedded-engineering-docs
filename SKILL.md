@@ -58,7 +58,8 @@ description: 编写、改写、校对与审阅嵌入式工程文档（需求规�
 - 核对实验后决定是否写报告、增加文档类型或图表、分析代码变更影响时读 `references/extensions.md`。普通文档可独立离线处理。
 - 与测试和调试环节交接实验时，先核对[公共交接摘要](references/interop.md)中的验证层次、结论和观测范围。
 - 项目覆盖模板：`references/core/project-overrides-tpl.md`（仅在需要为项目初始化覆盖配置时读取）。
-- 图示选型与真伪隔离：`references/visuals/diagram-selection.md`（含图任务必读）。
+- 文档含图时读[图示选型与证据规则](references/visuals/diagram-selection.md)。先确定读者要核对的判断、信号或区间，再让它成为图中最醒目的对象。结构图白底深线，条件就近写在分支旁，灰度下仍能追踪路径。
+- 绘制波形和 MATLAB 阶跃图时读[波形与瞬态测量](references/visuals/waveforms.md)。主线深蓝，参照用虚线，关键点按测量定义标出。关联通道对齐时间轴，局部放大注明量程和单位。区分采样点、插值与仿真。
 - 绘制新图时从 [48 张 SVG 与图注](assets/figures/README.md) 中按编号选最接近的范例。结构图用工程符号，调度图用共同时间轴，波形把可复核的量标在相应样本旁。先用项目输入重新计算，再排图。用户挑选样式时提供[离线图册](assets/atlas.html)，其中所有波形和统计结果均为模拟数据。
 - 比较版本、绘制或审阅热力图、参数扫描图、偏差图、相位图时读[科学数据图](references/visuals/scientific-charts.md)。先判断读者要区分组别、大小、方向还是周期。核对同组色标、缺测、超差与离群点。原始波形保留来源和原图，深度润色、校对和审阅不擅自重绘。
 - 精排版开放画布与高清矢量框图：`references/visuals/editorial-html-and-svg.md`（输出精排版 HTML、整体思维导图或现代架构矢量图时必读）。

@@ -81,8 +81,8 @@ def _svg_defs(theme: dict, pid: str = "sb") -> str:
       <path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="{theme['roles']['alert']['stroke']}"/>
     </marker>
     <pattern id="{pid}_hatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
-      <rect width="7" height="7" fill="#F1F4F5"/>
-      <line x1="0" y1="0" x2="0" y2="7" stroke="#CBD5D8" stroke-width="1.2"/>
+      <rect width="7" height="7" fill="{theme['bg']}"/>
+      <line x1="0" y1="0" x2="0" y2="7" stroke="{theme['guide']}" stroke-width="0.85"/>
     </pattern>
   </defs>"""
 
@@ -120,6 +120,7 @@ def _draw_box(
     badge: str = "",
     math_sub: bool = False,
     boundary: bool = True,
+    focal: bool = False,
 ) -> str:
     r = theme["roles"].get(role, theme["roles"]["regular"])
     sw = theme["stroke_focus_w"] if role in ("primary", "gate", "alert") else theme["stroke_w"]
@@ -128,7 +129,11 @@ def _draw_box(
     if role in ("primary", "alert"):
         ink = r["stroke"]
     out = []
-    if boundary:
+    if focal:
+        fill = theme['roles']['alert']['stroke'] if role == 'alert' else theme['line_focus']
+        r = dict(r, sub=theme['bg'], stroke=fill)
+        ink = theme['bg']
+    if boundary or focal:
         out.append(f'  <rect x="{x:g}" y="{y:g}" width="{w:g}" height="{h:g}" fill="{fill}" stroke="{r["stroke"]}" stroke-width="{sw:g}"/>')
     cx = x + w / 2
     t_str = f"{badge} {title}".strip() if badge else title
@@ -203,6 +208,7 @@ def render_mindmap(spec: dict) -> str:
         header_svg,
     ]
     trunk = x_root + rw + 26
+    parts.append(f'  <rect x="{x_root:g}" y="{y_root:g}" width="{rw:g}" height="{rh:g}" fill="{theme["line_focus"]}"/>')
     parts.append(f'  <path d="M{x_root+rw:g} {root_cy:g} H{trunk:g} M{trunk:g} {branch_centers[0]:g} V{branch_centers[-1]:g}" fill="none" stroke="{theme["ink"]}"/>')
     if root_sub:
         parts.append(
@@ -218,7 +224,7 @@ def render_mindmap(spec: dict) -> str:
 
     for idx, (b, cy, lys) in enumerate(zip(branches, branch_centers, leaf_positions), 1):
         num = str(b.get("id", f"{idx:02d}"))
-        is_focal = bool(b.get("focal", idx == 1))
+        is_focal = bool(b.get("focal"))
         role = str(b.get("role", "primary" if is_focal else "regular"))
         r = theme["roles"].get(role, theme["roles"]["regular"])
         stroke = r["stroke"]
@@ -277,6 +283,7 @@ def render_architecture(spec: dict) -> str:
 
     node_geom: dict[str, tuple[float, float, float, float, int]] = {}
     band_w = width - pad_x * 2
+    focal_node = next((n for layer in layers for n in layer.get('nodes') or [] if n.get('focal')), None)
     for li, layer in enumerate(layers):
         by = top_y + 6.0 + li * (band_h + band_gap)
         badge = str(layer.get("badge", f"L{li + 1}"))
@@ -296,7 +303,7 @@ def render_architecture(spec: dict) -> str:
             nbadge = str(nd.get("badge", ""))
             parts.append(
                 _draw_box(nx, ny, max_node_w, node_h, str(nd["title"]), str(nd.get("sub", "")), role, fonts, theme,
-                          badge=nbadge, boundary=False)
+                          badge=nbadge, boundary=False, focal=nd is focal_node)
             )
             node_geom[str(nd["id"])] = (nx, ny, max_node_w, node_h, li)
 
@@ -362,111 +369,135 @@ def render_architecture(spec: dict) -> str:
 
 
 def render_pipeline(spec: dict) -> str:
+    """Keep forward moves, retries and rejected inputs on distinct tracks."""
     fonts, theme = load_tokens()
     steps = spec.get("steps") or []
     if not steps:
         raise ValueError("pipeline requires at least one step")
+    indices = {str(step["id"]): i for i, step in enumerate(steps)}
+    if len(indices) != len(steps):
+        raise ValueError("pipeline step ids must be unique")
+    ink, blue, red = theme["ink"], theme["line_focus"], theme["roles"]["alert"]["stroke"]
+    labels = [f'{s.get("badge", "")} {s["title"]}'.strip() for s in steps]
+    gates = [bool(s.get("gate") or s.get("reject") or s.get("role") == "gate") for s in steps]
+    # Use a single solid decision, even when a workflow has several tests.
+    focus = next((i for i, s in enumerate(steps) if s.get("focal")),
+                 next((i for i, gate in enumerate(gates) if gate), None))
+    widths, heights = [], []
+    for i, (s, caption) in enumerate(zip(steps, labels)):
+        sub = str(s.get("sub", ""))
+        text_width = max(estimate_text_px(caption, 17), estimate_text_px(sub, 13))
+        if gates[i]:
+            # Allow for the sloping sides at the outer corners of each line of text.
+            widths.append(max(144, round(text_width * (1.9 if sub else 1.5) + 24)))
+            heights.append(116 if sub else 86)
+        else:
+            widths.append(max(108, round(text_width + 30)))
+            heights.append(64 if sub else 46)
+    rejects = [(i, s["reject"]) for i, s in enumerate(steps) if s.get("reject")]
+    gaps = []
+    for i, step in enumerate(steps[:-1]):
+        note_width = estimate_text_px(str(step.get("pass_label", "")), 14)
+        reject_label = (step.get("reject") or {}).get("label", "")
+        gaps.append(max((widths[i]+widths[i+1])/2 + max(40, note_width+24),
+                        estimate_text_px(str(reject_label), 15) + 36))
 
-    step_ws: list[float] = []
-    for st in steps:
-        is_gate = bool(st.get("gate", st.get("role") == "gate"))
-        extra = 42.0 if is_gate else 32.0
-        w = max(92.0, estimate_text_px(str(st["title"]), 12.5) + extra, estimate_text_px(str(st.get("sub", "")), 10.8) + 26.0)
-        step_ws.append(round(w))
+    loops = []
+    for loop in spec.get("loops") or []:
+        src, dst = str(loop["from"]), str(loop["to"])
+        if src not in indices or dst not in indices:
+            raise ValueError(f"pipeline loop references unknown step: {loop}")
+        a, b = indices[src], indices[dst]
+        caption = str(loop.get("label", ""))
+        if a != b:
+            start, end = sorted((a, b))
+            # Long notes must fit over their span without running into the next return.
+            gaps[start] += max(0, estimate_text_px(caption, 15)+36 - sum(gaps[start:end]))
+        else:
+            widths[a] = max(widths[a], estimate_text_px(caption, 15))
+        loops.append((a, b, caption))
+    loops.sort(key=lambda item: abs(item[0]-item[1]))
+    left, right = widths[0]/2+18, widths[-1]/2+18
+    title = str(spec.get("title", "Pipeline"))
+    subtitle = str(spec.get("subtitle", ""))
+    header_width = estimate_text_px(title, 15) + estimate_text_px(subtitle, 11) + 72 if subtitle else 0
+    width = max(800 if len(steps) >= 5 else 0, round(left + sum(gaps) + right), round(header_width))
+    extra = (width-left-sum(gaps)-right) / max(1, len(gaps))
+    centers = [left if gaps else width/2]
+    for gap in gaps:
+        centers.append(centers[-1]+gap+extra)
 
-    gaps = [max(32.0, estimate_text_px(str(st.get("pass_label", "")), 10.2) + 18.0) for st in steps[:-1]]
-    total_row_w = sum(step_ws) + sum(gaps)
-    width = max(680.0, round(total_row_w + 48.0))
-    has_reject = any(st.get("reject") for st in steps)
-    has_loops = bool(spec.get("loops"))
-
-    header_svg, top_y = _svg_header(str(spec.get("title", "")), str(spec.get("subtitle", "")), width, fonts, theme)
-    row_y = top_y + 18.0
-    row_h = 50.0
-    loop_offset = 122.0 if has_reject else 74.0
-    height = round(row_y + row_h + (122.0 if (has_reject or has_loops) else 32.0))
-    if has_loops:
-        height = round(row_y + row_h + loop_offset + 26 * len(spec["loops"]))
-
+    # Reserve the right margin for the longest branch. A single right-edge
+    # rejection may turn left, where there are no other stems to cross.
+    branches = []
+    for i, reject in reversed(rejects):
+        cx = centers[i]
+        text_width = max(estimate_text_px(str(reject['title']), 17),
+                         estimate_text_px(str(reject.get('sub', '')), 13))
+        space = max(text_width + 80, estimate_text_px(str(reject.get('label', '')), 15) + 36)
+        direction = -1 if len(rejects) == 1 and width-cx < space <= cx else 1
+        if direction == 1:
+            width = max(width, round(cx + space))
+        branches.append((i, reject, direction, text_width))
+    header, top = _svg_header(title, subtitle, width, fonts, theme)
+    half_h = max(heights)/2
+    axis = top + half_h + (44*len(loops)+8 if loops else 8)
+    height = round(axis + half_h + (90+54*(len(rejects)-1) if rejects else 24))
     parts = [
-        f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {width:g} {height:g}" role="img" aria-label="{escape(str(spec.get("title", "Pipeline")))}">',
+        f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {width:g} {height:g}" role="img" aria-label="{escape(title)}" font-family="{fonts["sans"]}">',
         _svg_defs(theme, "pl"),
-        f'  <rect width="{width:g}" height="{height:g}" fill="{theme["bg"]}"/>',
-        header_svg,
+        f'  <rect width="{width:g}" height="{height:g}" fill="{theme["bg"]}"/>', header,
     ]
 
-    geom: dict[str, tuple[float, float, float, float]] = {}
-    cur_x = (width - total_row_w) / 2.0
-    for i, (st, w) in enumerate(zip(steps, step_ws)):
-        is_gate = bool(st.get("gate", st.get("role") == "gate"))
-        role = str(st.get("role", "gate" if is_gate else "regular"))
-        cx, cy = cur_x + w / 2, row_y + row_h / 2
-        parts.append(_draw_box(cur_x, cy - 48, w, 40, str(st["title"]), str(st.get("sub", "")),
-                               role, fonts, theme, badge=str(st.get("badge", "")), boundary=False))
-        parts.append(f'  <circle cx="{cx:g}" cy="{cy:g}" r="5" fill="#FFFFFF" stroke="{theme["roles"]["gate" if is_gate else "regular"]["stroke"]}" stroke-width="1.5"/>')
-        y, h = cy - 5, 10
-        geom[str(st["id"])] = (cur_x, y, w, h)
+    def label(x, y, value, color, size, anchor="middle", weight=500):
+        if value:
+            parts.append(f'  <text x="{x:g}" y="{y:g}" text-anchor="{anchor}" font-size="{size:g}" font-weight="{weight}" fill="{color}">{escape(str(value))}</text>')
 
-        if i < len(steps) - 1:
-            g = gaps[i]
-            x1, x2 = cur_x + w / 2 + 5, cur_x + w + g + step_ws[i+1] / 2 - 6
-            ym = row_y + row_h / 2.0
-            focus = role in ("primary", "gate")
-            col = theme["line_focus"] if focus else theme["line"]
-            mk = "url(#pl_arr_f)" if focus else "url(#pl_arr)"
-            parts.append(
-                f'  <line x1="{x1:g}" y1="{ym:g}" x2="{x2:g}" y2="{ym:g}" stroke="{col}" stroke-width="{theme["stroke_focus_w"] if focus else 1.2:g}" marker-end="{mk}"/>'
-            )
-            plab = str(st.get("pass_label", ""))
-            if plab:
-                parts.append(
-                    f'  <text x="{cur_x+w+g/2:g}" y="{ym - 8:g}" text-anchor="middle" font-family="{fonts["sans"]}" font-size="10.2" font-weight="700" fill="{theme["line_focus"]}">{escape(plab)}</text>'
-                )
+    def edge(d, kind, color, stroke):
+        parts.append(f'  <path d="{d}" fill="none" stroke="{color}" stroke-width="{stroke:g}" marker-end="url(#pl_arr{kind})"/>')
 
-        rej = st.get("reject")
-        if rej:
-            rw = max(132.0, estimate_text_px(str(rej["title"]), 12.2) + 38.0, estimate_text_px(str(rej.get("sub", "")), 10.8) + 26.0)
-            cx = cur_x + w / 2.0
-            rx_box = max(20.0, min(width - rw - 20.0, cx - rw / 2.0))
-            ry_box = row_y + row_h + 52.0
-            parts.append(
-                f'  <line x1="{cx:g}" y1="{y + h:g}" x2="{cx:g}" y2="{ry_box - 2:g}" stroke="{theme["roles"]["alert"]["stroke"]}" stroke-width="1.4" marker-end="url(#pl_arr_a)"/>'
-            )
-            rlab = str(rej.get("label", ""))
-            if rlab:
-                parts.append(
-                    f'  <text x="{cx + 8:g}" y="{y + h + (ry_box - (y + h))/2 + 3:g}" font-family="{fonts["sans"]}" font-size="10.2" font-weight="700" fill="{theme["roles"]["alert"]["stroke"]}">{escape(rlab)}</text>'
-                )
-            parts.append(
-                _draw_box(rx_box, ry_box, rw, 46.0, str(rej["title"]), str(rej.get("sub", "")), "alert", fonts, theme,
-                          boundary=False)
-            )
+    for i, (s, cx) in enumerate(zip(steps, centers)):
+        color = red if s.get("role") == "alert" else blue if gates[i] or s.get("role") == "primary" or i == focus else ink
+        fill = color if i == focus else theme["bg"]
+        x, y = cx-widths[i]/2, axis-heights[i]/2
+        if gates[i]:
+            points = f'{x:g},{axis:g} {cx:g},{y:g} {x+widths[i]:g},{axis:g} {cx:g},{axis+heights[i]/2:g}'
+            parts.append(f'  <polygon points="{points}" fill="{fill}" stroke="{color}" stroke-width="1.6"/>')
+        else:
+            parts.append(f'  <rect x="{x:g}" y="{y:g}" width="{widths[i]}" height="{heights[i]}" fill="{fill}" stroke="{color}" stroke-width="1.4"/>')
+        label(cx, axis-3 if s.get('sub') else axis+6, labels[i], theme['bg'] if i == focus else color,
+              17, weight=700 if i == focus else 500)
+        label(cx, axis+17, s.get('sub'), theme['bg'] if i == focus else theme['ink_sub'], 13)
+        if i < len(gaps):
+            start, end = cx+widths[i]/2, centers[i+1]-widths[i+1]/2
+            edge(f'M{start:g} {axis:g}H{end-2:g}', '', ink, 1.75)
+            label((start+end)/2, axis-12, s.get("pass_label"), blue, 14, weight=600)
 
-        cur_x += w + (gaps[i] if i < len(gaps) else 0.0)
+    # A retry starts and ends on the corresponding outlines, not on free text.
+    for j, (a, b, caption) in enumerate(loops):
+        x1, x2 = centers[a], centers[b]
+        y1, y2 = axis-heights[a]/2, axis-heights[b]/2
+        if a == b:
+            x1, x2 = x1+22, x2-22
+            if gates[a]:
+                y1 = y2 = y1+22*heights[a]/widths[a]
+        y = axis-half_h-27-j*44
+        edge(f'M{x1:g} {y1:g}V{y:g}H{x2:g}V{y2-2:g}', '_f', blue, 1.85)
+        label((x1+x2)/2, y-11, caption, blue, 15)
 
-    for li, lp in enumerate(spec.get("loops") or []):
-        src = geom.get(str(lp["from"]))
-        dst = geom.get(str(lp["to"]))
-        if not src or not dst:
-            raise ValueError(f"pipeline loop references unknown step: {lp}")
-        sx = src[0] + src[2] / 2.0
-        sy = src[1] + src[3]
-        dx = dst[0] + dst[2] / 2.0
-        dy = dst[1] + dst[3]
-        loop_y = row_y + row_h + loop_offset + li * 26.0
-        parts.append(
-            f'  <path d="M {sx:g} {sy:g} L {sx:g} {loop_y:g} L {dx:g} {loop_y:g} L {dx:g} {dy + 2:g}" fill="none" stroke="{theme["line_dash"]}" stroke-width="1.2" stroke-dasharray="5 4" marker-end="url(#pl_arr)"/>'
-        )
-        llab = str(lp.get("label", ""))
-        if llab:
-            lx = (sx + dx) / 2.0
-            loop_y += 13
-            parts.append(
-                f'  <text x="{lx:g}" y="{loop_y + 3.5:g}" text-anchor="middle" font-family="{fonts["sans"]}" font-size="10.2" fill="{theme["ink_sub"]}">{escape(llab)}</text>'
-            )
-
-    parts.append("</svg>")
-    return "\n".join(p for p in parts if p) + "\n"
+    for j, (i, reject, direction, text_width) in enumerate(branches):
+        cx = centers[i]
+        y = axis+half_h+54+54*j
+        start = axis+heights[i]/2
+        available = (width-cx if direction == 1 else cx) - text_width - 22
+        tx = cx+direction*min(122, available)
+        anchor = 'start' if direction == 1 else 'end'
+        edge(f'M{cx:g} {start:g}V{y:g}H{tx-direction*12:g}', '_a', red, 2)
+        label(cx+direction*12, axis+half_h+32, reject.get('label'), red, 15, anchor, 600)
+        label(tx, y+6, reject['title'], red, 17, anchor, 700)
+        label(tx, y+26, reject.get('sub'), theme['ink_sub'], 13, anchor)
+    parts.append('</svg>')
+    return '\n'.join(part for part in parts if part)+'\n'
 
 
 def render_bitfield(spec: dict) -> str:
@@ -510,7 +541,7 @@ def render_bitfield(spec: dict) -> str:
         x_left = x0 + (total_bits - 1 - msb) * bw
         x_right = x0 + (total_bits - lsb) * bw
         parts.append(
-            f'  <line x1="{x_left:.1f}" y1="{y_box - 17:g}" x2="{x_left:.1f}" y2="{y_box:g}" stroke="#CBD5D8" stroke-width="0.8"/>'
+            f'  <line x1="{x_left:.1f}" y1="{y_box - 17:g}" x2="{x_left:.1f}" y2="{y_box:g}" stroke="{theme["guide"]}" stroke-width="0.8"/>'
         )
         parts.append(
             f'  <text x="{x_left + 3.5:.1f}" y="{y_box - 6:g}" font-family="{fonts["mono"]}" font-size="10" fill="{theme["ink_muted"]}">{msb}</text>'
@@ -520,9 +551,12 @@ def render_bitfield(spec: dict) -> str:
                 f'  <text x="{x_right - 3.5:.1f}" y="{y_box - 6:g}" text-anchor="end" font-family="{fonts["mono"]}" font-size="10" fill="{theme["ink_muted"]}">{lsb}</text>'
             )
     parts.append(
-        f'  <line x1="{x0 + total_w:.1f}" y1="{y_box - 17:g}" x2="{x0 + total_w:.1f}" y2="{y_box:g}" stroke="#CBD5D8" stroke-width="0.8"/>'
+        f'  <line x1="{x0 + total_w:.1f}" y1="{y_box - 17:g}" x2="{x0 + total_w:.1f}" y2="{y_box:g}" stroke="{theme["guide"]}" stroke-width="0.8"/>'
     )
 
+    # The access type remains visible even in a monochrome printout.
+    focus = next((f for f in fields if f.get("focal")),
+                 next((f for f in fields if f.get("role") == "alert"), None))
     for f in fields:
         msb, lsb = int(f["msb"]), int(f["lsb"])
         name = str(f["name"])
@@ -531,11 +565,14 @@ def render_bitfield(spec: dict) -> str:
         x_left = x0 + (total_bits - 1 - msb) * bw
         w = (msb - lsb + 1) * bw
         if role == "reserved":
-            stroke, fill, sub_col, sw = "#9CABB0", "url(#bf_hatch)", "#4E6069", 1.05
+            stroke, fill, sub_col, sw = theme["band_border"], "url(#bf_hatch)", theme["ink_sub"], 1.05
         else:
             r = theme["roles"].get(role, theme["roles"]["regular"])
             stroke, fill, sub_col = r["stroke"], r["fill"], r["sub"]
             sw = theme["stroke_focus_w"] if role in ("primary", "alert") else theme["stroke_w"]
+        name_color = theme["ink"]
+        if f is focus and role != "reserved":
+            fill, name_color, sub_col = stroke, theme["bg"], theme["bg"]
         parts.append(
             f'  <rect x="{x_left:.1f}" y="{y_box:g}" width="{w:.1f}" height="{h_box:g}" fill="{fill}" stroke="{stroke}" stroke-width="{sw:g}"/>'
         )
@@ -545,8 +582,12 @@ def render_bitfield(spec: dict) -> str:
         short_name = name if estimate_text_px(name, 11.0) + 10 <= w else name.split("_")[0]
         short_meta = meta_full if estimate_text_px(meta_full, 10.0) + 8 <= w else access
         fsize = 11.2 if w >= 72 else 10.0
+        if role == "reserved":
+            # Leave a white window behind the label in the dark reserved-bit hatch.
+            window = min(w-4, max(estimate_text_px(short_name, fsize), estimate_text_px(short_meta, 10)) + 12)
+            parts.append(f'  <rect x="{cx-window/2:.1f}" y="{y_box+9:g}" width="{window:.1f}" height="37" fill="{theme["bg"]}"/>')
         parts.append(
-            f'  <text x="{cx:.1f}" y="{y_box + 24:g}" text-anchor="middle" font-family="{fonts["mono"]}" font-size="{fsize:g}" font-weight="700" fill="{theme["ink"]}">{escape(short_name)}</text>'
+            f'  <text x="{cx:.1f}" y="{y_box + 24:g}" text-anchor="middle" font-family="{fonts["mono"]}" font-size="{fsize:g}" font-weight="700" fill="{name_color}">{escape(short_name)}</text>'
         )
         parts.append(
             f'  <text x="{cx:.1f}" y="{y_box + 42:g}" text-anchor="middle" font-family="{fonts["mono"]}" font-size="10" fill="{sub_col}">{escape(short_meta)}</text>'
@@ -559,7 +600,7 @@ def render_bitfield(spec: dict) -> str:
         role = str(f.get("role", "reserved" if name.upper().startswith("RES") else "regular"))
         if role == "reserved":
             parts.append(
-                f'  <rect x="{tx:g}" y="{ty - 9.5:g}" width="9" height="9" fill="url(#bf_hatch)" stroke="#9CABB0" stroke-width="0.8"/>'
+                f'  <rect x="{tx:g}" y="{ty - 9.5:g}" width="9" height="9" fill="url(#bf_hatch)" stroke="{theme["band_border"]}" stroke-width="0.8"/>'
             )
         else:
             r = theme["roles"].get(role, theme["roles"]["regular"])
@@ -592,6 +633,8 @@ def render_control_loop(spec: dict) -> str:
     ]
     arrow_gap = 64.0
     ff_idx = int(ff.get("after_block", 0)) if ff else -1
+    if ff and not 0 <= ff_idx < len(blocks):
+        raise ValueError("feedforward.after_block must refer to a forward block")
 
     # Layout x positions
     cur_x = 112.0
@@ -632,7 +675,7 @@ def render_control_loop(spec: dict) -> str:
         f'  <text x="26" y="{y_mid + 14:g}" font-family="{fonts["mono"]}" font-size="11.5" fill="{theme["ink_muted"]}">{format_math_tspans(str(inp.get("symbol", "r")))}</text>'
     )
     parts.append(
-        f'  <line x1="94" y1="{y_mid:g}" x2="{sum1_cx - 17:g}" y2="{y_mid:g}" stroke="{theme["line_focus"]}" stroke-width="{theme["stroke_focus_w"]:g}" marker-end="url(#cl_arr_f)"/>'
+        f'  <line x1="94" y1="{y_mid:g}" x2="{sum1_cx - 17:g}" y2="{y_mid:g}" stroke="{theme["line"]}" stroke-width="1.4" marker-end="url(#cl_arr)"/>'
     )
     parts.append(
         f'  <circle cx="{sum1_cx:g}" cy="{y_mid:g}" r="15" fill="#FFFFFF" stroke="{theme["ink"]}" stroke-width="1.35"/>'
@@ -643,15 +686,18 @@ def render_control_loop(spec: dict) -> str:
     parts.append(f'  <text x="{sum1_cx - 24:g}" y="{y_mid - 8:g}" font-family="{fonts["mono"]}" font-size="12" fill="{theme["ink"]}">+</text>')
     if fb:
         parts.append(
-            f'  <text x="{sum1_cx + 10:g}" y="{y_mid + 30:g}" font-family="{fonts["mono"]}" font-size="13" font-weight="700" fill="{theme["roles"]["alert"]["stroke"]}">−</text>'
+            f'  <text x="{sum1_cx + 10:g}" y="{y_mid + 30:g}" font-family="{fonts["mono"]}" font-size="13" font-weight="700" fill="{theme["ink"]}">−</text>'
         )
 
     # Forward blocks & connectors
     prev_x = sum1_cx + 15.0
     for idx, (b, bx, bw) in enumerate(zip(blocks, block_xs, block_ws)):
         in_lab = str(b.get("in_label", ""))
+        after_sum = bool(ff) and idx == ff_idx + 1
+        st, sw, marker = ((theme["line_focus"], 2, "cl_arr_f") if after_sum
+                          else (theme["line"], 1.45, "cl_arr"))
         parts.append(
-            f'  <line x1="{prev_x:g}" y1="{y_mid:g}" x2="{bx - 2:g}" y2="{y_mid:g}" stroke="{theme["line_focus"] if idx <= 1 else theme["line"]}" stroke-width="{theme["stroke_focus_w"] if idx <= 1 else 1.3:g}" marker-end="{"url(#cl_arr_f)" if idx <= 1 else "url(#cl_arr)"}"/>'
+            f'  <line x1="{prev_x:g}" y1="{y_mid:g}" x2="{bx - 2:g}" y2="{y_mid:g}" stroke="{st}" stroke-width="{sw:g}" marker-end="url(#{marker})"/>'
         )
         if in_lab:
             parts.append(
@@ -666,7 +712,7 @@ def render_control_loop(spec: dict) -> str:
 
         if idx == ff_idx and ff_cx is not None:
             parts.append(
-                f'  <line x1="{prev_x:g}" y1="{y_mid:g}" x2="{ff_cx - 17:g}" y2="{y_mid:g}" stroke="{theme["line_focus"]}" stroke-width="{theme["stroke_focus_w"]:g}" marker-end="url(#cl_arr_f)"/>'
+                f'  <line x1="{prev_x:g}" y1="{y_mid:g}" x2="{ff_cx - 17:g}" y2="{y_mid:g}" stroke="{theme["line"]}" stroke-width="1.45" marker-end="url(#cl_arr)"/>'
             )
             ff_in = str(ff.get("in_label", ""))
             if ff_in:
@@ -674,22 +720,25 @@ def render_control_loop(spec: dict) -> str:
                     f'  <text x="{(prev_x + ff_cx - 15)/2:g}" y="{y_mid - 8:g}" text-anchor="middle" font-family="{fonts["mono"]}" font-size="11" fill="{theme["ink_sub"]}">{format_math_tspans(ff_in)}</text>'
                 )
             parts.append(
-                f'  <circle cx="{ff_cx:g}" cy="{y_mid:g}" r="15" fill="#FFFFFF" stroke="{theme["ink"]}" stroke-width="1.35"/>'
+                f'  <circle cx="{ff_cx:g}" cy="{y_mid:g}" r="15" fill="{theme["line_focus"]}" stroke="{theme["line_focus"]}" stroke-width="1.35"/>'
             )
             parts.append(
-                f'  <text x="{ff_cx:g}" y="{y_mid + 4.5:g}" text-anchor="middle" font-family="{fonts["mono"]}" font-size="13" font-weight="700" fill="{theme["ink"]}">+</text>'
+                f'  <text x="{ff_cx:g}" y="{y_mid + 6:g}" text-anchor="middle" font-family="{fonts["mono"]}" font-size="19" font-weight="700" fill="{theme["bg"]}">+</text>'
             )
             parts.append(
-                f'  <line x1="{ff_cx:g}" y1="{y_mid - 46:g}" x2="{ff_cx:g}" y2="{y_mid - 17:g}" stroke="{theme["line_focus"]}" stroke-width="1.3" marker-end="url(#cl_arr_f)"/>'
+                f'  <line x1="{ff_cx:g}" y1="{y_mid - 46:g}" x2="{ff_cx:g}" y2="{y_mid - 17:g}" stroke="{theme["line_focus"]}" stroke-width="2" marker-end="url(#cl_arr_f)"/>'
             )
             parts.append(
-                f'  <text x="{ff_cx:g}" y="{y_mid - 53:g}" text-anchor="middle" font-family="{fonts["sans"]}" font-size="11" fill="{theme["line_focus"]}">{format_math_tspans(str(ff.get("label", "前馈")))}</text>'
+                f'  <text x="{ff_cx:g}" y="{y_mid - 55:g}" text-anchor="middle" font-family="{fonts["sans"]}" font-size="13" font-weight="600" fill="{theme["line_focus"]}">{format_math_tspans(str(ff.get("label", "前馈")))}</text>'
             )
             prev_x = ff_cx + 15.0
 
-    # Output arrow
+    # The output can itself be the result of a final feedforward summation.
+    final_sum = ff_idx == len(blocks)-1
+    st, sw, marker = ((theme["line_focus"], 2, "cl_arr_f") if final_sum
+                      else (theme["line"], 1.35, "cl_arr"))
     parts.append(
-        f'  <line x1="{prev_x:g}" y1="{y_mid:g}" x2="{end_x - 2:g}" y2="{y_mid:g}" stroke="{theme["line"]}" stroke-width="1.35" marker-end="url(#cl_arr)"/>'
+        f'  <line x1="{prev_x:g}" y1="{y_mid:g}" x2="{end_x - 2:g}" y2="{y_mid:g}" stroke="{st}" stroke-width="{sw:g}" marker-end="url(#{marker})"/>'
     )
     parts.append(
         f'  <text x="{tap_x:g}" y="{y_mid - 9:g}" text-anchor="middle" font-family="{fonts["mono"]}" font-size="11.2" font-weight="700" fill="{theme["ink"]}">{format_math_tspans(str(outp.get("symbol", "y")))}</text>'
@@ -702,13 +751,13 @@ def render_control_loop(spec: dict) -> str:
         fb_w = max(154.0, estimate_text_px(fb_title, 12.2) + 32.0, estimate_text_px(fb_sub, 10.6) + 24.0)
         fb_x = (sum1_cx + tap_x) / 2.0 - fb_w / 2.0
         parts.append(
-            f'  <path d="M {tap_x:g} {y_mid:g} L {tap_x:g} {fb_y:g} L {fb_x + fb_w + 2:g} {fb_y:g}" fill="none" stroke="{theme["line_dash"]}" stroke-width="1.25" stroke-dasharray="5 4" marker-end="url(#cl_arr)"/>'
+            f'  <path d="M {tap_x:g} {y_mid:g} L {tap_x:g} {fb_y:g} L {fb_x + fb_w + 2:g} {fb_y:g}" fill="none" stroke="{theme["line_focus"]}" stroke-width="1.45" stroke-dasharray="6 4" marker-end="url(#cl_arr_f)"/>'
         )
         parts.append(
             _draw_box(fb_x, fb_y - 21.0, fb_w, 42.0, fb_title, fb_sub, "neutral", fonts, theme)
         )
         parts.append(
-            f'  <path d="M {fb_x:g} {fb_y:g} L {sum1_cx:g} {fb_y:g} L {sum1_cx:g} {y_mid + 17:g}" fill="none" stroke="{theme["line_dash"]}" stroke-width="1.25" stroke-dasharray="5 4" marker-end="url(#cl_arr_a)"/>'
+            f'  <path d="M {fb_x:g} {fb_y:g} L {sum1_cx:g} {fb_y:g} L {sum1_cx:g} {y_mid + 17:g}" fill="none" stroke="{theme["line_focus"]}" stroke-width="1.45" stroke-dasharray="6 4" marker-end="url(#cl_arr_f)"/>'
         )
         fb_lab = str(fb.get("label", ""))
         if fb_lab:

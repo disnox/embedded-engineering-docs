@@ -9,7 +9,7 @@
 ### 1 双域分层交互架构图（外层 `TB` + 子图内 `LR`，杜绝回边坍塌）
 
 ```mermaid
-%%{init: {'theme': 'base', 'themeVariables': {'fontFamily': 'Microsoft YaHei, PingFang SC, sans-serif', 'fontSize': '14px', 'primaryColor': '#FFFFFF', 'primaryTextColor': '#17222A', 'primaryBorderColor': '#4E6069', 'lineColor': '#17222A', 'secondaryColor': '#F1F4F5', 'tertiaryColor': '#FFFFFF', 'clusterBkg': '#FFFFFF', 'clusterBorder': '#CBD5D8', 'edgeLabelBackground': '#FFFFFF'}, 'flowchart': {'curve': 'stepAfter', 'nodeSpacing': 40, 'rankSpacing': 48, 'padding': 12}}}%%
+%%{init: {'theme': 'base', 'themeVariables': {'fontFamily': 'Microsoft YaHei, PingFang SC, sans-serif', 'fontSize': '14px', 'primaryColor': '#FFFFFF', 'primaryTextColor': '#17222A', 'primaryBorderColor': '#4E6069', 'lineColor': '#17222A', 'secondaryColor': '#FFFFFF', 'tertiaryColor': '#FFFFFF', 'clusterBkg': '#FFFFFF', 'clusterBorder': '#66717A', 'edgeLabelBackground': '#FFFFFF'}, 'flowchart': {'curve': 'stepAfter', 'nodeSpacing': 40, 'rankSpacing': 48, 'padding': 12}}}%%
 flowchart TB
     subgraph HOST["主机离线侧"]
         direction LR
@@ -31,18 +31,18 @@ flowchart TB
 
     classDef sw fill:#FFFFFF,stroke:#4E6069,color:#17222A,stroke-width:1.15px
     classDef hw fill:#FFFFFF,stroke:#4E6069,color:#17222A,stroke-width:1.15px
-    classDef data fill:#F1F4F5,stroke:#4E6069,color:#17222A
-    classDef node fill:#FFFFFF,stroke:#17222A,color:#17222A
+    classDef data fill:#FFFFFF,stroke:#4E6069,color:#17222A
+    classDef focus fill:#003366,stroke:#003366,color:#FFFFFF,stroke-width:1.5px
     class H1,H2,H3,H4 sw
     class D1,D3,D5 hw
     class D4 data
-    class D2 node
+    class D2 focus
 ```
 
 ### 2 分阶段与平衡双路径算法流水线（短菱形 + 均衡子图）
 
 ```mermaid
-%%{init: {'theme': 'base', 'themeVariables': {'fontFamily': 'Microsoft YaHei, PingFang SC, sans-serif', 'fontSize': '14px', 'primaryColor': '#FFFFFF', 'primaryTextColor': '#17222A', 'primaryBorderColor': '#4E6069', 'lineColor': '#17222A', 'secondaryColor': '#F1F4F5', 'tertiaryColor': '#FFFFFF', 'clusterBkg': '#FFFFFF', 'clusterBorder': '#CBD5D8', 'edgeLabelBackground': '#FFFFFF'}, 'flowchart': {'curve': 'stepAfter', 'nodeSpacing': 40, 'rankSpacing': 48, 'padding': 12}}}%%
+%%{init: {'theme': 'base', 'themeVariables': {'fontFamily': 'Microsoft YaHei, PingFang SC, sans-serif', 'fontSize': '14px', 'primaryColor': '#FFFFFF', 'primaryTextColor': '#17222A', 'primaryBorderColor': '#4E6069', 'lineColor': '#17222A', 'secondaryColor': '#FFFFFF', 'tertiaryColor': '#FFFFFF', 'clusterBkg': '#FFFFFF', 'clusterBorder': '#66717A', 'edgeLabelBackground': '#FFFFFF'}, 'flowchart': {'curve': 'stepAfter', 'nodeSpacing': 40, 'rankSpacing': 48, 'padding': 12}}}%%
 flowchart TB
     IN(["双向采样<br/>基准与反馈"]) --> P1
 
@@ -70,22 +70,24 @@ flowchart TB
     P3 --> A1
     P3 --> B1
 
-    classDef data fill:#F1F4F5,stroke:#4E6069,color:#17222A
+    classDef data fill:#FFFFFF,stroke:#4E6069,color:#17222A
     classDef sw fill:#FFFFFF,stroke:#4E6069,color:#17222A,stroke-width:1.15px
     classDef hw fill:#FFFFFF,stroke:#4E6069,color:#17222A,stroke-width:1.15px
-    classDef gate fill:#FFFFFF,stroke:#15556B,color:#17222A
-    classDef err fill:#FFFFFF,stroke:#B24B2E,color:#B24B2E
+    classDef gate fill:#FFFFFF,stroke:#003366,color:#17222A
+    classDef focus fill:#003366,stroke:#003366,color:#FFFFFF,stroke-width:1.5px
+    classDef err fill:#FFFFFF,stroke:#8B171C,color:#8B171C
     class IN,A3,B4 data
     class P1,P3,B1,B3 sw
     class A1,A2 hw
-    class P2,B2 gate
+    class P2 focus
+    class B2 gate
     class E1,E2 err
 ```
 
 ### 3 扁平化时序图（`sequenceDiagram` + `autonumber`，禁嵌套 `alt`）
 
 ```mermaid
-%%{init: {'theme': 'base', 'themeVariables': {'fontFamily': 'Microsoft YaHei, PingFang SC, sans-serif', 'fontSize': '14px', 'actorBkg': '#FFFFFF', 'actorBorder': '#4E6069', 'actorTextColor': '#17222A', 'signalColor': '#17222A', 'noteBkgColor': '#FFFFFF', 'noteBorderColor': '#CBD5D8', 'noteTextColor': '#17222A'}}}%%
+%%{init: {'theme': 'base', 'themeVariables': {'fontFamily': 'Microsoft YaHei, PingFang SC, sans-serif', 'fontSize': '14px', 'actorBkg': '#FFFFFF', 'actorBorder': '#4E6069', 'actorTextColor': '#17222A', 'signalColor': '#17222A', 'noteBkgColor': '#FFFFFF', 'noteBorderColor': '#66717A', 'noteTextColor': '#17222A'}}}%%
 sequenceDiagram
     autonumber
     participant Exec as 主机执行器
@@ -112,7 +114,7 @@ sequenceDiagram
 ### 4 状态机（`stateDiagram-v2`）
 
 ```mermaid
-%%{init: {'theme': 'base', 'themeVariables': {'fontFamily': 'Microsoft YaHei, PingFang SC, sans-serif', 'fontSize': '14px', 'primaryColor': '#FFFFFF', 'primaryTextColor': '#17222A', 'primaryBorderColor': '#4E6069', 'lineColor': '#17222A', 'secondaryColor': '#F1F4F5', 'tertiaryColor': '#FFFFFF', 'clusterBkg': '#FFFFFF', 'clusterBorder': '#CBD5D8', 'edgeLabelBackground': '#FFFFFF'}, 'flowchart': {'curve': 'stepAfter', 'nodeSpacing': 40, 'rankSpacing': 48, 'padding': 12}}}%%
+%%{init: {'theme': 'base', 'themeVariables': {'fontFamily': 'Microsoft YaHei, PingFang SC, sans-serif', 'fontSize': '14px', 'primaryColor': '#FFFFFF', 'primaryTextColor': '#17222A', 'primaryBorderColor': '#4E6069', 'lineColor': '#17222A', 'secondaryColor': '#FFFFFF', 'tertiaryColor': '#FFFFFF', 'clusterBkg': '#FFFFFF', 'clusterBorder': '#66717A', 'edgeLabelBackground': '#FFFFFF'}, 'flowchart': {'curve': 'stepAfter', 'nodeSpacing': 40, 'rankSpacing': 48, 'padding': 12}}}%%
 stateDiagram-v2
     [*] --> Idle: 上电复位
     Idle --> Running: 初始化完成且使能外设
@@ -127,7 +129,7 @@ stateDiagram-v2
 用于单文件交付场景，确保打开 `.md` 即可直接看到清晰的控制闭环图（使用 `stepAfter` 正交折线 + 独立圆形求和点 + 虚线反馈回路）：
 
 ```mermaid
-%%{init: {'theme': 'base', 'themeVariables': {'fontFamily': 'Microsoft YaHei, PingFang SC, sans-serif', 'fontSize': '14px', 'primaryColor': '#FFFFFF', 'primaryTextColor': '#17222A', 'primaryBorderColor': '#4E6069', 'lineColor': '#17222A', 'secondaryColor': '#F1F4F5', 'tertiaryColor': '#FFFFFF', 'clusterBkg': '#FFFFFF', 'clusterBorder': '#CBD5D8', 'edgeLabelBackground': '#FFFFFF'}, 'flowchart': {'curve': 'stepAfter', 'nodeSpacing': 40, 'rankSpacing': 48, 'padding': 12}}}%%
+%%{init: {'theme': 'base', 'themeVariables': {'fontFamily': 'Microsoft YaHei, PingFang SC, sans-serif', 'fontSize': '14px', 'primaryColor': '#FFFFFF', 'primaryTextColor': '#17222A', 'primaryBorderColor': '#4E6069', 'lineColor': '#17222A', 'secondaryColor': '#FFFFFF', 'tertiaryColor': '#FFFFFF', 'clusterBkg': '#FFFFFF', 'clusterBorder': '#66717A', 'edgeLabelBackground': '#FFFFFF'}, 'flowchart': {'curve': 'stepAfter', 'nodeSpacing': 40, 'rankSpacing': 48, 'padding': 12}}}%%
 flowchart LR
     REF(["速度参考<br/>ω*"]) -->|"+"| SUM1(("+ / -"))
     SUM1 --> CTRL("反馈控制器 C<br/>输出: A")
@@ -139,10 +141,10 @@ flowchart LR
     SUM3 --> OUT(["实际速度<br/>ω"])
     OUT -.->|"速度负反馈 (-)"| SUM1
 
-    classDef data fill:#F1F4F5,stroke:#4E6069,color:#17222A
+    classDef data fill:#FFFFFF,stroke:#4E6069,color:#17222A
     classDef sw fill:#FFFFFF,stroke:#4E6069,color:#17222A,stroke-width:1.15px
     classDef hw fill:#FFFFFF,stroke:#4E6069,color:#17222A,stroke-width:1.15px
-    classDef gate fill:#FFFFFF,stroke:#15556B,color:#17222A
+    classDef gate fill:#FFFFFF,stroke:#003366,color:#17222A
     classDef node fill:#FFFFFF,stroke:#17222A,color:#17222A
     class REF,DIST,OUT data
     class CTRL sw

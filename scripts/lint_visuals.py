@@ -25,8 +25,11 @@ MERMAID_FENCE_RE = re.compile(r"```mermaid\s*\n(.*?)\n```", re.S)
 
 TOKENS_PATH = Path(__file__).resolve().parent.parent / "assets" / "publication.json"
 
-# Only validated data charts can use an independent scientific palette.
-PUBLICATION = frozenset(hx.upper() for hx in HEX_COLOR_RE.findall(TOKENS_PATH.read_text(encoding="utf-8")))
+# Keep waveform colors out of the palette for structural diagrams and Mermaid.
+_STYLE = json.loads(TOKENS_PATH.read_text(encoding="utf-8"))
+_STRUCTURE = {k: v for k, v in _STYLE.items() if k not in ("waveform", "quantitative")}
+PUBLICATION = frozenset(hx.upper() for hx in HEX_COLOR_RE.findall(json.dumps(_STRUCTURE)))
+WAVEFORM = frozenset(_STYLE["waveform"].values()) | {_STYLE["bg"]}
 
 
 def _local_tag(tag: str) -> str:
@@ -77,6 +80,10 @@ def lint_svg_text(svg_text: str, label: str = "<inline-svg>", *, scales=None) ->
             issues.append({'severity': 'error', 'rule': 'data-chart-invalid', 'target': label, 'message': str(exc)})
     off_palette: set[str] = set()
     has_white_bg = False
+    waveform = root.get("data-figure-kind") == "waveform" or any(
+        re.fullmatch(r"wave\d+_figure_\d+", g.get("id", "")) for g in root.findall("{*}g")
+    )
+    allowed = WAVEFORM if waveform else PUBLICATION
 
     for elem in root.iter():
         tag = _local_tag(elem.tag)
@@ -95,7 +102,7 @@ def lint_svg_text(svg_text: str, label: str = "<inline-svg>", *, scales=None) ->
             if not managed and attr_name.lower() in ("fill", "stroke", "style"):
                 for hx in HEX_COLOR_RE.findall(elem.attrib[attr_name]):
                     u = hx.upper()
-                    if u not in PUBLICATION:
+                    if u not in allowed:
                         off_palette.add(u)
 
         if tag == "text":

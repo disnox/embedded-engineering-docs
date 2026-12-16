@@ -1,4 +1,4 @@
-<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="864" height="404.000" viewBox="0 0 648 303" xmlns="http://www.w3.org/2000/svg" version="1.1">
+<svg data-figure-kind="waveform" xmlns:xlink="http://www.w3.org/1999/xlink" width="864" height="404.000" viewBox="0 0 648 303" xmlns="http://www.w3.org/2000/svg" version="1.1">
  <title>112 ms 时，反馈转速达到 1728.1 r/min</title>
  <metadata>
   <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
@@ -40,31 +40,31 @@ z
      <g id="wave26_line2d_1">
       <path d="M 82 251
 L 82 17
-" clip-path="url(#wave26_p9b8bf55856)" style="fill: none; stroke-dasharray: 0.885,1.593; stroke-dashoffset: 0; stroke: #c2cbd0; stroke-opacity: 0.85; stroke-width: 0.59"/>
+" clip-path="url(#wave26_p9b8bf55856)" style="fill: none; stroke: #bbc5cc; stroke-opacity: 0.77; stroke-width: 0.5; stroke-linecap: round"/>
      </g>
      <g id="wave26_line2d_2">
       <defs>
-       <path id="wave26_me160703cd6" d="M 0 0
+       <path id="wave26_m2f7261a3cd" d="M 0 0
 L 0 -3.6
-" style="stroke: #202327; stroke-width: 0.78"/>
+" style="stroke: #141d26; stroke-width: 0.92"/>
       </defs>
       <g>
-       <use xlink:href="#wave26_me160703cd6" x="82" y="251" style="fill: #202327; stroke: #202327; stroke-width: 0.78"/>
+       <use xlink:href="#wave26_m2f7261a3cd" x="82" y="251" style="fill: #141d26; stroke: #141d26; stroke-width: 0.92"/>
       </g>
      </g>
      <g id="wave26_line2d_3">
       <defs>
-       <path id="wave26_m2c93722f29" d="M 0 0
+       <path id="wave26_mfd39b90426" d="M 0 0
 L 0 3.6
-" style="stroke: #202327; stroke-width: 0.78"/>
+" style="stroke: #141d26; stroke-width: 0.92"/>
       </defs>
       <g>
-       <use xlink:href="#wave26_m2c93722f29" x="82" y="17" style="fill: #202327; stroke: #202327; stroke-width: 0.78"/>
+       <use xlink:href="#wave26_mfd39b90426" x="82" y="17" style="fill: #141d26; stroke: #141d26; stroke-width: 0.92"/>
       </g>
      </g>
      <g id="wave26_text_1">
       <!-- 90 -->
-      <g style="fill: #202327" transform="translate(74.659562 265.448312) scale(0.132 -0.132)">
+      <g style="fill: #141d26" transform="translate(74.659562 265.448312) scale(0.132 -0.132)">
        <defs>
         <path id="wave26_ArialMT-39" d="M 350 1059
 L 891 1109
@@ -136,21 +136,21 @@ z
      <g id="wave26_line2d_4">
       <path d="M 171.833333 251
 L 171.833333 17
-" clip-path="url(#wave26_p9b8bf55856)" style="fill: none; stroke-dasharray: 0.885,1.593; stroke-dashoffset: 0; stroke: #c2cbd0; stroke-opacity: 0.85; stroke-width: 0.59"/>
+" clip-path="url(#wave26_p9b8bf55856)" style="fill: none; stroke: #bbc5cc; stroke-opacity: 0.77; stroke-width: 0.5; stroke-linecap: round"/>
      </g>
      <g id="wave26_line2d_5">
       <g>
-       <use xlink:href="#wave26_me160703cd6" x="171.833333" y="251" style="fill: #202327; stroke: #202327; stroke-width: 0.78"/>
+       <use xlink:href="#wave26_m2f7261a3cd" x="171.833333" y="251" style="fill: #141d26; stroke: #141d26; stroke-width: 0.92"/>
       </g>
      </g>
      <g id="wave26_line2d_6">
       <g>
-       <use xlink:href="#wave26_m2c93722f29" x="171.833333" y="17" style="fill: #202327; stroke: #202327; stroke-width: 0.78"/>
+       <use xlink:href="#wave26_mfd39b90426" x="171.833333" y="17" style="fill: #141d26; stroke: #141d26; stroke-width: 0.92"/>
       </g>
      </g>
      <g id="wave26_text_2">
       <!-- 100 -->
-      <g style="fill: #202327" transform="translate(160.822677 265.448312) scale(0.132 -0.132)">
+      <g style="fill: #141d26" transform="translate(160.822677 265.448312) scale(0.132 -0.132)">
        <defs>
         <path id="wave26_ArialMT-31" d="M 2384 0
 L 1822 0
@@ -175,21 +175,21 @@ z
      <g id="wave26_line2d_7">
       <path d="M 261.666667 251
 L 261.666667 17
-" clip-path="url(#wave26_p9b8bf55856)" style="fill: none; stroke-dasharray: 0.885,1.593; stroke-dashoffset: 0; stroke: #c2cbd0; stroke-opacity: 0.85; stroke-width: 0.59"/>
+" clip-path="url(#wave26_p9b8bf55856)" style="fill: none; stroke: #bbc5cc; stroke-opacity: 0.77; stroke-width: 0.5; stroke-linecap: round"/>
      </g>
      <g id="wave26_line2d_8">
       <g>
-       <use xlink:href="#wave26_me160703cd6" x="261.666667" y="251" style="fill: #202327; stroke: #202327; stroke-width: 0.78"/>
+       <use xlink:href="#wave26_m2f7261a3cd" x="261.666667" y="251" style="fill: #141d26; stroke: #141d26; stroke-width: 0.92"/>
       </g>
      </g>
      <g id="wave26_line2d_9">
       <g>
-       <use xlink:href="#wave26_m2c93722f29" x="261.666667" y="17" style="fill: #202327; stroke: #202327; stroke-width: 0.78"/>
+       <use xlink:href="#wave26_mfd39b90426" x="261.666667" y="17" style="fill: #141d26; stroke: #141d26; stroke-width: 0.92"/>
       </g>
      </g>
      <g id="wave26_text_3">
       <!-- 110 -->
-      <g style="fill: #202327" transform="translate(251.14276 265.448312) scale(0.132 -0.132)">
+      <g style="fill: #141d26" transform="translate(251.14276 265.448312) scale(0.132 -0.132)">
        <use xlink:href="#wave26_ArialMT-31"/>
        <use xlink:href="#wave26_ArialMT-31" transform="translate(48.240234 0)"/>
        <use xlink:href="#wave26_ArialMT-30" transform="translate(103.855469 0)"/>
@@ -200,21 +200,21 @@ L 261.666667 17
      <g id="wave26_line2d_10">
       <path d="M 351.5 251
 L 351.5 17
-" clip-path="url(#wave26_p9b8bf55856)" style="fill: none; stroke-dasharray: 0.885,1.593; stroke-dashoffset: 0; stroke: #c2cbd0; stroke-opacity: 0.85; stroke-width: 0.59"/>
+" clip-path="url(#wave26_p9b8bf55856)" style="fill: none; stroke: #bbc5cc; stroke-opacity: 0.77; stroke-width: 0.5; stroke-linecap: round"/>
      </g>
      <g id="wave26_line2d_11">
       <g>
-       <use xlink:href="#wave26_me160703cd6" x="351.5" y="251" style="fill: #202327; stroke: #202327; stroke-width: 0.78"/>
+       <use xlink:href="#wave26_m2f7261a3cd" x="351.5" y="251" style="fill: #141d26; stroke: #141d26; stroke-width: 0.92"/>
       </g>
      </g>
      <g id="wave26_line2d_12">
       <g>
-       <use xlink:href="#wave26_m2c93722f29" x="351.5" y="17" style="fill: #202327; stroke: #202327; stroke-width: 0.78"/>
+       <use xlink:href="#wave26_mfd39b90426" x="351.5" y="17" style="fill: #141d26; stroke: #141d26; stroke-width: 0.92"/>
       </g>
      </g>
      <g id="wave26_text_4">
       <!-- 120 -->
-      <g style="fill: #202327" transform="translate(340.489344 265.448312) scale(0.132 -0.132)">
+      <g style="fill: #141d26" transform="translate(340.489344 265.448312) scale(0.132 -0.132)">
        <defs>
         <path id="wave26_ArialMT-32" d="M 3222 541
 L 3222 0
@@ -252,21 +252,21 @@ z
      <g id="wave26_line2d_13">
       <path d="M 441.333333 251
 L 441.333333 17
-" clip-path="url(#wave26_p9b8bf55856)" style="fill: none; stroke-dasharray: 0.885,1.593; stroke-dashoffset: 0; stroke: #c2cbd0; stroke-opacity: 0.85; stroke-width: 0.59"/>
+" clip-path="url(#wave26_p9b8bf55856)" style="fill: none; stroke: #bbc5cc; stroke-opacity: 0.77; stroke-width: 0.5; stroke-linecap: round"/>
      </g>
      <g id="wave26_line2d_14">
       <g>
-       <use xlink:href="#wave26_me160703cd6" x="441.333333" y="251" style="fill: #202327; stroke: #202327; stroke-width: 0.78"/>
+       <use xlink:href="#wave26_m2f7261a3cd" x="441.333333" y="251" style="fill: #141d26; stroke: #141d26; stroke-width: 0.92"/>
       </g>
      </g>
      <g id="wave26_line2d_15">
       <g>
-       <use xlink:href="#wave26_m2c93722f29" x="441.333333" y="17" style="fill: #202327; stroke: #202327; stroke-width: 0.78"/>
+       <use xlink:href="#wave26_mfd39b90426" x="441.333333" y="17" style="fill: #141d26; stroke: #141d26; stroke-width: 0.92"/>
       </g>
      </g>
      <g id="wave26_text_5">
       <!-- 130 -->
-      <g style="fill: #202327" transform="translate(430.322677 265.448312) scale(0.132 -0.132)">
+      <g style="fill: #141d26" transform="translate(430.322677 265.448312) scale(0.132 -0.132)">
        <defs>
         <path id="wave26_ArialMT-33" d="M 269 1209
 L 831 1284
@@ -312,21 +312,21 @@ z
      <g id="wave26_line2d_16">
       <path d="M 531.166667 251
 L 531.166667 17
-" clip-path="url(#wave26_p9b8bf55856)" style="fill: none; stroke-dasharray: 0.885,1.593; stroke-dashoffset: 0; stroke: #c2cbd0; stroke-opacity: 0.85; stroke-width: 0.59"/>
+" clip-path="url(#wave26_p9b8bf55856)" style="fill: none; stroke: #bbc5cc; stroke-opacity: 0.77; stroke-width: 0.5; stroke-linecap: round"/>
      </g>
      <g id="wave26_line2d_17">
       <g>
-       <use xlink:href="#wave26_me160703cd6" x="531.166667" y="251" style="fill: #202327; stroke: #202327; stroke-width: 0.78"/>
+       <use xlink:href="#wave26_m2f7261a3cd" x="531.166667" y="251" style="fill: #141d26; stroke: #141d26; stroke-width: 0.92"/>
       </g>
      </g>
      <g id="wave26_line2d_18">
       <g>
-       <use xlink:href="#wave26_m2c93722f29" x="531.166667" y="17" style="fill: #202327; stroke: #202327; stroke-width: 0.78"/>
+       <use xlink:href="#wave26_mfd39b90426" x="531.166667" y="17" style="fill: #141d26; stroke: #141d26; stroke-width: 0.92"/>
       </g>
      </g>
      <g id="wave26_text_6">
       <!-- 140 -->
-      <g style="fill: #202327" transform="translate(520.15601 265.448312) scale(0.132 -0.132)">
+      <g style="fill: #141d26" transform="translate(520.15601 265.448312) scale(0.132 -0.132)">
        <defs>
         <path id="wave26_ArialMT-34" d="M 2069 0
 L 2069 1097
@@ -358,21 +358,21 @@ z
      <g id="wave26_line2d_19">
       <path d="M 621 251
 L 621 17
-" clip-path="url(#wave26_p9b8bf55856)" style="fill: none; stroke-dasharray: 0.885,1.593; stroke-dashoffset: 0; stroke: #c2cbd0; stroke-opacity: 0.85; stroke-width: 0.59"/>
+" clip-path="url(#wave26_p9b8bf55856)" style="fill: none; stroke: #bbc5cc; stroke-opacity: 0.77; stroke-width: 0.5; stroke-linecap: round"/>
      </g>
      <g id="wave26_line2d_20">
       <g>
-       <use xlink:href="#wave26_me160703cd6" x="621" y="251" style="fill: #202327; stroke: #202327; stroke-width: 0.78"/>
+       <use xlink:href="#wave26_m2f7261a3cd" x="621" y="251" style="fill: #141d26; stroke: #141d26; stroke-width: 0.92"/>
       </g>
      </g>
      <g id="wave26_line2d_21">
       <g>
-       <use xlink:href="#wave26_m2c93722f29" x="621" y="17" style="fill: #202327; stroke: #202327; stroke-width: 0.78"/>
+       <use xlink:href="#wave26_mfd39b90426" x="621" y="17" style="fill: #141d26; stroke: #141d26; stroke-width: 0.92"/>
       </g>
      </g>
      <g id="wave26_text_7">
       <!-- 150 -->
-      <g style="fill: #202327" transform="translate(609.989344 265.448312) scale(0.132 -0.132)">
+      <g style="fill: #141d26" transform="translate(609.989344 265.448312) scale(0.132 -0.132)">
        <defs>
         <path id="wave26_ArialMT-35" d="M 266 1200
 L 856 1250
@@ -408,7 +408,7 @@ z
     </g>
     <g id="wave26_text_8">
      <!-- 时间 (ms) -->
-     <g style="fill: #202327" transform="translate(321.562969 284.713687) scale(0.14 -0.14)">
+     <g style="fill: #141d26" transform="translate(321.562969 284.713687) scale(0.14 -0.14)">
       <defs>
        <path id="wave26_MicrosoftYaHei-65f6" d="M 344 4728
 L 2500 4728
@@ -612,31 +612,31 @@ z
      <g id="wave26_line2d_22">
       <path d="M 82 234.578947
 L 621 234.578947
-" clip-path="url(#wave26_p9b8bf55856)" style="fill: none; stroke-dasharray: 0.885,1.593; stroke-dashoffset: 0; stroke: #c2cbd0; stroke-opacity: 0.85; stroke-width: 0.59"/>
+" clip-path="url(#wave26_p9b8bf55856)" style="fill: none; stroke: #bbc5cc; stroke-opacity: 0.77; stroke-width: 0.5; stroke-linecap: round"/>
      </g>
      <g id="wave26_line2d_23">
       <defs>
-       <path id="wave26_mb762612b67" d="M 0 0
+       <path id="wave26_me97d7c97e3" d="M 0 0
 L 3.6 0
-" style="stroke: #202327; stroke-width: 0.78"/>
+" style="stroke: #141d26; stroke-width: 0.92"/>
       </defs>
       <g>
-       <use xlink:href="#wave26_mb762612b67" x="82" y="234.578947" style="fill: #202327; stroke: #202327; stroke-width: 0.78"/>
+       <use xlink:href="#wave26_me97d7c97e3" x="82" y="234.578947" style="fill: #141d26; stroke: #141d26; stroke-width: 0.92"/>
       </g>
      </g>
      <g id="wave26_line2d_24">
       <defs>
-       <path id="wave26_m72170c5650" d="M 0 0
+       <path id="wave26_m5070e9ea18" d="M 0 0
 L -3.6 0
-" style="stroke: #202327; stroke-width: 0.78"/>
+" style="stroke: #141d26; stroke-width: 0.92"/>
       </defs>
       <g>
-       <use xlink:href="#wave26_m72170c5650" x="621" y="234.578947" style="fill: #202327; stroke: #202327; stroke-width: 0.78"/>
+       <use xlink:href="#wave26_m5070e9ea18" x="621" y="234.578947" style="fill: #141d26; stroke: #141d26; stroke-width: 0.92"/>
       </g>
      </g>
      <g id="wave26_text_9">
       <!-- 1300 -->
-      <g style="fill: #202327" transform="translate(47.63825 239.303104) scale(0.132 -0.132)">
+      <g style="fill: #141d26" transform="translate(47.63825 239.303104) scale(0.132 -0.132)">
        <use xlink:href="#wave26_ArialMT-31"/>
        <use xlink:href="#wave26_ArialMT-33" transform="translate(55.615234 0)"/>
        <use xlink:href="#wave26_ArialMT-30" transform="translate(111.230469 0)"/>
@@ -648,21 +648,21 @@ L -3.6 0
      <g id="wave26_line2d_25">
       <path d="M 82 193.526316
 L 621 193.526316
-" clip-path="url(#wave26_p9b8bf55856)" style="fill: none; stroke-dasharray: 0.885,1.593; stroke-dashoffset: 0; stroke: #c2cbd0; stroke-opacity: 0.85; stroke-width: 0.59"/>
+" clip-path="url(#wave26_p9b8bf55856)" style="fill: none; stroke: #bbc5cc; stroke-opacity: 0.77; stroke-width: 0.5; stroke-linecap: round"/>
      </g>
      <g id="wave26_line2d_26">
       <g>
-       <use xlink:href="#wave26_mb762612b67" x="82" y="193.526316" style="fill: #202327; stroke: #202327; stroke-width: 0.78"/>
+       <use xlink:href="#wave26_me97d7c97e3" x="82" y="193.526316" style="fill: #141d26; stroke: #141d26; stroke-width: 0.92"/>
       </g>
      </g>
      <g id="wave26_line2d_27">
       <g>
-       <use xlink:href="#wave26_m72170c5650" x="621" y="193.526316" style="fill: #202327; stroke: #202327; stroke-width: 0.78"/>
+       <use xlink:href="#wave26_m5070e9ea18" x="621" y="193.526316" style="fill: #141d26; stroke: #141d26; stroke-width: 0.92"/>
       </g>
      </g>
      <g id="wave26_text_10">
       <!-- 1400 -->
-      <g style="fill: #202327" transform="translate(47.63825 198.250472) scale(0.132 -0.132)">
+      <g style="fill: #141d26" transform="translate(47.63825 198.250472) scale(0.132 -0.132)">
        <use xlink:href="#wave26_ArialMT-31"/>
        <use xlink:href="#wave26_ArialMT-34" transform="translate(55.615234 0)"/>
        <use xlink:href="#wave26_ArialMT-30" transform="translate(111.230469 0)"/>
@@ -674,21 +674,21 @@ L 621 193.526316
      <g id="wave26_line2d_28">
       <path d="M 82 152.473684
 L 621 152.473684
-" clip-path="url(#wave26_p9b8bf55856)" style="fill: none; stroke-dasharray: 0.885,1.593; stroke-dashoffset: 0; stroke: #c2cbd0; stroke-opacity: 0.85; stroke-width: 0.59"/>
+" clip-path="url(#wave26_p9b8bf55856)" style="fill: none; stroke: #bbc5cc; stroke-opacity: 0.77; stroke-width: 0.5; stroke-linecap: round"/>
      </g>
      <g id="wave26_line2d_29">
       <g>
-       <use xlink:href="#wave26_mb762612b67" x="82" y="152.473684" style="fill: #202327; stroke: #202327; stroke-width: 0.78"/>
+       <use xlink:href="#wave26_me97d7c97e3" x="82" y="152.473684" style="fill: #141d26; stroke: #141d26; stroke-width: 0.92"/>
       </g>
      </g>
      <g id="wave26_line2d_30">
       <g>
-       <use xlink:href="#wave26_m72170c5650" x="621" y="152.473684" style="fill: #202327; stroke: #202327; stroke-width: 0.78"/>
+       <use xlink:href="#wave26_m5070e9ea18" x="621" y="152.473684" style="fill: #141d26; stroke: #141d26; stroke-width: 0.92"/>
       </g>
      </g>
      <g id="wave26_text_11">
       <!-- 1500 -->
-      <g style="fill: #202327" transform="translate(47.63825 157.19784) scale(0.132 -0.132)">
+      <g style="fill: #141d26" transform="translate(47.63825 157.19784) scale(0.132 -0.132)">
        <use xlink:href="#wave26_ArialMT-31"/>
        <use xlink:href="#wave26_ArialMT-35" transform="translate(55.615234 0)"/>
        <use xlink:href="#wave26_ArialMT-30" transform="translate(111.230469 0)"/>
@@ -700,21 +700,21 @@ L 621 152.473684
      <g id="wave26_line2d_31">
       <path d="M 82 111.421053
 L 621 111.421053
-" clip-path="url(#wave26_p9b8bf55856)" style="fill: none; stroke-dasharray: 0.885,1.593; stroke-dashoffset: 0; stroke: #c2cbd0; stroke-opacity: 0.85; stroke-width: 0.59"/>
+" clip-path="url(#wave26_p9b8bf55856)" style="fill: none; stroke: #bbc5cc; stroke-opacity: 0.77; stroke-width: 0.5; stroke-linecap: round"/>
      </g>
      <g id="wave26_line2d_32">
       <g>
-       <use xlink:href="#wave26_mb762612b67" x="82" y="111.421053" style="fill: #202327; stroke: #202327; stroke-width: 0.78"/>
+       <use xlink:href="#wave26_me97d7c97e3" x="82" y="111.421053" style="fill: #141d26; stroke: #141d26; stroke-width: 0.92"/>
       </g>
      </g>
      <g id="wave26_line2d_33">
       <g>
-       <use xlink:href="#wave26_m72170c5650" x="621" y="111.421053" style="fill: #202327; stroke: #202327; stroke-width: 0.78"/>
+       <use xlink:href="#wave26_m5070e9ea18" x="621" y="111.421053" style="fill: #141d26; stroke: #141d26; stroke-width: 0.92"/>
       </g>
      </g>
      <g id="wave26_text_12">
       <!-- 1600 -->
-      <g style="fill: #202327" transform="translate(47.63825 116.145209) scale(0.132 -0.132)">
+      <g style="fill: #141d26" transform="translate(47.63825 116.145209) scale(0.132 -0.132)">
        <defs>
         <path id="wave26_ArialMT-36" d="M 3184 3459
 L 2625 3416
@@ -761,21 +761,21 @@ z
      <g id="wave26_line2d_34">
       <path d="M 82 70.368421
 L 621 70.368421
-" clip-path="url(#wave26_p9b8bf55856)" style="fill: none; stroke-dasharray: 0.885,1.593; stroke-dashoffset: 0; stroke: #c2cbd0; stroke-opacity: 0.85; stroke-width: 0.59"/>
+" clip-path="url(#wave26_p9b8bf55856)" style="fill: none; stroke: #bbc5cc; stroke-opacity: 0.77; stroke-width: 0.5; stroke-linecap: round"/>
      </g>
      <g id="wave26_line2d_35">
       <g>
-       <use xlink:href="#wave26_mb762612b67" x="82" y="70.368421" style="fill: #202327; stroke: #202327; stroke-width: 0.78"/>
+       <use xlink:href="#wave26_me97d7c97e3" x="82" y="70.368421" style="fill: #141d26; stroke: #141d26; stroke-width: 0.92"/>
       </g>
      </g>
      <g id="wave26_line2d_36">
       <g>
-       <use xlink:href="#wave26_m72170c5650" x="621" y="70.368421" style="fill: #202327; stroke: #202327; stroke-width: 0.78"/>
+       <use xlink:href="#wave26_m5070e9ea18" x="621" y="70.368421" style="fill: #141d26; stroke: #141d26; stroke-width: 0.92"/>
       </g>
      </g>
      <g id="wave26_text_13">
       <!-- 1700 -->
-      <g style="fill: #202327" transform="translate(47.63825 75.092577) scale(0.132 -0.132)">
+      <g style="fill: #141d26" transform="translate(47.63825 75.092577) scale(0.132 -0.132)">
        <defs>
         <path id="wave26_ArialMT-37" d="M 303 3981
 L 303 4522
@@ -803,21 +803,21 @@ z
      <g id="wave26_line2d_37">
       <path d="M 82 29.315789
 L 621 29.315789
-" clip-path="url(#wave26_p9b8bf55856)" style="fill: none; stroke-dasharray: 0.885,1.593; stroke-dashoffset: 0; stroke: #c2cbd0; stroke-opacity: 0.85; stroke-width: 0.59"/>
+" clip-path="url(#wave26_p9b8bf55856)" style="fill: none; stroke: #bbc5cc; stroke-opacity: 0.77; stroke-width: 0.5; stroke-linecap: round"/>
      </g>
      <g id="wave26_line2d_38">
       <g>
-       <use xlink:href="#wave26_mb762612b67" x="82" y="29.315789" style="fill: #202327; stroke: #202327; stroke-width: 0.78"/>
+       <use xlink:href="#wave26_me97d7c97e3" x="82" y="29.315789" style="fill: #141d26; stroke: #141d26; stroke-width: 0.92"/>
       </g>
      </g>
      <g id="wave26_line2d_39">
       <g>
-       <use xlink:href="#wave26_m72170c5650" x="621" y="29.315789" style="fill: #202327; stroke: #202327; stroke-width: 0.78"/>
+       <use xlink:href="#wave26_m5070e9ea18" x="621" y="29.315789" style="fill: #141d26; stroke: #141d26; stroke-width: 0.92"/>
       </g>
      </g>
      <g id="wave26_text_14">
       <!-- 1800 -->
-      <g style="fill: #202327" transform="translate(47.63825 34.039946) scale(0.132 -0.132)">
+      <g style="fill: #141d26" transform="translate(47.63825 34.039946) scale(0.132 -0.132)">
        <defs>
         <path id="wave26_ArialMT-38" d="M 1131 2484
 Q 781 2613 612 2850
@@ -869,7 +869,7 @@ z
     </g>
     <g id="wave26_text_15">
      <!-- 转速 (r/min) -->
-     <g style="fill: #202327" transform="translate(39.691688 170.160469) rotate(-90) scale(0.14 -0.14)">
+     <g style="fill: #141d26" transform="translate(39.691688 170.160469) rotate(-90) scale(0.14 -0.14)">
       <defs>
        <path id="wave26_MicrosoftYaHei-8f6c" d="M 3125 584
 L 3406 959
@@ -1079,27 +1079,27 @@ z
    <g id="wave26_line2d_40">
     <path d="M 82 152.473684
 L 621 152.473684
-" clip-path="url(#wave26_p9b8bf55856)" style="fill: none; stroke-dasharray: 4,3; stroke-dashoffset: 0; stroke: #596069"/>
+" clip-path="url(#wave26_p9b8bf55856)" style="fill: none; stroke-dasharray: 6,3.6; stroke-dashoffset: 0; stroke: #303b47; stroke-width: 1.2"/>
    </g>
    <g id="wave26_patch_3">
     <path d="M 82 251
 L 82 17
-" style="fill: none; stroke: #17191b; stroke-width: 0.83; stroke-linejoin: miter; stroke-linecap: square"/>
+" style="fill: none; stroke: #18222d; stroke-width: 0.95; stroke-linejoin: miter; stroke-linecap: square"/>
    </g>
    <g id="wave26_patch_4">
     <path d="M 621 251
 L 621 17
-" style="fill: none; stroke: #17191b; stroke-width: 0.83; stroke-linejoin: miter; stroke-linecap: square"/>
+" style="fill: none; stroke: #18222d; stroke-width: 0.95; stroke-linejoin: miter; stroke-linecap: square"/>
    </g>
    <g id="wave26_patch_5">
     <path d="M 82 251
 L 621 251
-" style="fill: none; stroke: #17191b; stroke-width: 0.83; stroke-linejoin: miter; stroke-linecap: square"/>
+" style="fill: none; stroke: #18222d; stroke-width: 0.95; stroke-linejoin: miter; stroke-linecap: square"/>
    </g>
    <g id="wave26_patch_6">
     <path d="M 82 17
 L 621 17
-" style="fill: none; stroke: #17191b; stroke-width: 0.83; stroke-linejoin: miter; stroke-linecap: square"/>
+" style="fill: none; stroke: #18222d; stroke-width: 0.95; stroke-linejoin: miter; stroke-linecap: square"/>
    </g>
    <g id="wave26_line2d_41">
     <path d="M 82 234.257054
@@ -1223,196 +1223,375 @@ L 607.525 147.047019
 L 612.016667 151.437105
 L 616.508333 153.176793
 L 621 156.606863
-" clip-path="url(#wave26_p9b8bf55856)" style="fill: none; stroke: #15556b; stroke-width: 1.12; stroke-linecap: round"/>
+" clip-path="url(#wave26_p9b8bf55856)" style="fill: none; stroke: #003e80; stroke-width: 1.3552; stroke-linecap: round"/>
     <defs>
-     <path id="wave26_me3a044065a" d="M 0 1.43
-C 0.37924 1.43 0.742999 1.279326 1.011163 1.011163
-C 1.279326 0.742999 1.43 0.37924 1.43 0
-C 1.43 -0.37924 1.279326 -0.742999 1.011163 -1.011163
-C 0.742999 -1.279326 0.37924 -1.43 0 -1.43
-C -0.37924 -1.43 -0.742999 -1.279326 -1.011163 -1.011163
-C -1.279326 -0.742999 -1.43 -0.37924 -1.43 0
-C -1.43 0.37924 -1.279326 0.742999 -1.011163 1.011163
-C -0.742999 1.279326 -0.37924 1.43 0 1.43
+     <path id="wave26_m1de24a7f00" d="M 0 1.8
+C 0.477366 1.8 0.935244 1.610341 1.272792 1.272792
+C 1.610341 0.935244 1.8 0.477366 1.8 0
+C 1.8 -0.477366 1.610341 -0.935244 1.272792 -1.272792
+C 0.935244 -1.610341 0.477366 -1.8 0 -1.8
+C -0.477366 -1.8 -0.935244 -1.610341 -1.272792 -1.272792
+C -1.610341 -0.935244 -1.8 -0.477366 -1.8 0
+C -1.8 0.477366 -1.610341 0.935244 -1.272792 1.272792
+C -0.935244 1.610341 -0.477366 1.8 0 1.8
 z
 "/>
     </defs>
     <g clip-path="url(#wave26_p9b8bf55856)">
-     <use xlink:href="#wave26_me3a044065a" x="82" y="234.257054" style="fill: #15556b"/>
-     <use xlink:href="#wave26_me3a044065a" x="86.491667" y="223.987738" style="fill: #15556b"/>
-     <use xlink:href="#wave26_me3a044065a" x="90.983333" y="222.620685" style="fill: #15556b"/>
-     <use xlink:href="#wave26_me3a044065a" x="95.475" y="212.587545" style="fill: #15556b"/>
-     <use xlink:href="#wave26_me3a044065a" x="99.966667" y="208.124673" style="fill: #15556b"/>
-     <use xlink:href="#wave26_me3a044065a" x="104.458333" y="199.043543" style="fill: #15556b"/>
-     <use xlink:href="#wave26_me3a044065a" x="108.95" y="192.699434" style="fill: #15556b"/>
-     <use xlink:href="#wave26_me3a044065a" x="113.441667" y="181.615387" style="fill: #15556b"/>
-     <use xlink:href="#wave26_me3a044065a" x="117.933333" y="174.428139" style="fill: #15556b"/>
-     <use xlink:href="#wave26_me3a044065a" x="122.425" y="166.15862" style="fill: #15556b"/>
-     <use xlink:href="#wave26_me3a044065a" x="126.916667" y="159.454889" style="fill: #15556b"/>
-     <use xlink:href="#wave26_me3a044065a" x="131.408333" y="158.794968" style="fill: #15556b"/>
-     <use xlink:href="#wave26_me3a044065a" x="135.9" y="151.340262" style="fill: #15556b"/>
-     <use xlink:href="#wave26_me3a044065a" x="140.391667" y="146.592074" style="fill: #15556b"/>
-     <use xlink:href="#wave26_me3a044065a" x="144.883333" y="142.287048" style="fill: #15556b"/>
-     <use xlink:href="#wave26_me3a044065a" x="149.375" y="136.779222" style="fill: #15556b"/>
-     <use xlink:href="#wave26_me3a044065a" x="153.866667" y="130.639144" style="fill: #15556b"/>
-     <use xlink:href="#wave26_me3a044065a" x="158.358333" y="122.150692" style="fill: #15556b"/>
-     <use xlink:href="#wave26_me3a044065a" x="162.85" y="115.207337" style="fill: #15556b"/>
-     <use xlink:href="#wave26_me3a044065a" x="167.341667" y="115.233364" style="fill: #15556b"/>
-     <use xlink:href="#wave26_me3a044065a" x="171.833333" y="110.812571" style="fill: #15556b"/>
-     <use xlink:href="#wave26_me3a044065a" x="176.325" y="108.175637" style="fill: #15556b"/>
-     <use xlink:href="#wave26_me3a044065a" x="180.816667" y="106.500772" style="fill: #15556b"/>
-     <use xlink:href="#wave26_me3a044065a" x="185.308333" y="101.756401" style="fill: #15556b"/>
-     <use xlink:href="#wave26_me3a044065a" x="189.8" y="92.472307" style="fill: #15556b"/>
-     <use xlink:href="#wave26_me3a044065a" x="194.291667" y="90.66632" style="fill: #15556b"/>
-     <use xlink:href="#wave26_me3a044065a" x="198.783333" y="88.491762" style="fill: #15556b"/>
-     <use xlink:href="#wave26_me3a044065a" x="203.275" y="81.781874" style="fill: #15556b"/>
-     <use xlink:href="#wave26_me3a044065a" x="207.766667" y="84.155947" style="fill: #15556b"/>
-     <use xlink:href="#wave26_me3a044065a" x="212.258333" y="84.999907" style="fill: #15556b"/>
-     <use xlink:href="#wave26_me3a044065a" x="216.75" y="79.049328" style="fill: #15556b"/>
-     <use xlink:href="#wave26_me3a044065a" x="221.241667" y="82.482273" style="fill: #15556b"/>
-     <use xlink:href="#wave26_me3a044065a" x="225.733333" y="78.432513" style="fill: #15556b"/>
-     <use xlink:href="#wave26_me3a044065a" x="230.225" y="74.202696" style="fill: #15556b"/>
-     <use xlink:href="#wave26_me3a044065a" x="234.716667" y="73.280489" style="fill: #15556b"/>
-     <use xlink:href="#wave26_me3a044065a" x="239.208333" y="68.222395" style="fill: #15556b"/>
-     <use xlink:href="#wave26_me3a044065a" x="243.7" y="68.772295" style="fill: #15556b"/>
-     <use xlink:href="#wave26_me3a044065a" x="248.191667" y="66.492191" style="fill: #15556b"/>
-     <use xlink:href="#wave26_me3a044065a" x="252.683333" y="67.339476" style="fill: #15556b"/>
-     <use xlink:href="#wave26_me3a044065a" x="257.175" y="66.007154" style="fill: #15556b"/>
-     <use xlink:href="#wave26_me3a044065a" x="261.666667" y="69.283852" style="fill: #15556b"/>
-     <use xlink:href="#wave26_me3a044065a" x="266.158333" y="65.994674" style="fill: #15556b"/>
-     <use xlink:href="#wave26_me3a044065a" x="270.65" y="63.928207" style="fill: #15556b"/>
-     <use xlink:href="#wave26_me3a044065a" x="275.141667" y="63.060437" style="fill: #15556b"/>
-     <use xlink:href="#wave26_me3a044065a" x="279.633333" y="58.812228" style="fill: #15556b"/>
-     <use xlink:href="#wave26_me3a044065a" x="284.125" y="59.471657" style="fill: #15556b"/>
-     <use xlink:href="#wave26_me3a044065a" x="288.616667" y="62.924429" style="fill: #15556b"/>
-     <use xlink:href="#wave26_me3a044065a" x="293.108333" y="61.745275" style="fill: #15556b"/>
-     <use xlink:href="#wave26_me3a044065a" x="297.6" y="62.746631" style="fill: #15556b"/>
-     <use xlink:href="#wave26_me3a044065a" x="302.091667" y="62.671176" style="fill: #15556b"/>
-     <use xlink:href="#wave26_me3a044065a" x="306.583333" y="64.20872" style="fill: #15556b"/>
-     <use xlink:href="#wave26_me3a044065a" x="311.075" y="63.345424" style="fill: #15556b"/>
-     <use xlink:href="#wave26_me3a044065a" x="315.566667" y="62.713337" style="fill: #15556b"/>
-     <use xlink:href="#wave26_me3a044065a" x="320.058333" y="61.669697" style="fill: #15556b"/>
-     <use xlink:href="#wave26_me3a044065a" x="324.55" y="65.143776" style="fill: #15556b"/>
-     <use xlink:href="#wave26_me3a044065a" x="329.041667" y="67.384141" style="fill: #15556b"/>
-     <use xlink:href="#wave26_me3a044065a" x="333.533333" y="68.939913" style="fill: #15556b"/>
-     <use xlink:href="#wave26_me3a044065a" x="338.025" y="68.527293" style="fill: #15556b"/>
-     <use xlink:href="#wave26_me3a044065a" x="342.516667" y="69.382624" style="fill: #15556b"/>
-     <use xlink:href="#wave26_me3a044065a" x="347.008333" y="67.349328" style="fill: #15556b"/>
-     <use xlink:href="#wave26_me3a044065a" x="351.5" y="72.168004" style="fill: #15556b"/>
-     <use xlink:href="#wave26_me3a044065a" x="355.991667" y="69.695692" style="fill: #15556b"/>
-     <use xlink:href="#wave26_me3a044065a" x="360.483333" y="66.921314" style="fill: #15556b"/>
-     <use xlink:href="#wave26_me3a044065a" x="364.975" y="72.291573" style="fill: #15556b"/>
-     <use xlink:href="#wave26_me3a044065a" x="369.466667" y="71.531565" style="fill: #15556b"/>
-     <use xlink:href="#wave26_me3a044065a" x="373.958333" y="76.701118" style="fill: #15556b"/>
-     <use xlink:href="#wave26_me3a044065a" x="378.45" y="80.380049" style="fill: #15556b"/>
-     <use xlink:href="#wave26_me3a044065a" x="382.941667" y="83.909016" style="fill: #15556b"/>
-     <use xlink:href="#wave26_me3a044065a" x="387.433333" y="83.328162" style="fill: #15556b"/>
-     <use xlink:href="#wave26_me3a044065a" x="391.925" y="83.5145" style="fill: #15556b"/>
-     <use xlink:href="#wave26_me3a044065a" x="396.416667" y="78.008685" style="fill: #15556b"/>
-     <use xlink:href="#wave26_me3a044065a" x="400.908333" y="81.886599" style="fill: #15556b"/>
-     <use xlink:href="#wave26_me3a044065a" x="405.4" y="84.503253" style="fill: #15556b"/>
-     <use xlink:href="#wave26_me3a044065a" x="409.891667" y="88.008778" style="fill: #15556b"/>
-     <use xlink:href="#wave26_me3a044065a" x="414.383333" y="90.995891" style="fill: #15556b"/>
-     <use xlink:href="#wave26_me3a044065a" x="418.875" y="96.368777" style="fill: #15556b"/>
-     <use xlink:href="#wave26_me3a044065a" x="423.366667" y="93.969127" style="fill: #15556b"/>
-     <use xlink:href="#wave26_me3a044065a" x="427.858333" y="94.668254" style="fill: #15556b"/>
-     <use xlink:href="#wave26_me3a044065a" x="432.35" y="98.521002" style="fill: #15556b"/>
-     <use xlink:href="#wave26_me3a044065a" x="436.841667" y="97.425513" style="fill: #15556b"/>
-     <use xlink:href="#wave26_me3a044065a" x="441.333333" y="97.342545" style="fill: #15556b"/>
-     <use xlink:href="#wave26_me3a044065a" x="445.825" y="103.854601" style="fill: #15556b"/>
-     <use xlink:href="#wave26_me3a044065a" x="450.316667" y="103.290497" style="fill: #15556b"/>
-     <use xlink:href="#wave26_me3a044065a" x="454.808333" y="107.368296" style="fill: #15556b"/>
-     <use xlink:href="#wave26_me3a044065a" x="459.3" y="109.672128" style="fill: #15556b"/>
-     <use xlink:href="#wave26_me3a044065a" x="463.791667" y="107.856165" style="fill: #15556b"/>
-     <use xlink:href="#wave26_me3a044065a" x="468.283333" y="109.180318" style="fill: #15556b"/>
-     <use xlink:href="#wave26_me3a044065a" x="472.775" y="110.512804" style="fill: #15556b"/>
-     <use xlink:href="#wave26_me3a044065a" x="477.266667" y="110.405493" style="fill: #15556b"/>
-     <use xlink:href="#wave26_me3a044065a" x="481.758333" y="111.909333" style="fill: #15556b"/>
-     <use xlink:href="#wave26_me3a044065a" x="486.25" y="114.460425" style="fill: #15556b"/>
-     <use xlink:href="#wave26_me3a044065a" x="490.741667" y="117.998095" style="fill: #15556b"/>
-     <use xlink:href="#wave26_me3a044065a" x="495.233333" y="121.286944" style="fill: #15556b"/>
-     <use xlink:href="#wave26_me3a044065a" x="499.725" y="121.361249" style="fill: #15556b"/>
-     <use xlink:href="#wave26_me3a044065a" x="504.216667" y="125.374555" style="fill: #15556b"/>
-     <use xlink:href="#wave26_me3a044065a" x="508.708333" y="126.298691" style="fill: #15556b"/>
-     <use xlink:href="#wave26_me3a044065a" x="513.2" y="126.22496" style="fill: #15556b"/>
-     <use xlink:href="#wave26_me3a044065a" x="517.691667" y="124.616805" style="fill: #15556b"/>
-     <use xlink:href="#wave26_me3a044065a" x="522.183333" y="125.254476" style="fill: #15556b"/>
-     <use xlink:href="#wave26_me3a044065a" x="526.675" y="127.163382" style="fill: #15556b"/>
-     <use xlink:href="#wave26_me3a044065a" x="531.166667" y="133.765713" style="fill: #15556b"/>
-     <use xlink:href="#wave26_me3a044065a" x="535.658333" y="134.582578" style="fill: #15556b"/>
-     <use xlink:href="#wave26_me3a044065a" x="540.15" y="134.659346" style="fill: #15556b"/>
-     <use xlink:href="#wave26_me3a044065a" x="544.641667" y="138.987402" style="fill: #15556b"/>
-     <use xlink:href="#wave26_me3a044065a" x="549.133333" y="136.638863" style="fill: #15556b"/>
-     <use xlink:href="#wave26_me3a044065a" x="553.625" y="136.249684" style="fill: #15556b"/>
-     <use xlink:href="#wave26_me3a044065a" x="558.116667" y="136.441975" style="fill: #15556b"/>
-     <use xlink:href="#wave26_me3a044065a" x="562.608333" y="136.447435" style="fill: #15556b"/>
-     <use xlink:href="#wave26_me3a044065a" x="567.1" y="140.549865" style="fill: #15556b"/>
-     <use xlink:href="#wave26_me3a044065a" x="571.591667" y="143.53472" style="fill: #15556b"/>
-     <use xlink:href="#wave26_me3a044065a" x="576.083333" y="146.71322" style="fill: #15556b"/>
-     <use xlink:href="#wave26_me3a044065a" x="580.575" y="145.790439" style="fill: #15556b"/>
-     <use xlink:href="#wave26_me3a044065a" x="585.066667" y="148.081956" style="fill: #15556b"/>
-     <use xlink:href="#wave26_me3a044065a" x="589.558333" y="149.553405" style="fill: #15556b"/>
-     <use xlink:href="#wave26_me3a044065a" x="594.05" y="146.743968" style="fill: #15556b"/>
-     <use xlink:href="#wave26_me3a044065a" x="598.541667" y="147.816099" style="fill: #15556b"/>
-     <use xlink:href="#wave26_me3a044065a" x="603.033333" y="149.889873" style="fill: #15556b"/>
-     <use xlink:href="#wave26_me3a044065a" x="607.525" y="147.047019" style="fill: #15556b"/>
-     <use xlink:href="#wave26_me3a044065a" x="612.016667" y="151.437105" style="fill: #15556b"/>
-     <use xlink:href="#wave26_me3a044065a" x="616.508333" y="153.176793" style="fill: #15556b"/>
-     <use xlink:href="#wave26_me3a044065a" x="621" y="156.606863" style="fill: #15556b"/>
+     <use xlink:href="#wave26_m1de24a7f00" x="82" y="234.257054" style="fill: #003e80"/>
+     <use xlink:href="#wave26_m1de24a7f00" x="86.491667" y="223.987738" style="fill: #003e80"/>
+     <use xlink:href="#wave26_m1de24a7f00" x="90.983333" y="222.620685" style="fill: #003e80"/>
+     <use xlink:href="#wave26_m1de24a7f00" x="95.475" y="212.587545" style="fill: #003e80"/>
+     <use xlink:href="#wave26_m1de24a7f00" x="99.966667" y="208.124673" style="fill: #003e80"/>
+     <use xlink:href="#wave26_m1de24a7f00" x="104.458333" y="199.043543" style="fill: #003e80"/>
+     <use xlink:href="#wave26_m1de24a7f00" x="108.95" y="192.699434" style="fill: #003e80"/>
+     <use xlink:href="#wave26_m1de24a7f00" x="113.441667" y="181.615387" style="fill: #003e80"/>
+     <use xlink:href="#wave26_m1de24a7f00" x="117.933333" y="174.428139" style="fill: #003e80"/>
+     <use xlink:href="#wave26_m1de24a7f00" x="122.425" y="166.15862" style="fill: #003e80"/>
+     <use xlink:href="#wave26_m1de24a7f00" x="126.916667" y="159.454889" style="fill: #003e80"/>
+     <use xlink:href="#wave26_m1de24a7f00" x="131.408333" y="158.794968" style="fill: #003e80"/>
+     <use xlink:href="#wave26_m1de24a7f00" x="135.9" y="151.340262" style="fill: #003e80"/>
+     <use xlink:href="#wave26_m1de24a7f00" x="140.391667" y="146.592074" style="fill: #003e80"/>
+     <use xlink:href="#wave26_m1de24a7f00" x="144.883333" y="142.287048" style="fill: #003e80"/>
+     <use xlink:href="#wave26_m1de24a7f00" x="149.375" y="136.779222" style="fill: #003e80"/>
+     <use xlink:href="#wave26_m1de24a7f00" x="153.866667" y="130.639144" style="fill: #003e80"/>
+     <use xlink:href="#wave26_m1de24a7f00" x="158.358333" y="122.150692" style="fill: #003e80"/>
+     <use xlink:href="#wave26_m1de24a7f00" x="162.85" y="115.207337" style="fill: #003e80"/>
+     <use xlink:href="#wave26_m1de24a7f00" x="167.341667" y="115.233364" style="fill: #003e80"/>
+     <use xlink:href="#wave26_m1de24a7f00" x="171.833333" y="110.812571" style="fill: #003e80"/>
+     <use xlink:href="#wave26_m1de24a7f00" x="176.325" y="108.175637" style="fill: #003e80"/>
+     <use xlink:href="#wave26_m1de24a7f00" x="180.816667" y="106.500772" style="fill: #003e80"/>
+     <use xlink:href="#wave26_m1de24a7f00" x="185.308333" y="101.756401" style="fill: #003e80"/>
+     <use xlink:href="#wave26_m1de24a7f00" x="189.8" y="92.472307" style="fill: #003e80"/>
+     <use xlink:href="#wave26_m1de24a7f00" x="194.291667" y="90.66632" style="fill: #003e80"/>
+     <use xlink:href="#wave26_m1de24a7f00" x="198.783333" y="88.491762" style="fill: #003e80"/>
+     <use xlink:href="#wave26_m1de24a7f00" x="203.275" y="81.781874" style="fill: #003e80"/>
+     <use xlink:href="#wave26_m1de24a7f00" x="207.766667" y="84.155947" style="fill: #003e80"/>
+     <use xlink:href="#wave26_m1de24a7f00" x="212.258333" y="84.999907" style="fill: #003e80"/>
+     <use xlink:href="#wave26_m1de24a7f00" x="216.75" y="79.049328" style="fill: #003e80"/>
+     <use xlink:href="#wave26_m1de24a7f00" x="221.241667" y="82.482273" style="fill: #003e80"/>
+     <use xlink:href="#wave26_m1de24a7f00" x="225.733333" y="78.432513" style="fill: #003e80"/>
+     <use xlink:href="#wave26_m1de24a7f00" x="230.225" y="74.202696" style="fill: #003e80"/>
+     <use xlink:href="#wave26_m1de24a7f00" x="234.716667" y="73.280489" style="fill: #003e80"/>
+     <use xlink:href="#wave26_m1de24a7f00" x="239.208333" y="68.222395" style="fill: #003e80"/>
+     <use xlink:href="#wave26_m1de24a7f00" x="243.7" y="68.772295" style="fill: #003e80"/>
+     <use xlink:href="#wave26_m1de24a7f00" x="248.191667" y="66.492191" style="fill: #003e80"/>
+     <use xlink:href="#wave26_m1de24a7f00" x="252.683333" y="67.339476" style="fill: #003e80"/>
+     <use xlink:href="#wave26_m1de24a7f00" x="257.175" y="66.007154" style="fill: #003e80"/>
+     <use xlink:href="#wave26_m1de24a7f00" x="261.666667" y="69.283852" style="fill: #003e80"/>
+     <use xlink:href="#wave26_m1de24a7f00" x="266.158333" y="65.994674" style="fill: #003e80"/>
+     <use xlink:href="#wave26_m1de24a7f00" x="270.65" y="63.928207" style="fill: #003e80"/>
+     <use xlink:href="#wave26_m1de24a7f00" x="275.141667" y="63.060437" style="fill: #003e80"/>
+     <use xlink:href="#wave26_m1de24a7f00" x="279.633333" y="58.812228" style="fill: #003e80"/>
+     <use xlink:href="#wave26_m1de24a7f00" x="284.125" y="59.471657" style="fill: #003e80"/>
+     <use xlink:href="#wave26_m1de24a7f00" x="288.616667" y="62.924429" style="fill: #003e80"/>
+     <use xlink:href="#wave26_m1de24a7f00" x="293.108333" y="61.745275" style="fill: #003e80"/>
+     <use xlink:href="#wave26_m1de24a7f00" x="297.6" y="62.746631" style="fill: #003e80"/>
+     <use xlink:href="#wave26_m1de24a7f00" x="302.091667" y="62.671176" style="fill: #003e80"/>
+     <use xlink:href="#wave26_m1de24a7f00" x="306.583333" y="64.20872" style="fill: #003e80"/>
+     <use xlink:href="#wave26_m1de24a7f00" x="311.075" y="63.345424" style="fill: #003e80"/>
+     <use xlink:href="#wave26_m1de24a7f00" x="315.566667" y="62.713337" style="fill: #003e80"/>
+     <use xlink:href="#wave26_m1de24a7f00" x="320.058333" y="61.669697" style="fill: #003e80"/>
+     <use xlink:href="#wave26_m1de24a7f00" x="324.55" y="65.143776" style="fill: #003e80"/>
+     <use xlink:href="#wave26_m1de24a7f00" x="329.041667" y="67.384141" style="fill: #003e80"/>
+     <use xlink:href="#wave26_m1de24a7f00" x="333.533333" y="68.939913" style="fill: #003e80"/>
+     <use xlink:href="#wave26_m1de24a7f00" x="338.025" y="68.527293" style="fill: #003e80"/>
+     <use xlink:href="#wave26_m1de24a7f00" x="342.516667" y="69.382624" style="fill: #003e80"/>
+     <use xlink:href="#wave26_m1de24a7f00" x="347.008333" y="67.349328" style="fill: #003e80"/>
+     <use xlink:href="#wave26_m1de24a7f00" x="351.5" y="72.168004" style="fill: #003e80"/>
+     <use xlink:href="#wave26_m1de24a7f00" x="355.991667" y="69.695692" style="fill: #003e80"/>
+     <use xlink:href="#wave26_m1de24a7f00" x="360.483333" y="66.921314" style="fill: #003e80"/>
+     <use xlink:href="#wave26_m1de24a7f00" x="364.975" y="72.291573" style="fill: #003e80"/>
+     <use xlink:href="#wave26_m1de24a7f00" x="369.466667" y="71.531565" style="fill: #003e80"/>
+     <use xlink:href="#wave26_m1de24a7f00" x="373.958333" y="76.701118" style="fill: #003e80"/>
+     <use xlink:href="#wave26_m1de24a7f00" x="378.45" y="80.380049" style="fill: #003e80"/>
+     <use xlink:href="#wave26_m1de24a7f00" x="382.941667" y="83.909016" style="fill: #003e80"/>
+     <use xlink:href="#wave26_m1de24a7f00" x="387.433333" y="83.328162" style="fill: #003e80"/>
+     <use xlink:href="#wave26_m1de24a7f00" x="391.925" y="83.5145" style="fill: #003e80"/>
+     <use xlink:href="#wave26_m1de24a7f00" x="396.416667" y="78.008685" style="fill: #003e80"/>
+     <use xlink:href="#wave26_m1de24a7f00" x="400.908333" y="81.886599" style="fill: #003e80"/>
+     <use xlink:href="#wave26_m1de24a7f00" x="405.4" y="84.503253" style="fill: #003e80"/>
+     <use xlink:href="#wave26_m1de24a7f00" x="409.891667" y="88.008778" style="fill: #003e80"/>
+     <use xlink:href="#wave26_m1de24a7f00" x="414.383333" y="90.995891" style="fill: #003e80"/>
+     <use xlink:href="#wave26_m1de24a7f00" x="418.875" y="96.368777" style="fill: #003e80"/>
+     <use xlink:href="#wave26_m1de24a7f00" x="423.366667" y="93.969127" style="fill: #003e80"/>
+     <use xlink:href="#wave26_m1de24a7f00" x="427.858333" y="94.668254" style="fill: #003e80"/>
+     <use xlink:href="#wave26_m1de24a7f00" x="432.35" y="98.521002" style="fill: #003e80"/>
+     <use xlink:href="#wave26_m1de24a7f00" x="436.841667" y="97.425513" style="fill: #003e80"/>
+     <use xlink:href="#wave26_m1de24a7f00" x="441.333333" y="97.342545" style="fill: #003e80"/>
+     <use xlink:href="#wave26_m1de24a7f00" x="445.825" y="103.854601" style="fill: #003e80"/>
+     <use xlink:href="#wave26_m1de24a7f00" x="450.316667" y="103.290497" style="fill: #003e80"/>
+     <use xlink:href="#wave26_m1de24a7f00" x="454.808333" y="107.368296" style="fill: #003e80"/>
+     <use xlink:href="#wave26_m1de24a7f00" x="459.3" y="109.672128" style="fill: #003e80"/>
+     <use xlink:href="#wave26_m1de24a7f00" x="463.791667" y="107.856165" style="fill: #003e80"/>
+     <use xlink:href="#wave26_m1de24a7f00" x="468.283333" y="109.180318" style="fill: #003e80"/>
+     <use xlink:href="#wave26_m1de24a7f00" x="472.775" y="110.512804" style="fill: #003e80"/>
+     <use xlink:href="#wave26_m1de24a7f00" x="477.266667" y="110.405493" style="fill: #003e80"/>
+     <use xlink:href="#wave26_m1de24a7f00" x="481.758333" y="111.909333" style="fill: #003e80"/>
+     <use xlink:href="#wave26_m1de24a7f00" x="486.25" y="114.460425" style="fill: #003e80"/>
+     <use xlink:href="#wave26_m1de24a7f00" x="490.741667" y="117.998095" style="fill: #003e80"/>
+     <use xlink:href="#wave26_m1de24a7f00" x="495.233333" y="121.286944" style="fill: #003e80"/>
+     <use xlink:href="#wave26_m1de24a7f00" x="499.725" y="121.361249" style="fill: #003e80"/>
+     <use xlink:href="#wave26_m1de24a7f00" x="504.216667" y="125.374555" style="fill: #003e80"/>
+     <use xlink:href="#wave26_m1de24a7f00" x="508.708333" y="126.298691" style="fill: #003e80"/>
+     <use xlink:href="#wave26_m1de24a7f00" x="513.2" y="126.22496" style="fill: #003e80"/>
+     <use xlink:href="#wave26_m1de24a7f00" x="517.691667" y="124.616805" style="fill: #003e80"/>
+     <use xlink:href="#wave26_m1de24a7f00" x="522.183333" y="125.254476" style="fill: #003e80"/>
+     <use xlink:href="#wave26_m1de24a7f00" x="526.675" y="127.163382" style="fill: #003e80"/>
+     <use xlink:href="#wave26_m1de24a7f00" x="531.166667" y="133.765713" style="fill: #003e80"/>
+     <use xlink:href="#wave26_m1de24a7f00" x="535.658333" y="134.582578" style="fill: #003e80"/>
+     <use xlink:href="#wave26_m1de24a7f00" x="540.15" y="134.659346" style="fill: #003e80"/>
+     <use xlink:href="#wave26_m1de24a7f00" x="544.641667" y="138.987402" style="fill: #003e80"/>
+     <use xlink:href="#wave26_m1de24a7f00" x="549.133333" y="136.638863" style="fill: #003e80"/>
+     <use xlink:href="#wave26_m1de24a7f00" x="553.625" y="136.249684" style="fill: #003e80"/>
+     <use xlink:href="#wave26_m1de24a7f00" x="558.116667" y="136.441975" style="fill: #003e80"/>
+     <use xlink:href="#wave26_m1de24a7f00" x="562.608333" y="136.447435" style="fill: #003e80"/>
+     <use xlink:href="#wave26_m1de24a7f00" x="567.1" y="140.549865" style="fill: #003e80"/>
+     <use xlink:href="#wave26_m1de24a7f00" x="571.591667" y="143.53472" style="fill: #003e80"/>
+     <use xlink:href="#wave26_m1de24a7f00" x="576.083333" y="146.71322" style="fill: #003e80"/>
+     <use xlink:href="#wave26_m1de24a7f00" x="580.575" y="145.790439" style="fill: #003e80"/>
+     <use xlink:href="#wave26_m1de24a7f00" x="585.066667" y="148.081956" style="fill: #003e80"/>
+     <use xlink:href="#wave26_m1de24a7f00" x="589.558333" y="149.553405" style="fill: #003e80"/>
+     <use xlink:href="#wave26_m1de24a7f00" x="594.05" y="146.743968" style="fill: #003e80"/>
+     <use xlink:href="#wave26_m1de24a7f00" x="598.541667" y="147.816099" style="fill: #003e80"/>
+     <use xlink:href="#wave26_m1de24a7f00" x="603.033333" y="149.889873" style="fill: #003e80"/>
+     <use xlink:href="#wave26_m1de24a7f00" x="607.525" y="147.047019" style="fill: #003e80"/>
+     <use xlink:href="#wave26_m1de24a7f00" x="612.016667" y="151.437105" style="fill: #003e80"/>
+     <use xlink:href="#wave26_m1de24a7f00" x="616.508333" y="153.176793" style="fill: #003e80"/>
+     <use xlink:href="#wave26_m1de24a7f00" x="621" y="156.606863" style="fill: #003e80"/>
     </g>
    </g>
    <g id="wave26_patch_7">
     <path d="M 339.473058 39.337886
 Q 311.454232 48.456381 283.435406 57.574875
-" style="fill: none; stroke: #b24b2e; stroke-width: 0.9; stroke-linecap: round"/>
+" style="fill: none; stroke: #941d24; stroke-width: 0.9; stroke-linecap: round"/>
    </g>
    <g id="wave26_line2d_42">
     <defs>
-     <path id="wave26_m23be813426" d="M 0 2.5
-C 0.663008 2.5 1.29895 2.236584 1.767767 1.767767
-C 2.236584 1.29895 2.5 0.663008 2.5 0
-C 2.5 -0.663008 2.236584 -1.29895 1.767767 -1.767767
-C 1.29895 -2.236584 0.663008 -2.5 0 -2.5
-C -0.663008 -2.5 -1.29895 -2.236584 -1.767767 -1.767767
-C -2.236584 -1.29895 -2.5 -0.663008 -2.5 0
-C -2.5 0.663008 -2.236584 1.29895 -1.767767 1.767767
-C -1.29895 2.236584 -0.663008 2.5 0 2.5
+     <path id="wave26_mbeec338ec7" d="M 0 2.8
+C 0.742569 2.8 1.454824 2.504974 1.979899 1.979899
+C 2.504974 1.454824 2.8 0.742569 2.8 0
+C 2.8 -0.742569 2.504974 -1.454824 1.979899 -1.979899
+C 1.454824 -2.504974 0.742569 -2.8 0 -2.8
+C -0.742569 -2.8 -1.454824 -2.504974 -1.979899 -1.979899
+C -2.504974 -1.454824 -2.8 -0.742569 -2.8 0
+C -2.8 0.742569 -2.504974 1.454824 -1.979899 1.979899
+C -1.454824 2.504974 -0.742569 2.8 0 2.8
 z
-" style="stroke: #b24b2e; stroke-width: 1.25"/>
+" style="stroke: #941d24; stroke-width: 1.55"/>
     </defs>
     <g>
-     <use xlink:href="#wave26_m23be813426" x="279.633333" y="58.812228" style="fill: #ffffff; stroke: #b24b2e; stroke-width: 1.25"/>
+     <use xlink:href="#wave26_mbeec338ec7" x="279.633333" y="58.812228" style="fill: #ffffff; stroke: #941d24; stroke-width: 1.55"/>
     </g>
    </g>
    <g id="wave26_text_16">
     <!-- 1728.1 r/min -->
-    <g style="fill: #b24b2e" transform="translate(342.516667 41.811478) scale(0.134 -0.134)">
+    <g style="fill: #941d24" transform="translate(342.516667 41.8209) scale(0.134 -0.134)">
      <defs>
-      <path id="wave26_ArialMT-2e" d="M 581 0
-L 581 641
-L 1222 641
-L 1222 0
-L 581 0
+      <path id="wave26_Arial-BoldMT-31" d="M 2519 0
+L 1641 0
+L 1641 3309
+Q 1159 2859 506 2644
+L 506 3441
+Q 850 3553 1253 3867
+Q 1656 4181 1806 4600
+L 2519 4600
+L 2519 0
+z
+" transform="scale(0.015625)"/>
+      <path id="wave26_Arial-BoldMT-37" d="M 272 3703
+L 272 4519
+L 3275 4519
+L 3275 3881
+Q 2903 3516 2518 2831
+Q 2134 2147 1932 1376
+Q 1731 606 1734 0
+L 888 0
+Q 909 950 1279 1937
+Q 1650 2925 2269 3703
+L 272 3703
+z
+" transform="scale(0.015625)"/>
+      <path id="wave26_Arial-BoldMT-32" d="M 3238 816
+L 3238 0
+L 159 0
+Q 209 463 459 877
+Q 709 1291 1447 1975
+Q 2041 2528 2175 2725
+Q 2356 2997 2356 3263
+Q 2356 3556 2198 3714
+Q 2041 3872 1763 3872
+Q 1488 3872 1325 3706
+Q 1163 3541 1138 3156
+L 263 3244
+Q 341 3969 753 4284
+Q 1166 4600 1784 4600
+Q 2463 4600 2850 4234
+Q 3238 3869 3238 3325
+Q 3238 3016 3127 2736
+Q 3016 2456 2775 2150
+Q 2616 1947 2200 1565
+Q 1784 1184 1673 1059
+Q 1563 934 1494 816
+L 3238 816
+z
+" transform="scale(0.015625)"/>
+      <path id="wave26_Arial-BoldMT-38" d="M 1025 2472
+Q 684 2616 529 2867
+Q 375 3119 375 3419
+Q 375 3931 733 4265
+Q 1091 4600 1750 4600
+Q 2403 4600 2764 4265
+Q 3125 3931 3125 3419
+Q 3125 3100 2959 2851
+Q 2794 2603 2494 2472
+Q 2875 2319 3073 2025
+Q 3272 1731 3272 1347
+Q 3272 713 2867 316
+Q 2463 -81 1791 -81
+Q 1166 -81 750 247
+Q 259 634 259 1309
+Q 259 1681 443 1992
+Q 628 2303 1025 2472
+z
+M 1206 3356
+Q 1206 3094 1354 2947
+Q 1503 2800 1750 2800
+Q 2000 2800 2150 2948
+Q 2300 3097 2300 3359
+Q 2300 3606 2151 3754
+Q 2003 3903 1759 3903
+Q 1506 3903 1356 3753
+Q 1206 3603 1206 3356
+z
+M 1125 1394
+Q 1125 1031 1311 828
+Q 1497 625 1775 625
+Q 2047 625 2225 820
+Q 2403 1016 2403 1384
+Q 2403 1706 2222 1901
+Q 2041 2097 1763 2097
+Q 1441 2097 1283 1875
+Q 1125 1653 1125 1394
+z
+" transform="scale(0.015625)"/>
+      <path id="wave26_Arial-BoldMT-2e" d="M 459 0
+L 459 878
+L 1338 878
+L 1338 0
+L 459 0
+z
+" transform="scale(0.015625)"/>
+      <path id="wave26_Arial-BoldMT-20" transform="scale(0.015625)"/>
+      <path id="wave26_Arial-BoldMT-72" d="M 1300 0
+L 422 0
+L 422 3319
+L 1238 3319
+L 1238 2847
+Q 1447 3181 1614 3287
+Q 1781 3394 1994 3394
+Q 2294 3394 2572 3228
+L 2300 2463
+Q 2078 2606 1888 2606
+Q 1703 2606 1575 2504
+Q 1447 2403 1373 2137
+Q 1300 1872 1300 1025
+L 1300 0
+z
+" transform="scale(0.015625)"/>
+      <path id="wave26_Arial-BoldMT-2f" d="M -9 -78
+L 1125 4659
+L 1784 4659
+L 638 -78
+L -9 -78
+z
+" transform="scale(0.015625)"/>
+      <path id="wave26_Arial-BoldMT-6d" d="M 394 3319
+L 1203 3319
+L 1203 2866
+Q 1638 3394 2238 3394
+Q 2556 3394 2790 3262
+Q 3025 3131 3175 2866
+Q 3394 3131 3647 3262
+Q 3900 3394 4188 3394
+Q 4553 3394 4806 3245
+Q 5059 3097 5184 2809
+Q 5275 2597 5275 2122
+L 5275 0
+L 4397 0
+L 4397 1897
+Q 4397 2391 4306 2534
+Q 4184 2722 3931 2722
+Q 3747 2722 3584 2609
+Q 3422 2497 3350 2280
+Q 3278 2063 3278 1594
+L 3278 0
+L 2400 0
+L 2400 1819
+Q 2400 2303 2353 2443
+Q 2306 2584 2207 2653
+Q 2109 2722 1941 2722
+Q 1738 2722 1575 2612
+Q 1413 2503 1342 2297
+Q 1272 2091 1272 1613
+L 1272 0
+L 394 0
+L 394 3319
+z
+" transform="scale(0.015625)"/>
+      <path id="wave26_Arial-BoldMT-69" d="M 459 3769
+L 459 4581
+L 1338 4581
+L 1338 3769
+L 459 3769
+z
+M 459 0
+L 459 3319
+L 1338 3319
+L 1338 0
+L 459 0
+z
+" transform="scale(0.015625)"/>
+      <path id="wave26_Arial-BoldMT-6e" d="M 3478 0
+L 2600 0
+L 2600 1694
+Q 2600 2231 2544 2389
+Q 2488 2547 2361 2634
+Q 2234 2722 2056 2722
+Q 1828 2722 1647 2597
+Q 1466 2472 1398 2265
+Q 1331 2059 1331 1503
+L 1331 0
+L 453 0
+L 453 3319
+L 1269 3319
+L 1269 2831
+Q 1703 3394 2363 3394
+Q 2653 3394 2893 3289
+Q 3134 3184 3257 3021
+Q 3381 2859 3429 2653
+Q 3478 2447 3478 2063
+L 3478 0
 z
 " transform="scale(0.015625)"/>
      </defs>
-     <use xlink:href="#wave26_ArialMT-31"/>
-     <use xlink:href="#wave26_ArialMT-37" transform="translate(55.615234 0)"/>
-     <use xlink:href="#wave26_ArialMT-32" transform="translate(111.230469 0)"/>
-     <use xlink:href="#wave26_ArialMT-38" transform="translate(166.845703 0)"/>
-     <use xlink:href="#wave26_ArialMT-2e" transform="translate(222.460938 0)"/>
-     <use xlink:href="#wave26_ArialMT-31" transform="translate(250.244141 0)"/>
-     <use xlink:href="#wave26_ArialMT-20" transform="translate(305.859375 0)"/>
-     <use xlink:href="#wave26_ArialMT-72" transform="translate(333.642578 0)"/>
-     <use xlink:href="#wave26_ArialMT-2f" transform="translate(366.943359 0)"/>
-     <use xlink:href="#wave26_ArialMT-6d" transform="translate(394.726562 0)"/>
-     <use xlink:href="#wave26_ArialMT-69" transform="translate(478.027344 0)"/>
-     <use xlink:href="#wave26_ArialMT-6e" transform="translate(500.244141 0)"/>
+     <use xlink:href="#wave26_Arial-BoldMT-31"/>
+     <use xlink:href="#wave26_Arial-BoldMT-37" transform="translate(55.615234 0)"/>
+     <use xlink:href="#wave26_Arial-BoldMT-32" transform="translate(111.230469 0)"/>
+     <use xlink:href="#wave26_Arial-BoldMT-38" transform="translate(166.845703 0)"/>
+     <use xlink:href="#wave26_Arial-BoldMT-2e" transform="translate(222.460938 0)"/>
+     <use xlink:href="#wave26_Arial-BoldMT-31" transform="translate(250.244141 0)"/>
+     <use xlink:href="#wave26_Arial-BoldMT-20" transform="translate(305.859375 0)"/>
+     <use xlink:href="#wave26_Arial-BoldMT-72" transform="translate(333.642578 0)"/>
+     <use xlink:href="#wave26_Arial-BoldMT-2f" transform="translate(372.558594 0)"/>
+     <use xlink:href="#wave26_Arial-BoldMT-6d" transform="translate(400.341797 0)"/>
+     <use xlink:href="#wave26_Arial-BoldMT-69" transform="translate(489.257812 0)"/>
+     <use xlink:href="#wave26_Arial-BoldMT-6e" transform="translate(517.041016 0)"/>
     </g>
    </g>
    <g id="wave26_text_17">
     <!-- 给定 1500 r/min -->
-    <g style="fill: #596069" transform="translate(518.189448 171.92095) scale(0.134 -0.134)">
+    <g style="fill: #303b47" transform="translate(518.189448 171.92095) scale(0.134 -0.134)">
      <defs>
       <path id="wave26_MicrosoftYaHei-7ed9" d="M 2538 1791
 L 5700 1791

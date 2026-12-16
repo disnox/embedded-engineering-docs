@@ -16,7 +16,7 @@ MARKER = 'data-engineering-chart'
 VERSION = 'v2'
 METADATA = '{http://www.w3.org/2000/svg}metadata'
 STYLE = json.loads((ASSETS / 'publication.json').read_text(encoding='utf-8'))
-INK, MUTED, BLUE = STYLE['ink'], STYLE['ink_sub'], STYLE['line_focus']
+INK, MUTED, BLUE = STYLE['ink'], STYLE['ink_sub'], STYLE['quantitative']['focus']
 
 
 def require(ok, message):

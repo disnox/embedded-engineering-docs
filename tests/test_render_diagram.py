@@ -5,6 +5,7 @@ from __future__ import annotations
 import json
 import base64
 import io
+import xml.etree.ElementTree as ET
 from contextlib import redirect_stderr
 from pathlib import Path
 import re
@@ -21,13 +22,117 @@ class RenderDiagramTests(unittest.TestCase):
     def test_publication_is_the_only_style(self):
         fonts, style = rd.load_tokens()
         self.assertIn("Microsoft YaHei", fonts["sans"])
-        self.assertEqual(style["line_focus"], "#15556B")
-        self.assertEqual(style["roles"]["alert"]["stroke"], "#B24B2E")
+        self.assertEqual(style["line_focus"], "#003366")
+        self.assertEqual(style["roles"]["alert"]["stroke"], "#8B171C")
+        self.assertEqual(style["waveform"]["primary"], "#003E80")
+        self.assertEqual(style["waveform"]["event"], "#941D24")
         self.assertNotIn("themes", style)
         for entry, args in ((rd.main, ["mermaid-theme"]), (lint_visuals.main, ["flow.svg"])):
             with self.assertRaises(SystemExit) as err, redirect_stderr(io.StringIO()):
                 entry([*args, "--theme", "other"])
             self.assertEqual(err.exception.code, 2)
+
+    def test_structural_palette_and_waveform_isolation(self):
+        def contrast(hex_color):
+            rgb = [int(hex_color[i:i+2], 16)/255 for i in (1, 3, 5)]
+            linear = [v/12.92 if v <= .04045 else ((v+.055)/1.055)**2.4 for v in rgb]
+            return 1.05/(.05+sum(c*w for c,w in zip(linear, (.2126, .7152, .0722))))
+
+        for color in lint_visuals.PUBLICATION - {"#FFFFFF"}:
+            self.assertGreaterEqual(contrast(color), 4.5, color)
+        self.assertGreaterEqual(contrast(rd.load_tokens()[1]['line_focus']), 9)
+        self.assertGreaterEqual(contrast(rd.load_tokens()[1]['roles']['alert']['stroke']), 9)
+        colors = rd.load_tokens()[1]['waveform']
+        for role in ('primary', 'event', 'reference', 'text', 'axis'):
+            self.assertGreaterEqual(contrast(colors[role]), 8, role)
+        self.assertLess(contrast(colors['grid']), 2)
+        self.assertNotIn(colors['grid'], lint_visuals.PUBLICATION)
+        for color in ("#C2CBD0", "#E1EEF2", "#FAEEE9", "#9CABB0"):
+            sample = f'<svg viewBox="0 0 10 10"><rect fill="#FFFFFF"/><path stroke="{color}"/></svg>'
+            self.assertIn('svg-off-palette', {i['rule'] for i in lint_visuals.lint_svg_text(sample)})
+
+    def test_pipeline_gallery_and_routing(self):
+        assets = rd.TOKENS_PATH.parent
+        spec = json.loads((assets / 'example_pipeline.json').read_text(encoding='utf-8'))
+        svg = rd.render_pipeline(spec)
+        self.assertEqual(svg, (assets / 'figures' / '03.svg').read_text(encoding='utf-8'))
+        root = ET.fromstring(svg)
+        nodes = [e for e in root.findall('{*}rect') if e.get('x') is not None]
+        self.assertEqual(len(nodes), 4)
+        gate, = root.findall('{*}polygon')
+        self.assertEqual(gate.get('fill'), '#003366')
+        gate_x, gate_y = gate.get('points').split()[-1].split(',')
+        calc, review = nodes[1:3]
+        def center(node):
+            return float(node.get('x')) + float(node.get('width'))/2
+        edges = {e.get('stroke'): e for e in root.findall('{*}path')}
+        bottom = edges['#8B171C']
+        top = edges['#003366']
+        self.assertEqual(top.get('marker-end'), 'url(#pl_arr_f)')
+        self.assertEqual(bottom.get('marker-end'), 'url(#pl_arr_a)')
+        self.assertTrue(top.get('d').endswith(f"H{center(calc):g}V{float(calc.get('y'))-2:g}"))
+        self.assertTrue(top.get('d').startswith(f"M{center(review):g} {review.get('y')}V"))
+        self.assertTrue(bottom.get('d').startswith(f'M{gate_x} {gate_y}V'))
+        titles = {e.text: float(e.get('y')) for e in root.findall('{*}text')}
+        self.assertLess(titles['核对后重算'], titles['计算偏差'])
+        self.assertLess(titles['一致'], titles['核对条件'])
+        self.assertGreater(titles['不一致'], float(gate_y))
+        self.assertGreater(titles['停止比较，重新采集'], titles['不一致'])
+
+    def test_multiple_retries_and_rejections_keep_their_own_lanes(self):
+        spec = {
+            'steps': [
+                {'id': 'a', 'title': '采集', 'reject': {'label': '未能在规定时间内完成首轮采集', 'title': '检查通道'}},
+                {'id': 'b', 'title': '复核', 'sub': '检查采集结果'},
+                {'id': 'c', 'title': '存档', 'reject': {'label': '写入异常', 'title': '停止写入并保留采样记录'}},
+            ],
+            'loops': [{'from': 'c', 'to': 'a', 'label': '重新采集'},
+                      {'from': 'c', 'to': 'b', 'label': '只复核末次采集的结果'}],
+        }
+        root = ET.fromstring(rd.render_pipeline(spec))
+        gates = root.findall('{*}polygon')
+        self.assertEqual([g.get('fill') for g in gates], ['#003366', '#FFFFFF'])
+        spec['steps'][-1]['focal'] = True
+        selected = ET.fromstring(rd.render_pipeline(spec))
+        self.assertEqual([g.get('fill') for g in selected.findall('{*}polygon')], ['#FFFFFF', '#003366'])
+        width = float(root.get('viewBox').split()[2])
+        labels = {e.text: e for e in root.findall('{*}text')}
+        for text, element in labels.items():
+            size = rd.estimate_text_px(text, float(element.get('font-size')))
+            x = float(element.get('x'))
+            left = x - {'start': 0, 'middle': size/2, 'end': size}[element.get('text-anchor')]
+            self.assertGreater(left, 0, text)
+            self.assertLess(left+size, width, text)
+        for marker in ('pl_arr_a', 'pl_arr_f'):
+            paths = [e.get('d') for e in root.findall('{*}path') if e.get('marker-end') == f'url(#{marker})']
+            self.assertEqual(len({d.split('V')[1].split('H')[0] for d in paths}), 2)
+        del spec['steps'][0]['reject']
+        root = ET.fromstring(rd.render_pipeline(spec))
+        self.assertEqual(next(e for e in root.findall('{*}text') if e.text == '写入异常').get('text-anchor'), 'end')
+
+    def test_forward_emphasis_follows_the_actual_summing_point(self):
+        spec = {'blocks': [{'title': '调节'}, {'title': '限幅'}, {'title': '对象'}],
+                'feedforward': {'after_block': 1, 'label': '前馈'}}
+        svg = ET.fromstring(rd.render_control_loop(spec))
+        focus, = [e for e in svg.findall('{*}circle') if e.get('fill') == '#003366']
+        fx = float(focus.get('cx'))
+        lines = [e for e in svg.findall('{*}line') if e.get('stroke') == '#003366']
+        self.assertEqual([float(line.get('x1')) for line in lines], [fx, fx+15])
+        spec['feedforward']['after_block'] = 2
+        output = ET.fromstring(rd.render_control_loop(spec)).findall('{*}line')[-1]
+        self.assertEqual(output.get('marker-end'), 'url(#cl_arr_f)')
+        spec['feedforward']['after_block'] = 3
+        with self.assertRaisesRegex(ValueError, 'after_block'):
+            rd.render_control_loop(spec)
+
+    def test_time_margin_on_the_same_scale_as_the_dma_window(self):
+        root = ET.parse(rd.TOKENS_PATH.parent / 'figures' / '12.svg').getroot()
+        ticks = {e.text: float(e.get('x')) for e in root.findall('{*}text')}
+        margin, = [e for e in root.findall('{*}rect') if e.get('fill') == '#003366']
+        self.assertEqual(float(margin.get('x')), ticks['1.00'])
+        self.assertEqual(float(margin.get('x'))+float(margin.get('width')), ticks['1.28'])
+        self.assertAlmostEqual(float(margin.get('width'))/(ticks['1.28']-ticks['0']), .28/1.28)
+        self.assertIn('0.28 ms', ticks)
 
     def test_all_five_diagram_types_render_and_pass_visual_gate(self):
         specs = {
@@ -54,7 +159,7 @@ class RenderDiagramTests(unittest.TestCase):
                         "badge": "L2 BENCH",
                         "nodes": [
                             {"id": "tst", "title": "测试编排", "sub": "vibe-testing"},
-                            {"id": "dbg", "title": "探针采集", "sub": "probe-debug", "role": "primary"},
+                            {"id": "dbg", "title": "探针采集", "sub": "probe-debug", "role": "primary", "focal": True},
                         ],
                     },
                     {
@@ -128,14 +233,20 @@ class RenderDiagramTests(unittest.TestCase):
                 issues = lint_visuals.lint_svg_text(svg, label=kind)
                 self.assertEqual(issues, [])
                 self.assertNotIn(' rx="', svg)
-                if kind in ("architecture", "mindmap", "pipeline"):
-                    self.assertNotIn('<rect x=', svg)
+                if kind in ("architecture", "mindmap"):
+                    root = ET.fromstring(svg)
+                    focal, = [e for e in root.findall('{*}rect') if e.get('x')]
+                    self.assertEqual(focal.get('fill'), '#003366')
+                    self.assertEqual(sum(e.get('fill')=='#FFFFFF' for e in root.findall('{*}text')), 2)
                 if kind == "bitfield":
                     self.assertIn("url(#bf_hatch)", svg)
+                    err = next(e for e in ET.fromstring(svg).findall('{*}text') if e.text == 'W1C')
+                    self.assertEqual(err.get('fill'), '#FFFFFF')
                 if kind == "pipeline":
                     self.assertIn(">Flash 匹配?<", svg)
                     self.assertIn(">拒绝读取 RAM<", svg)
-                    self.assertEqual(svg.count('<circle '), len(spec['steps']))
+                    self.assertEqual(svg.count('<polygon '), 1)
+                    self.assertEqual(svg.count('<rect x='), len(spec['steps'])-1)
                 if kind == "control-loop":
                     self.assertIn("<tspan", svg)
 
@@ -192,6 +303,26 @@ class RenderDiagramTests(unittest.TestCase):
         self.assertFalse(wf["single_series_legend"])
         self.assertEqual(wf["wrap"], "explicit-per-plot")
         self.assertEqual(wf["gap_rendering"], "clean-break-no-shading")
+        self.assertEqual(wf['time_channels'], 'linked-x-independent-y')
+        self.assertEqual(wf['markers'], 'characteristics-or-explicit-samples')
+        stroke = wf['width_pt']
+        self.assertGreater(stroke['primary'], stroke['secondary'])
+        self.assertGreater(stroke['secondary'], stroke['reference'])
+        self.assertGreater(stroke['reference'], stroke['axis'])
+        self.assertGreater(stroke['axis'], stroke['grid'])
+        self.assertGreaterEqual(stroke['primary'], 3*stroke['grid'])
+
+    def test_waveform_role_and_grid_are_scoped(self):
+        for index in range(21, 45):
+            svg = (rd.TOKENS_PATH.parent / 'figures' / f'{index}.svg').read_text('utf-8')
+            self.assertEqual(ET.fromstring(svg).get('data-figure-kind'), 'waveform')
+            # A scatter-only trace uses marker fill without a line stroke.
+            self.assertTrue(re.search(r'(?:stroke|fill): #003e80', svg.lower()), index)
+            self.assertTrue('stroke: #bbc5cc' in svg.lower(), index)
+        grid = rd.load_tokens()[1]['waveform']['grid']
+        svg = f'<svg viewBox="0 0 100 100"><rect fill="#FFFFFF"/><path stroke="{grid}"/></svg>'
+        self.assertIn('svg-off-palette', {i['rule'] for i in lint_visuals.lint_svg_text(svg)})
+        self.assertEqual(lint_visuals.lint_svg_text(svg.replace('<svg ', '<svg data-figure-kind="waveform" ')), [])
 
     def test_atlas_contains_only_the_48_published_examples(self):
         assets = rd.TOKENS_PATH.parent

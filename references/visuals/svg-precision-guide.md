@@ -17,7 +17,7 @@
   <text x="145" y="24" fill="#4E6069" font-size="13">4</text>
   <text x="332" y="24" fill="#4E6069" font-size="13">0</text>
   <text x="80" y="60" text-anchor="middle" fill="#17222A" font-size="15">TYPE</text>
-  <text x="240" y="60" text-anchor="middle" fill="#15556B" font-size="15">LENGTH</text>
+  <text x="240" y="60" text-anchor="middle" fill="#003366" font-size="15">LENGTH</text>
 </svg>
 ```
 
@@ -37,7 +37,7 @@
   <circle cx="283" cy="44" r="3" fill="#17222A"/>
   <text x="54" y="34" fill="#17222A" font-size="15">+</text>
   <text x="88" y="74" fill="#17222A" font-size="15">−</text>
-  <text x="195" y="49" text-anchor="middle" fill="#15556B" font-size="16">G(s)</text>
+  <text x="195" y="49" text-anchor="middle" fill="#003366" font-size="16">G(s)</text>
   <text x="25" y="33" fill="#17222A" font-size="14">r</text>
   <text x="315" y="33" fill="#17222A" font-size="14">y</text>
 </svg>

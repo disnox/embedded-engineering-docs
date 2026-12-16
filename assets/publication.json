@@ -5,32 +5,23 @@
   },
   "label": "Engineering publication",
   "bg": "#FFFFFF",
-  "panel_border": "#CBD5D8",
-  "band_border": "#9CABB0",
+  "panel_border": "#66717A",
+  "band_border": "#596975",
   "ink": "#17222A",
   "ink_sub": "#4E6069",
   "ink_muted": "#4E6069",
   "line": "#17222A",
-  "line_focus": "#15556B",
+  "line_focus": "#003366",
   "line_dash": "#4E6069",
   "stroke_w": 1.15,
-  "stroke_focus_w": 1.5,
-  "root_text": "#17222A",
-  "root_sub": "#4E6069",
-  "waveform": {
-    "axis": "#17191B",
-    "text": "#202327",
-    "reference": "#596069",
-    "guide": "#8A969D",
-    "grid": "#C2CBD0",
-    "primary": "#15556B",
-    "event": "#B24B2E"
-  },
+  "stroke_focus_w": 1.7,
+  "root_text": "#FFFFFF",
+  "root_sub": "#FFFFFF",
   "roles": {
     "primary": {
-      "stroke": "#15556B",
-      "fill": "#E1EEF2",
-      "sub": "#15556B"
+      "stroke": "#003366",
+      "fill": "#FFFFFF",
+      "sub": "#003366"
     },
     "regular": {
       "stroke": "#17222A",
@@ -43,41 +34,63 @@
       "sub": "#4E6069"
     },
     "gate": {
-      "stroke": "#15556B",
+      "stroke": "#003366",
       "fill": "#FFFFFF",
-      "sub": "#15556B"
+      "sub": "#003366"
     },
     "alert": {
-      "stroke": "#B24B2E",
-      "fill": "#FAEEE9",
-      "sub": "#B24B2E"
+      "stroke": "#8B171C",
+      "fill": "#FFFFFF",
+      "sub": "#8B171C"
     },
     "neutral": {
       "stroke": "#4E6069",
-      "fill": "#F1F4F5",
+      "fill": "#FFFFFF",
       "sub": "#4E6069"
     }
   },
   "mermaid": {
-    "init": "%%{init: {'theme': 'base', 'themeVariables': {'fontFamily': 'Microsoft YaHei, PingFang SC, sans-serif', 'fontSize': '14px', 'primaryColor': '#FFFFFF', 'primaryTextColor': '#17222A', 'primaryBorderColor': '#4E6069', 'lineColor': '#17222A', 'secondaryColor': '#F1F4F5', 'tertiaryColor': '#FFFFFF', 'clusterBkg': '#FFFFFF', 'clusterBorder': '#CBD5D8', 'edgeLabelBackground': '#FFFFFF'}, 'flowchart': {'curve': 'stepAfter', 'nodeSpacing': 40, 'rankSpacing': 48, 'padding': 12}}}%%",
-    "sequence_init": "%%{init: {'theme': 'base', 'themeVariables': {'fontFamily': 'Microsoft YaHei, PingFang SC, sans-serif', 'fontSize': '14px', 'actorBkg': '#FFFFFF', 'actorBorder': '#4E6069', 'actorTextColor': '#17222A', 'signalColor': '#17222A', 'noteBkgColor': '#FFFFFF', 'noteBorderColor': '#CBD5D8', 'noteTextColor': '#17222A'}}}%%",
+    "init": "%%{init: {'theme': 'base', 'themeVariables': {'fontFamily': 'Microsoft YaHei, PingFang SC, sans-serif', 'fontSize': '14px', 'primaryColor': '#FFFFFF', 'primaryTextColor': '#17222A', 'primaryBorderColor': '#4E6069', 'lineColor': '#17222A', 'secondaryColor': '#FFFFFF', 'tertiaryColor': '#FFFFFF', 'clusterBkg': '#FFFFFF', 'clusterBorder': '#66717A', 'edgeLabelBackground': '#FFFFFF'}, 'flowchart': {'curve': 'stepAfter', 'nodeSpacing': 40, 'rankSpacing': 48, 'padding': 12}}}%%",
+    "sequence_init": "%%{init: {'theme': 'base', 'themeVariables': {'fontFamily': 'Microsoft YaHei, PingFang SC, sans-serif', 'fontSize': '14px', 'actorBkg': '#FFFFFF', 'actorBorder': '#4E6069', 'actorTextColor': '#17222A', 'signalColor': '#17222A', 'noteBkgColor': '#FFFFFF', 'noteBorderColor': '#66717A', 'noteTextColor': '#17222A'}}}%%",
     "class_defs": [
-      "classDef focus fill:#FFFFFF,stroke:#15556B,color:#15556B,stroke-width:1.5px",
+      "classDef focus fill:#003366,stroke:#003366,color:#FFFFFF,stroke-width:1.5px",
       "classDef sw fill:#FFFFFF,stroke:#4E6069,color:#17222A,stroke-width:1.15px",
       "classDef hw fill:#FFFFFF,stroke:#4E6069,color:#17222A,stroke-width:1.15px",
-      "classDef data fill:#F1F4F5,stroke:#4E6069,color:#17222A",
-      "classDef gate fill:#FFFFFF,stroke:#15556B,color:#17222A",
-      "classDef err fill:#FFFFFF,stroke:#B24B2E,color:#B24B2E",
+      "classDef data fill:#FFFFFF,stroke:#4E6069,color:#17222A",
+      "classDef gate fill:#FFFFFF,stroke:#003366,color:#17222A",
+      "classDef err fill:#FFFFFF,stroke:#8B171C,color:#8B171C",
       "classDef node fill:#FFFFFF,stroke:#17222A,color:#17222A"
     ]
   },
-  "guide": "#9CA9AF",
+  "guide": "#66717A",
   "waveform_layout": {
     "frame": "four-sided-inward-ticks",
     "legend": "shared-for-comparable-traces",
     "single_series_legend": false,
     "label": "measured-point-or-interval-with-unit",
     "wrap": "explicit-per-plot",
-    "gap_rendering": "clean-break-no-shading"
+    "gap_rendering": "clean-break-no-shading",
+    "time_channels": "linked-x-independent-y",
+    "markers": "characteristics-or-explicit-samples",
+    "width_pt": {
+      "primary": 1.9,
+      "secondary": 1.5,
+      "reference": 1.2,
+      "guide": 1.0,
+      "axis": 0.95,
+      "grid": 0.5
+    }
+  },
+  "quantitative": {
+    "focus": "#15556B"
+  },
+  "waveform": {
+    "axis": "#18222D",
+    "text": "#141D26",
+    "reference": "#303B47",
+    "guide": "#526473",
+    "grid": "#BBC5CC",
+    "primary": "#003E80",
+    "event": "#941D24"
   }
 }

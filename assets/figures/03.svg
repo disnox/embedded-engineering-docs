@@ -1,1 +1,39 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 240" role="img" aria-label="工况不一致时，比较在计算前结束" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif"><title>工况不一致时，比较在计算前结束</title><defs><marker id="arr15556b" viewBox="0 0 9 8" markerWidth="9" markerHeight="8" markerUnits="userSpaceOnUse" refX="8.8" refY="4" orient="auto-start-reverse"><path d="M0 0 9 4 0 8 1.7 4Z" fill="#15556b"/></marker><marker id="arr17222a" viewBox="0 0 9 8" markerWidth="9" markerHeight="8" markerUnits="userSpaceOnUse" refX="8.8" refY="4" orient="auto-start-reverse"><path d="M0 0 9 4 0 8 1.7 4Z" fill="#17222a"/></marker><marker id="arr4e6069" viewBox="0 0 9 8" markerWidth="9" markerHeight="8" markerUnits="userSpaceOnUse" refX="8.8" refY="4" orient="auto-start-reverse"><path d="M0 0 9 4 0 8 1.7 4Z" fill="#4e6069"/></marker><marker id="arrb24b2e" viewBox="0 0 9 8" markerWidth="9" markerHeight="8" markerUnits="userSpaceOnUse" refX="8.8" refY="4" orient="auto-start-reverse"><path d="M0 0 9 4 0 8 1.7 4Z" fill="#b24b2e"/></marker><marker id="arr9cabb0" viewBox="0 0 9 8" markerWidth="9" markerHeight="8" markerUnits="userSpaceOnUse" refX="8.8" refY="4" orient="auto-start-reverse"><path d="M0 0 9 4 0 8 1.7 4Z" fill="#9cabb0"/></marker><marker id="arrffffff" viewBox="0 0 9 8" markerWidth="9" markerHeight="8" markerUnits="userSpaceOnUse" refX="8.8" refY="4" orient="auto-start-reverse"><path d="M0 0 9 4 0 8 1.7 4Z" fill="#ffffff"/></marker><pattern id="h" width="6" height="6" patternUnits="userSpaceOnUse"><path d="M-2 2L2 -2 M0 6L6 0 M4 8L8 4" stroke="#9ca9af" stroke-width="1"/></pattern></defs><rect x="0" y="0" width="800" height="240" fill="#ffffff" stroke="none" stroke-width="1" rx="0"/><circle cx="65" cy="114" r="6.5" fill="#ffffff" stroke="#17222a" stroke-width="1.6"/><text x="65" y="92" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" text-anchor="middle" font-size="17" fill="#17222a" font-weight="600" font-style="normal">采集工况</text><circle cx="244" cy="114" r="6.5" fill="#ffffff" stroke="#17222a" stroke-width="1.6"/><text x="244" y="92" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" text-anchor="middle" font-size="17" fill="#17222a" font-weight="600" font-style="normal">核对条件</text><circle cx="425" cy="114" r="6.5" fill="#ffffff" stroke="#17222a" stroke-width="1.6"/><text x="425" y="92" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" text-anchor="middle" font-size="17" fill="#17222a" font-weight="600" font-style="normal">计算偏差</text><circle cx="588" cy="114" r="6.5" fill="#ffffff" stroke="#17222a" stroke-width="1.6"/><text x="588" y="92" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" text-anchor="middle" font-size="17" fill="#17222a" font-weight="600" font-style="normal">复核异常</text><circle cx="737" cy="114" r="6.5" fill="#ffffff" stroke="#17222a" stroke-width="1.6"/><text x="737" y="92" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" text-anchor="middle" font-size="17" fill="#17222a" font-weight="600" font-style="normal">生成报告</text><path d="M72 114L236 114" fill="none" stroke="#17222a" stroke-width="1.4" stroke-linejoin="round" stroke-dasharray="none" marker-end="url(#arr17222a)"/><path d="M251 114L417 114" fill="none" stroke="#17222a" stroke-width="1.4" stroke-linejoin="round" stroke-dasharray="none" marker-end="url(#arr17222a)"/><path d="M432 114L580 114" fill="none" stroke="#17222a" stroke-width="1.4" stroke-linejoin="round" stroke-dasharray="none" marker-end="url(#arr17222a)"/><path d="M595 114L729 114" fill="none" stroke="#17222a" stroke-width="1.4" stroke-linejoin="round" stroke-dasharray="none" marker-end="url(#arr17222a)"/><text x="334" y="105" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" text-anchor="middle" font-size="14" fill="#15556b" font-weight="400" font-style="normal">一致</text><path d="M244 121V194H359" fill="none" stroke="#b24b2e" stroke-width="1.65" stroke-linejoin="round" stroke-dasharray="none" marker-end="url(#arrb24b2e)"/><text x="255" y="158" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" text-anchor="start" font-size="15" fill="#b24b2e" font-weight="400" font-style="normal">不一致</text><text x="372" y="200" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" text-anchor="start" font-size="16" fill="#b24b2e" font-weight="600" font-style="normal">停止比较，重新采集</text><path d="M588 78V42H425V78" fill="none" stroke="#15556b" stroke-width="1.35" stroke-linejoin="round" stroke-dasharray="none" marker-end="url(#arr15556b)"/><text x="506" y="31" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" text-anchor="middle" font-size="15" fill="#15556b" font-weight="400" font-style="normal">核对后重算</text></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 244" role="img" aria-label="工况不一致时停止比较，重新采集" font-family="'Microsoft YaHei', 'PingFang SC', 'Segoe UI', sans-serif">
+  <defs>
+    <marker id="pl_arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#17222A"/>
+    </marker>
+    <marker id="pl_arr_f" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#003366"/>
+    </marker>
+    <marker id="pl_arr_a" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#8B171C"/>
+    </marker>
+    <pattern id="pl_hatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="7" height="7" fill="#FFFFFF"/>
+      <line x1="0" y1="0" x2="0" y2="7" stroke="#66717A" stroke-width="0.85"/>
+    </pattern>
+  </defs>
+  <rect width="800" height="244" fill="#FFFFFF"/>
+  <title>工况不一致时停止比较，重新采集</title>
+  <rect x="18" y="88" width="108" height="46" fill="#FFFFFF" stroke="#17222A" stroke-width="1.4"/>
+  <text x="72" y="117" text-anchor="middle" font-size="17" font-weight="500" fill="#17222A">采集工况</text>
+  <path d="M126 111H167.86" fill="none" stroke="#17222A" stroke-width="1.75" marker-end="url(#pl_arr)"/>
+  <polygon points="169.86,111 241.86,68 313.86,111 241.86,154" fill="#003366" stroke="#003366" stroke-width="1.6"/>
+  <text x="241.86" y="117" text-anchor="middle" font-size="17" font-weight="700" fill="#FFFFFF">核对条件</text>
+  <path d="M313.86 111H368.28" fill="none" stroke="#17222A" stroke-width="1.75" marker-end="url(#pl_arr)"/>
+  <text x="342.07" y="99" text-anchor="middle" font-size="14" font-weight="600" fill="#003366">一致</text>
+  <rect x="370.28" y="88" width="108" height="46" fill="#FFFFFF" stroke="#17222A" stroke-width="1.4"/>
+  <text x="424.28" y="117" text-anchor="middle" font-size="17" font-weight="500" fill="#17222A">计算偏差</text>
+  <path d="M478.28 111H520.14" fill="none" stroke="#17222A" stroke-width="1.75" marker-end="url(#pl_arr)"/>
+  <rect x="522.14" y="88" width="108" height="46" fill="#FFFFFF" stroke="#17222A" stroke-width="1.4"/>
+  <text x="576.14" y="117" text-anchor="middle" font-size="17" font-weight="500" fill="#17222A">复核异常</text>
+  <path d="M630.14 111H672" fill="none" stroke="#17222A" stroke-width="1.75" marker-end="url(#pl_arr)"/>
+  <rect x="674" y="88" width="108" height="46" fill="#FFFFFF" stroke="#17222A" stroke-width="1.4"/>
+  <text x="728" y="117" text-anchor="middle" font-size="17" font-weight="500" fill="#17222A">生成报告</text>
+  <path d="M576.14 88V41H424.28V86" fill="none" stroke="#003366" stroke-width="1.85" marker-end="url(#pl_arr_f)"/>
+  <text x="500.21" y="30" text-anchor="middle" font-size="15" font-weight="500" fill="#003366">核对后重算</text>
+  <path d="M241.86 154V208H351.86" fill="none" stroke="#8B171C" stroke-width="2" marker-end="url(#pl_arr_a)"/>
+  <text x="253.86" y="186" text-anchor="start" font-size="15" font-weight="600" fill="#8B171C">不一致</text>
+  <text x="363.86" y="214" text-anchor="start" font-size="17" font-weight="700" fill="#8B171C">停止比较，重新采集</text>
+</svg>

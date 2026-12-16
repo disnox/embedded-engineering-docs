@@ -1,4 +1,4 @@
-<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="864" height="386.667" viewBox="0 0 648 290" xmlns="http://www.w3.org/2000/svg" version="1.1">
+<svg data-figure-kind="waveform" xmlns:xlink="http://www.w3.org/1999/xlink" width="864" height="386.667" viewBox="0 0 648 290" xmlns="http://www.w3.org/2000/svg" version="1.1">
  <title>每 0.2 ms 采 1 点，等效采样率为 5 kHz</title>
  <metadata>
   <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
@@ -40,31 +40,31 @@ z
      <g id="wave22_line2d_1">
       <path d="M 69 238
 L 69 17
-" clip-path="url(#wave22_pbac18803f7)" style="fill: none; stroke-dasharray: 0.885,1.593; stroke-dashoffset: 0; stroke: #c2cbd0; stroke-opacity: 0.85; stroke-width: 0.59"/>
+" clip-path="url(#wave22_pbac18803f7)" style="fill: none; stroke: #bbc5cc; stroke-opacity: 0.77; stroke-width: 0.5; stroke-linecap: round"/>
      </g>
      <g id="wave22_line2d_2">
       <defs>
-       <path id="wave22_me160703cd6" d="M 0 0
+       <path id="wave22_m2f7261a3cd" d="M 0 0
 L 0 -3.6
-" style="stroke: #202327; stroke-width: 0.78"/>
+" style="stroke: #141d26; stroke-width: 0.92"/>
       </defs>
       <g>
-       <use xlink:href="#wave22_me160703cd6" x="69" y="238" style="fill: #202327; stroke: #202327; stroke-width: 0.78"/>
+       <use xlink:href="#wave22_m2f7261a3cd" x="69" y="238" style="fill: #141d26; stroke: #141d26; stroke-width: 0.92"/>
       </g>
      </g>
      <g id="wave22_line2d_3">
       <defs>
-       <path id="wave22_m2c93722f29" d="M 0 0
+       <path id="wave22_mfd39b90426" d="M 0 0
 L 0 3.6
-" style="stroke: #202327; stroke-width: 0.78"/>
+" style="stroke: #141d26; stroke-width: 0.92"/>
       </defs>
       <g>
-       <use xlink:href="#wave22_m2c93722f29" x="69" y="17" style="fill: #202327; stroke: #202327; stroke-width: 0.78"/>
+       <use xlink:href="#wave22_mfd39b90426" x="69" y="17" style="fill: #141d26; stroke: #141d26; stroke-width: 0.92"/>
       </g>
      </g>
      <g id="wave22_text_1">
       <!-- 0 -->
-      <g style="fill: #202327" transform="translate(65.329781 252.448312) scale(0.132 -0.132)">
+      <g style="fill: #141d26" transform="translate(65.329781 252.448312) scale(0.132 -0.132)">
        <defs>
         <path id="wave22_ArialMT-30" d="M 266 2259
 Q 266 3072 433 3567
@@ -100,21 +100,21 @@ z
      <g id="wave22_line2d_4">
       <path d="M 138 238
 L 138 17
-" clip-path="url(#wave22_pbac18803f7)" style="fill: none; stroke-dasharray: 0.885,1.593; stroke-dashoffset: 0; stroke: #c2cbd0; stroke-opacity: 0.85; stroke-width: 0.59"/>
+" clip-path="url(#wave22_pbac18803f7)" style="fill: none; stroke: #bbc5cc; stroke-opacity: 0.77; stroke-width: 0.5; stroke-linecap: round"/>
      </g>
      <g id="wave22_line2d_5">
       <g>
-       <use xlink:href="#wave22_me160703cd6" x="138" y="238" style="fill: #202327; stroke: #202327; stroke-width: 0.78"/>
+       <use xlink:href="#wave22_m2f7261a3cd" x="138" y="238" style="fill: #141d26; stroke: #141d26; stroke-width: 0.92"/>
       </g>
      </g>
      <g id="wave22_line2d_6">
       <g>
-       <use xlink:href="#wave22_m2c93722f29" x="138" y="17" style="fill: #202327; stroke: #202327; stroke-width: 0.78"/>
+       <use xlink:href="#wave22_mfd39b90426" x="138" y="17" style="fill: #141d26; stroke: #141d26; stroke-width: 0.92"/>
       </g>
      </g>
      <g id="wave22_text_2">
       <!-- 2 -->
-      <g style="fill: #202327" transform="translate(134.329781 252.448312) scale(0.132 -0.132)">
+      <g style="fill: #141d26" transform="translate(134.329781 252.448312) scale(0.132 -0.132)">
        <defs>
         <path id="wave22_ArialMT-32" d="M 3222 541
 L 3222 0
@@ -150,21 +150,21 @@ z
      <g id="wave22_line2d_7">
       <path d="M 207 238
 L 207 17
-" clip-path="url(#wave22_pbac18803f7)" style="fill: none; stroke-dasharray: 0.885,1.593; stroke-dashoffset: 0; stroke: #c2cbd0; stroke-opacity: 0.85; stroke-width: 0.59"/>
+" clip-path="url(#wave22_pbac18803f7)" style="fill: none; stroke: #bbc5cc; stroke-opacity: 0.77; stroke-width: 0.5; stroke-linecap: round"/>
      </g>
      <g id="wave22_line2d_8">
       <g>
-       <use xlink:href="#wave22_me160703cd6" x="207" y="238" style="fill: #202327; stroke: #202327; stroke-width: 0.78"/>
+       <use xlink:href="#wave22_m2f7261a3cd" x="207" y="238" style="fill: #141d26; stroke: #141d26; stroke-width: 0.92"/>
       </g>
      </g>
      <g id="wave22_line2d_9">
       <g>
-       <use xlink:href="#wave22_m2c93722f29" x="207" y="17" style="fill: #202327; stroke: #202327; stroke-width: 0.78"/>
+       <use xlink:href="#wave22_mfd39b90426" x="207" y="17" style="fill: #141d26; stroke: #141d26; stroke-width: 0.92"/>
       </g>
      </g>
      <g id="wave22_text_3">
       <!-- 4 -->
-      <g style="fill: #202327" transform="translate(203.329781 252.448312) scale(0.132 -0.132)">
+      <g style="fill: #141d26" transform="translate(203.329781 252.448312) scale(0.132 -0.132)">
        <defs>
         <path id="wave22_ArialMT-34" d="M 2069 0
 L 2069 1097
@@ -194,21 +194,21 @@ z
      <g id="wave22_line2d_10">
       <path d="M 276 238
 L 276 17
-" clip-path="url(#wave22_pbac18803f7)" style="fill: none; stroke-dasharray: 0.885,1.593; stroke-dashoffset: 0; stroke: #c2cbd0; stroke-opacity: 0.85; stroke-width: 0.59"/>
+" clip-path="url(#wave22_pbac18803f7)" style="fill: none; stroke: #bbc5cc; stroke-opacity: 0.77; stroke-width: 0.5; stroke-linecap: round"/>
      </g>
      <g id="wave22_line2d_11">
       <g>
-       <use xlink:href="#wave22_me160703cd6" x="276" y="238" style="fill: #202327; stroke: #202327; stroke-width: 0.78"/>
+       <use xlink:href="#wave22_m2f7261a3cd" x="276" y="238" style="fill: #141d26; stroke: #141d26; stroke-width: 0.92"/>
       </g>
      </g>
      <g id="wave22_line2d_12">
       <g>
-       <use xlink:href="#wave22_m2c93722f29" x="276" y="17" style="fill: #202327; stroke: #202327; stroke-width: 0.78"/>
+       <use xlink:href="#wave22_mfd39b90426" x="276" y="17" style="fill: #141d26; stroke: #141d26; stroke-width: 0.92"/>
       </g>
      </g>
      <g id="wave22_text_4">
       <!-- 6 -->
-      <g style="fill: #202327" transform="translate(272.329781 252.448312) scale(0.132 -0.132)">
+      <g style="fill: #141d26" transform="translate(272.329781 252.448312) scale(0.132 -0.132)">
        <defs>
         <path id="wave22_ArialMT-36" d="M 3184 3459
 L 2625 3416
@@ -252,21 +252,21 @@ z
      <g id="wave22_line2d_13">
       <path d="M 345 238
 L 345 17
-" clip-path="url(#wave22_pbac18803f7)" style="fill: none; stroke-dasharray: 0.885,1.593; stroke-dashoffset: 0; stroke: #c2cbd0; stroke-opacity: 0.85; stroke-width: 0.59"/>
+" clip-path="url(#wave22_pbac18803f7)" style="fill: none; stroke: #bbc5cc; stroke-opacity: 0.77; stroke-width: 0.5; stroke-linecap: round"/>
      </g>
      <g id="wave22_line2d_14">
       <g>
-       <use xlink:href="#wave22_me160703cd6" x="345" y="238" style="fill: #202327; stroke: #202327; stroke-width: 0.78"/>
+       <use xlink:href="#wave22_m2f7261a3cd" x="345" y="238" style="fill: #141d26; stroke: #141d26; stroke-width: 0.92"/>
       </g>
      </g>
      <g id="wave22_line2d_15">
       <g>
-       <use xlink:href="#wave22_m2c93722f29" x="345" y="17" style="fill: #202327; stroke: #202327; stroke-width: 0.78"/>
+       <use xlink:href="#wave22_mfd39b90426" x="345" y="17" style="fill: #141d26; stroke: #141d26; stroke-width: 0.92"/>
       </g>
      </g>
      <g id="wave22_text_5">
       <!-- 8 -->
-      <g style="fill: #202327" transform="translate(341.329781 252.448312) scale(0.132 -0.132)">
+      <g style="fill: #141d26" transform="translate(341.329781 252.448312) scale(0.132 -0.132)">
        <defs>
         <path id="wave22_ArialMT-38" d="M 1131 2484
 Q 781 2613 612 2850
@@ -317,21 +317,21 @@ z
      <g id="wave22_line2d_16">
       <path d="M 414 238
 L 414 17
-" clip-path="url(#wave22_pbac18803f7)" style="fill: none; stroke-dasharray: 0.885,1.593; stroke-dashoffset: 0; stroke: #c2cbd0; stroke-opacity: 0.85; stroke-width: 0.59"/>
+" clip-path="url(#wave22_pbac18803f7)" style="fill: none; stroke: #bbc5cc; stroke-opacity: 0.77; stroke-width: 0.5; stroke-linecap: round"/>
      </g>
      <g id="wave22_line2d_17">
       <g>
-       <use xlink:href="#wave22_me160703cd6" x="414" y="238" style="fill: #202327; stroke: #202327; stroke-width: 0.78"/>
+       <use xlink:href="#wave22_m2f7261a3cd" x="414" y="238" style="fill: #141d26; stroke: #141d26; stroke-width: 0.92"/>
       </g>
      </g>
      <g id="wave22_line2d_18">
       <g>
-       <use xlink:href="#wave22_m2c93722f29" x="414" y="17" style="fill: #202327; stroke: #202327; stroke-width: 0.78"/>
+       <use xlink:href="#wave22_mfd39b90426" x="414" y="17" style="fill: #141d26; stroke: #141d26; stroke-width: 0.92"/>
       </g>
      </g>
      <g id="wave22_text_6">
       <!-- 10 -->
-      <g style="fill: #202327" transform="translate(406.659562 252.448312) scale(0.132 -0.132)">
+      <g style="fill: #141d26" transform="translate(406.659562 252.448312) scale(0.132 -0.132)">
        <defs>
         <path id="wave22_ArialMT-31" d="M 2384 0
 L 1822 0
@@ -355,21 +355,21 @@ z
      <g id="wave22_line2d_19">
       <path d="M 483 238
 L 483 17
-" clip-path="url(#wave22_pbac18803f7)" style="fill: none; stroke-dasharray: 0.885,1.593; stroke-dashoffset: 0; stroke: #c2cbd0; stroke-opacity: 0.85; stroke-width: 0.59"/>
+" clip-path="url(#wave22_pbac18803f7)" style="fill: none; stroke: #bbc5cc; stroke-opacity: 0.77; stroke-width: 0.5; stroke-linecap: round"/>
      </g>
      <g id="wave22_line2d_20">
       <g>
-       <use xlink:href="#wave22_me160703cd6" x="483" y="238" style="fill: #202327; stroke: #202327; stroke-width: 0.78"/>
+       <use xlink:href="#wave22_m2f7261a3cd" x="483" y="238" style="fill: #141d26; stroke: #141d26; stroke-width: 0.92"/>
       </g>
      </g>
      <g id="wave22_line2d_21">
       <g>
-       <use xlink:href="#wave22_m2c93722f29" x="483" y="17" style="fill: #202327; stroke: #202327; stroke-width: 0.78"/>
+       <use xlink:href="#wave22_mfd39b90426" x="483" y="17" style="fill: #141d26; stroke: #141d26; stroke-width: 0.92"/>
       </g>
      </g>
      <g id="wave22_text_7">
       <!-- 12 -->
-      <g style="fill: #202327" transform="translate(475.659562 252.448312) scale(0.132 -0.132)">
+      <g style="fill: #141d26" transform="translate(475.659562 252.448312) scale(0.132 -0.132)">
        <use xlink:href="#wave22_ArialMT-31"/>
        <use xlink:href="#wave22_ArialMT-32" transform="translate(55.615234 0)"/>
       </g>
@@ -379,21 +379,21 @@ L 483 17
      <g id="wave22_line2d_22">
       <path d="M 552 238
 L 552 17
-" clip-path="url(#wave22_pbac18803f7)" style="fill: none; stroke-dasharray: 0.885,1.593; stroke-dashoffset: 0; stroke: #c2cbd0; stroke-opacity: 0.85; stroke-width: 0.59"/>
+" clip-path="url(#wave22_pbac18803f7)" style="fill: none; stroke: #bbc5cc; stroke-opacity: 0.77; stroke-width: 0.5; stroke-linecap: round"/>
      </g>
      <g id="wave22_line2d_23">
       <g>
-       <use xlink:href="#wave22_me160703cd6" x="552" y="238" style="fill: #202327; stroke: #202327; stroke-width: 0.78"/>
+       <use xlink:href="#wave22_m2f7261a3cd" x="552" y="238" style="fill: #141d26; stroke: #141d26; stroke-width: 0.92"/>
       </g>
      </g>
      <g id="wave22_line2d_24">
       <g>
-       <use xlink:href="#wave22_m2c93722f29" x="552" y="17" style="fill: #202327; stroke: #202327; stroke-width: 0.78"/>
+       <use xlink:href="#wave22_mfd39b90426" x="552" y="17" style="fill: #141d26; stroke: #141d26; stroke-width: 0.92"/>
       </g>
      </g>
      <g id="wave22_text_8">
       <!-- 14 -->
-      <g style="fill: #202327" transform="translate(544.659562 252.448312) scale(0.132 -0.132)">
+      <g style="fill: #141d26" transform="translate(544.659562 252.448312) scale(0.132 -0.132)">
        <use xlink:href="#wave22_ArialMT-31"/>
        <use xlink:href="#wave22_ArialMT-34" transform="translate(55.615234 0)"/>
       </g>
@@ -403,21 +403,21 @@ L 552 17
      <g id="wave22_line2d_25">
       <path d="M 621 238
 L 621 17
-" clip-path="url(#wave22_pbac18803f7)" style="fill: none; stroke-dasharray: 0.885,1.593; stroke-dashoffset: 0; stroke: #c2cbd0; stroke-opacity: 0.85; stroke-width: 0.59"/>
+" clip-path="url(#wave22_pbac18803f7)" style="fill: none; stroke: #bbc5cc; stroke-opacity: 0.77; stroke-width: 0.5; stroke-linecap: round"/>
      </g>
      <g id="wave22_line2d_26">
       <g>
-       <use xlink:href="#wave22_me160703cd6" x="621" y="238" style="fill: #202327; stroke: #202327; stroke-width: 0.78"/>
+       <use xlink:href="#wave22_m2f7261a3cd" x="621" y="238" style="fill: #141d26; stroke: #141d26; stroke-width: 0.92"/>
       </g>
      </g>
      <g id="wave22_line2d_27">
       <g>
-       <use xlink:href="#wave22_m2c93722f29" x="621" y="17" style="fill: #202327; stroke: #202327; stroke-width: 0.78"/>
+       <use xlink:href="#wave22_mfd39b90426" x="621" y="17" style="fill: #141d26; stroke: #141d26; stroke-width: 0.92"/>
       </g>
      </g>
      <g id="wave22_text_9">
       <!-- 16 -->
-      <g style="fill: #202327" transform="translate(613.659562 252.448312) scale(0.132 -0.132)">
+      <g style="fill: #141d26" transform="translate(613.659562 252.448312) scale(0.132 -0.132)">
        <use xlink:href="#wave22_ArialMT-31"/>
        <use xlink:href="#wave22_ArialMT-36" transform="translate(55.615234 0)"/>
       </g>
@@ -425,7 +425,7 @@ L 621 17
     </g>
     <g id="wave22_text_10">
      <!-- 时间 (ms) -->
-     <g style="fill: #202327" transform="translate(315.062969 271.713687) scale(0.14 -0.14)">
+     <g style="fill: #141d26" transform="translate(315.062969 271.713687) scale(0.14 -0.14)">
       <defs>
        <path id="wave22_MicrosoftYaHei-65f6" d="M 344 4728
 L 2500 4728
@@ -629,31 +629,31 @@ z
      <g id="wave22_line2d_28">
       <path d="M 69 209.016393
 L 621 209.016393
-" clip-path="url(#wave22_pbac18803f7)" style="fill: none; stroke-dasharray: 0.885,1.593; stroke-dashoffset: 0; stroke: #c2cbd0; stroke-opacity: 0.85; stroke-width: 0.59"/>
+" clip-path="url(#wave22_pbac18803f7)" style="fill: none; stroke: #bbc5cc; stroke-opacity: 0.77; stroke-width: 0.5; stroke-linecap: round"/>
      </g>
      <g id="wave22_line2d_29">
       <defs>
-       <path id="wave22_mb762612b67" d="M 0 0
+       <path id="wave22_me97d7c97e3" d="M 0 0
 L 3.6 0
-" style="stroke: #202327; stroke-width: 0.78"/>
+" style="stroke: #141d26; stroke-width: 0.92"/>
       </defs>
       <g>
-       <use xlink:href="#wave22_mb762612b67" x="69" y="209.016393" style="fill: #202327; stroke: #202327; stroke-width: 0.78"/>
+       <use xlink:href="#wave22_me97d7c97e3" x="69" y="209.016393" style="fill: #141d26; stroke: #141d26; stroke-width: 0.92"/>
       </g>
      </g>
      <g id="wave22_line2d_30">
       <defs>
-       <path id="wave22_m72170c5650" d="M 0 0
+       <path id="wave22_m5070e9ea18" d="M 0 0
 L -3.6 0
-" style="stroke: #202327; stroke-width: 0.78"/>
+" style="stroke: #141d26; stroke-width: 0.92"/>
       </defs>
       <g>
-       <use xlink:href="#wave22_m72170c5650" x="621" y="209.016393" style="fill: #202327; stroke: #202327; stroke-width: 0.78"/>
+       <use xlink:href="#wave22_m5070e9ea18" x="621" y="209.016393" style="fill: #141d26; stroke: #141d26; stroke-width: 0.92"/>
       </g>
      </g>
      <g id="wave22_text_11">
       <!-- 1.2 -->
-      <g style="fill: #202327" transform="translate(45.652 213.74055) scale(0.132 -0.132)">
+      <g style="fill: #141d26" transform="translate(45.652 213.74055) scale(0.132 -0.132)">
        <defs>
         <path id="wave22_ArialMT-2e" d="M 581 0
 L 581 641
@@ -673,21 +673,21 @@ z
      <g id="wave22_line2d_31">
       <path d="M 69 172.786885
 L 621 172.786885
-" clip-path="url(#wave22_pbac18803f7)" style="fill: none; stroke-dasharray: 0.885,1.593; stroke-dashoffset: 0; stroke: #c2cbd0; stroke-opacity: 0.85; stroke-width: 0.59"/>
+" clip-path="url(#wave22_pbac18803f7)" style="fill: none; stroke: #bbc5cc; stroke-opacity: 0.77; stroke-width: 0.5; stroke-linecap: round"/>
      </g>
      <g id="wave22_line2d_32">
       <g>
-       <use xlink:href="#wave22_mb762612b67" x="69" y="172.786885" style="fill: #202327; stroke: #202327; stroke-width: 0.78"/>
+       <use xlink:href="#wave22_me97d7c97e3" x="69" y="172.786885" style="fill: #141d26; stroke: #141d26; stroke-width: 0.92"/>
       </g>
      </g>
      <g id="wave22_line2d_33">
       <g>
-       <use xlink:href="#wave22_m72170c5650" x="621" y="172.786885" style="fill: #202327; stroke: #202327; stroke-width: 0.78"/>
+       <use xlink:href="#wave22_m5070e9ea18" x="621" y="172.786885" style="fill: #141d26; stroke: #141d26; stroke-width: 0.92"/>
       </g>
      </g>
      <g id="wave22_text_12">
       <!-- 1.4 -->
-      <g style="fill: #202327" transform="translate(45.652 177.511041) scale(0.132 -0.132)">
+      <g style="fill: #141d26" transform="translate(45.652 177.511041) scale(0.132 -0.132)">
        <use xlink:href="#wave22_ArialMT-31"/>
        <use xlink:href="#wave22_ArialMT-2e" transform="translate(55.615234 0)"/>
        <use xlink:href="#wave22_ArialMT-34" transform="translate(83.398438 0)"/>
@@ -698,21 +698,21 @@ L 621 172.786885
      <g id="wave22_line2d_34">
       <path d="M 69 136.557377
 L 621 136.557377
-" clip-path="url(#wave22_pbac18803f7)" style="fill: none; stroke-dasharray: 0.885,1.593; stroke-dashoffset: 0; stroke: #c2cbd0; stroke-opacity: 0.85; stroke-width: 0.59"/>
+" clip-path="url(#wave22_pbac18803f7)" style="fill: none; stroke: #bbc5cc; stroke-opacity: 0.77; stroke-width: 0.5; stroke-linecap: round"/>
      </g>
      <g id="wave22_line2d_35">
       <g>
-       <use xlink:href="#wave22_mb762612b67" x="69" y="136.557377" style="fill: #202327; stroke: #202327; stroke-width: 0.78"/>
+       <use xlink:href="#wave22_me97d7c97e3" x="69" y="136.557377" style="fill: #141d26; stroke: #141d26; stroke-width: 0.92"/>
       </g>
      </g>
      <g id="wave22_line2d_36">
       <g>
-       <use xlink:href="#wave22_m72170c5650" x="621" y="136.557377" style="fill: #202327; stroke: #202327; stroke-width: 0.78"/>
+       <use xlink:href="#wave22_m5070e9ea18" x="621" y="136.557377" style="fill: #141d26; stroke: #141d26; stroke-width: 0.92"/>
       </g>
      </g>
      <g id="wave22_text_13">
       <!-- 1.6 -->
-      <g style="fill: #202327" transform="translate(45.652 141.281533) scale(0.132 -0.132)">
+      <g style="fill: #141d26" transform="translate(45.652 141.281533) scale(0.132 -0.132)">
        <use xlink:href="#wave22_ArialMT-31"/>
        <use xlink:href="#wave22_ArialMT-2e" transform="translate(55.615234 0)"/>
        <use xlink:href="#wave22_ArialMT-36" transform="translate(83.398438 0)"/>
@@ -723,21 +723,21 @@ L 621 136.557377
      <g id="wave22_line2d_37">
       <path d="M 69 100.327869
 L 621 100.327869
-" clip-path="url(#wave22_pbac18803f7)" style="fill: none; stroke-dasharray: 0.885,1.593; stroke-dashoffset: 0; stroke: #c2cbd0; stroke-opacity: 0.85; stroke-width: 0.59"/>
+" clip-path="url(#wave22_pbac18803f7)" style="fill: none; stroke: #bbc5cc; stroke-opacity: 0.77; stroke-width: 0.5; stroke-linecap: round"/>
      </g>
      <g id="wave22_line2d_38">
       <g>
-       <use xlink:href="#wave22_mb762612b67" x="69" y="100.327869" style="fill: #202327; stroke: #202327; stroke-width: 0.78"/>
+       <use xlink:href="#wave22_me97d7c97e3" x="69" y="100.327869" style="fill: #141d26; stroke: #141d26; stroke-width: 0.92"/>
       </g>
      </g>
      <g id="wave22_line2d_39">
       <g>
-       <use xlink:href="#wave22_m72170c5650" x="621" y="100.327869" style="fill: #202327; stroke: #202327; stroke-width: 0.78"/>
+       <use xlink:href="#wave22_m5070e9ea18" x="621" y="100.327869" style="fill: #141d26; stroke: #141d26; stroke-width: 0.92"/>
       </g>
      </g>
      <g id="wave22_text_14">
       <!-- 1.8 -->
-      <g style="fill: #202327" transform="translate(45.652 105.052025) scale(0.132 -0.132)">
+      <g style="fill: #141d26" transform="translate(45.652 105.052025) scale(0.132 -0.132)">
        <use xlink:href="#wave22_ArialMT-31"/>
        <use xlink:href="#wave22_ArialMT-2e" transform="translate(55.615234 0)"/>
        <use xlink:href="#wave22_ArialMT-38" transform="translate(83.398438 0)"/>
@@ -748,21 +748,21 @@ L 621 100.327869
      <g id="wave22_line2d_40">
       <path d="M 69 64.098361
 L 621 64.098361
-" clip-path="url(#wave22_pbac18803f7)" style="fill: none; stroke-dasharray: 0.885,1.593; stroke-dashoffset: 0; stroke: #c2cbd0; stroke-opacity: 0.85; stroke-width: 0.59"/>
+" clip-path="url(#wave22_pbac18803f7)" style="fill: none; stroke: #bbc5cc; stroke-opacity: 0.77; stroke-width: 0.5; stroke-linecap: round"/>
      </g>
      <g id="wave22_line2d_41">
       <g>
-       <use xlink:href="#wave22_mb762612b67" x="69" y="64.098361" style="fill: #202327; stroke: #202327; stroke-width: 0.78"/>
+       <use xlink:href="#wave22_me97d7c97e3" x="69" y="64.098361" style="fill: #141d26; stroke: #141d26; stroke-width: 0.92"/>
       </g>
      </g>
      <g id="wave22_line2d_42">
       <g>
-       <use xlink:href="#wave22_m72170c5650" x="621" y="64.098361" style="fill: #202327; stroke: #202327; stroke-width: 0.78"/>
+       <use xlink:href="#wave22_m5070e9ea18" x="621" y="64.098361" style="fill: #141d26; stroke: #141d26; stroke-width: 0.92"/>
       </g>
      </g>
      <g id="wave22_text_15">
       <!-- 2.0 -->
-      <g style="fill: #202327" transform="translate(45.652 68.822517) scale(0.132 -0.132)">
+      <g style="fill: #141d26" transform="translate(45.652 68.822517) scale(0.132 -0.132)">
        <use xlink:href="#wave22_ArialMT-32"/>
        <use xlink:href="#wave22_ArialMT-2e" transform="translate(55.615234 0)"/>
        <use xlink:href="#wave22_ArialMT-30" transform="translate(83.398438 0)"/>
@@ -773,21 +773,21 @@ L 621 64.098361
      <g id="wave22_line2d_43">
       <path d="M 69 27.868852
 L 621 27.868852
-" clip-path="url(#wave22_pbac18803f7)" style="fill: none; stroke-dasharray: 0.885,1.593; stroke-dashoffset: 0; stroke: #c2cbd0; stroke-opacity: 0.85; stroke-width: 0.59"/>
+" clip-path="url(#wave22_pbac18803f7)" style="fill: none; stroke: #bbc5cc; stroke-opacity: 0.77; stroke-width: 0.5; stroke-linecap: round"/>
      </g>
      <g id="wave22_line2d_44">
       <g>
-       <use xlink:href="#wave22_mb762612b67" x="69" y="27.868852" style="fill: #202327; stroke: #202327; stroke-width: 0.78"/>
+       <use xlink:href="#wave22_me97d7c97e3" x="69" y="27.868852" style="fill: #141d26; stroke: #141d26; stroke-width: 0.92"/>
       </g>
      </g>
      <g id="wave22_line2d_45">
       <g>
-       <use xlink:href="#wave22_m72170c5650" x="621" y="27.868852" style="fill: #202327; stroke: #202327; stroke-width: 0.78"/>
+       <use xlink:href="#wave22_m5070e9ea18" x="621" y="27.868852" style="fill: #141d26; stroke: #141d26; stroke-width: 0.92"/>
       </g>
      </g>
      <g id="wave22_text_16">
       <!-- 2.2 -->
-      <g style="fill: #202327" transform="translate(45.652 32.593009) scale(0.132 -0.132)">
+      <g style="fill: #141d26" transform="translate(45.652 32.593009) scale(0.132 -0.132)">
        <use xlink:href="#wave22_ArialMT-32"/>
        <use xlink:href="#wave22_ArialMT-2e" transform="translate(55.615234 0)"/>
        <use xlink:href="#wave22_ArialMT-32" transform="translate(83.398438 0)"/>
@@ -796,7 +796,7 @@ L 621 27.868852
     </g>
     <g id="wave22_text_17">
      <!-- 电压 (V) -->
-     <g style="fill: #202327" transform="translate(37.705438 152.775469) rotate(-90) scale(0.14 -0.14)">
+     <g style="fill: #141d26" transform="translate(37.705438 152.775469) rotate(-90) scale(0.14 -0.14)">
       <defs>
        <path id="wave22_MicrosoftYaHei-7535" d="M 406 4497
 L 2713 4497
@@ -909,138 +909,138 @@ z
    <g id="wave22_patch_3">
     <path d="M 69 238
 L 69 17
-" style="fill: none; stroke: #17191b; stroke-width: 0.83; stroke-linejoin: miter; stroke-linecap: square"/>
+" style="fill: none; stroke: #18222d; stroke-width: 0.95; stroke-linejoin: miter; stroke-linecap: square"/>
    </g>
    <g id="wave22_patch_4">
     <path d="M 621 238
 L 621 17
-" style="fill: none; stroke: #17191b; stroke-width: 0.83; stroke-linejoin: miter; stroke-linecap: square"/>
+" style="fill: none; stroke: #18222d; stroke-width: 0.95; stroke-linejoin: miter; stroke-linecap: square"/>
    </g>
    <g id="wave22_patch_5">
     <path d="M 69 238
 L 621 238
-" style="fill: none; stroke: #17191b; stroke-width: 0.83; stroke-linejoin: miter; stroke-linecap: square"/>
+" style="fill: none; stroke: #18222d; stroke-width: 0.95; stroke-linejoin: miter; stroke-linecap: square"/>
    </g>
    <g id="wave22_patch_6">
     <path d="M 69 17
 L 621 17
-" style="fill: none; stroke: #17191b; stroke-width: 0.83; stroke-linejoin: miter; stroke-linecap: square"/>
+" style="fill: none; stroke: #18222d; stroke-width: 0.95; stroke-linejoin: miter; stroke-linecap: square"/>
    </g>
    <g id="wave22_line2d_46">
     <defs>
-     <path id="wave22_m2d619c9d58" d="M 0 2.15
-C 0.570187 2.15 1.117097 1.923462 1.52028 1.52028
-C 1.923462 1.117097 2.15 0.570187 2.15 0
-C 2.15 -0.570187 1.923462 -1.117097 1.52028 -1.52028
-C 1.117097 -1.923462 0.570187 -2.15 0 -2.15
-C -0.570187 -2.15 -1.117097 -1.923462 -1.52028 -1.52028
-C -1.923462 -1.117097 -2.15 -0.570187 -2.15 0
-C -2.15 0.570187 -1.923462 1.117097 -1.52028 1.52028
-C -1.117097 1.923462 -0.570187 2.15 0 2.15
+     <path id="wave22_mc3dfc53d67" d="M 0 2.45
+C 0.649748 2.45 1.272971 2.191853 1.732412 1.732412
+C 2.191853 1.272971 2.45 0.649748 2.45 0
+C 2.45 -0.649748 2.191853 -1.272971 1.732412 -1.732412
+C 1.272971 -2.191853 0.649748 -2.45 0 -2.45
+C -0.649748 -2.45 -1.272971 -2.191853 -1.732412 -1.732412
+C -2.191853 -1.272971 -2.45 -0.649748 -2.45 0
+C -2.45 0.649748 -2.191853 1.272971 -1.732412 1.732412
+C -1.272971 2.191853 -0.649748 2.45 0 2.45
 z
 "/>
     </defs>
     <g>
-     <use xlink:href="#wave22_m2d619c9d58" x="69" y="124.969785" style="fill: #15556b"/>
-     <use xlink:href="#wave22_m2d619c9d58" x="75.9" y="112.584927" style="fill: #15556b"/>
-     <use xlink:href="#wave22_m2d619c9d58" x="82.8" y="95.679949" style="fill: #15556b"/>
-     <use xlink:href="#wave22_m2d619c9d58" x="89.7" y="85.695857" style="fill: #15556b"/>
-     <use xlink:href="#wave22_m2d619c9d58" x="96.6" y="71.930727" style="fill: #15556b"/>
-     <use xlink:href="#wave22_m2d619c9d58" x="103.5" y="73.617012" style="fill: #15556b"/>
-     <use xlink:href="#wave22_m2d619c9d58" x="110.4" y="76.453221" style="fill: #15556b"/>
-     <use xlink:href="#wave22_m2d619c9d58" x="117.3" y="78.465063" style="fill: #15556b"/>
-     <use xlink:href="#wave22_m2d619c9d58" x="124.2" y="84.254267" style="fill: #15556b"/>
-     <use xlink:href="#wave22_m2d619c9d58" x="131.1" y="84.105291" style="fill: #15556b"/>
-     <use xlink:href="#wave22_m2d619c9d58" x="138" y="86.980284" style="fill: #15556b"/>
-     <use xlink:href="#wave22_m2d619c9d58" x="144.9" y="79.486246" style="fill: #15556b"/>
-     <use xlink:href="#wave22_m2d619c9d58" x="151.8" y="74.189311" style="fill: #15556b"/>
-     <use xlink:href="#wave22_m2d619c9d58" x="158.7" y="70.696732" style="fill: #15556b"/>
-     <use xlink:href="#wave22_m2d619c9d58" x="165.6" y="69.734694" style="fill: #15556b"/>
-     <use xlink:href="#wave22_m2d619c9d58" x="172.5" y="74.009414" style="fill: #15556b"/>
-     <use xlink:href="#wave22_m2d619c9d58" x="179.4" y="79.640874" style="fill: #15556b"/>
-     <use xlink:href="#wave22_m2d619c9d58" x="186.3" y="99.109887" style="fill: #15556b"/>
-     <use xlink:href="#wave22_m2d619c9d58" x="193.2" y="111.85349" style="fill: #15556b"/>
-     <use xlink:href="#wave22_m2d619c9d58" x="200.1" y="129.050732" style="fill: #15556b"/>
-     <use xlink:href="#wave22_m2d619c9d58" x="207" y="145.842402" style="fill: #15556b"/>
-     <use xlink:href="#wave22_m2d619c9d58" x="213.9" y="157.550638" style="fill: #15556b"/>
-     <use xlink:href="#wave22_m2d619c9d58" x="220.8" y="169.360498" style="fill: #15556b"/>
-     <use xlink:href="#wave22_m2d619c9d58" x="227.7" y="171.529558" style="fill: #15556b"/>
-     <use xlink:href="#wave22_m2d619c9d58" x="234.6" y="175.387584" style="fill: #15556b"/>
-     <use xlink:href="#wave22_m2d619c9d58" x="241.5" y="169.587204" style="fill: #15556b"/>
-     <use xlink:href="#wave22_m2d619c9d58" x="248.4" y="169.486757" style="fill: #15556b"/>
-     <use xlink:href="#wave22_m2d619c9d58" x="255.3" y="166.5482" style="fill: #15556b"/>
-     <use xlink:href="#wave22_m2d619c9d58" x="262.2" y="171.671958" style="fill: #15556b"/>
-     <use xlink:href="#wave22_m2d619c9d58" x="269.1" y="179.483457" style="fill: #15556b"/>
-     <use xlink:href="#wave22_m2d619c9d58" x="276" y="180.750059" style="fill: #15556b"/>
-     <use xlink:href="#wave22_m2d619c9d58" x="282.9" y="189.780825" style="fill: #15556b"/>
-     <use xlink:href="#wave22_m2d619c9d58" x="289.8" y="188.437761" style="fill: #15556b"/>
-     <use xlink:href="#wave22_m2d619c9d58" x="296.7" y="189.16967" style="fill: #15556b"/>
-     <use xlink:href="#wave22_m2d619c9d58" x="303.6" y="185.126257" style="fill: #15556b"/>
-     <use xlink:href="#wave22_m2d619c9d58" x="310.5" y="170.364526" style="fill: #15556b"/>
-     <use xlink:href="#wave22_m2d619c9d58" x="317.4" y="155.329461" style="fill: #15556b"/>
-     <use xlink:href="#wave22_m2d619c9d58" x="324.3" y="136.437222" style="fill: #15556b"/>
-     <use xlink:href="#wave22_m2d619c9d58" x="331.2" y="120.694251" style="fill: #15556b"/>
-     <use xlink:href="#wave22_m2d619c9d58" x="338.1" y="104.192163" style="fill: #15556b"/>
-     <use xlink:href="#wave22_m2d619c9d58" x="345" y="94.998345" style="fill: #15556b"/>
-     <use xlink:href="#wave22_m2d619c9d58" x="351.9" y="89.121212" style="fill: #15556b"/>
-     <use xlink:href="#wave22_m2d619c9d58" x="358.8" y="89.963784" style="fill: #15556b"/>
-     <use xlink:href="#wave22_m2d619c9d58" x="365.7" y="85.600646" style="fill: #15556b"/>
-     <use xlink:href="#wave22_m2d619c9d58" x="372.6" y="88.310668" style="fill: #15556b"/>
-     <use xlink:href="#wave22_m2d619c9d58" x="379.5" y="88.562481" style="fill: #15556b"/>
-     <use xlink:href="#wave22_m2d619c9d58" x="386.4" y="89.581943" style="fill: #15556b"/>
-     <use xlink:href="#wave22_m2d619c9d58" x="393.3" y="79.888738" style="fill: #15556b"/>
-     <use xlink:href="#wave22_m2d619c9d58" x="400.2" y="74.579014" style="fill: #15556b"/>
-     <use xlink:href="#wave22_m2d619c9d58" x="407.1" y="66.491845" style="fill: #15556b"/>
-     <use xlink:href="#wave22_m2d619c9d58" x="414" y="59.487902" style="fill: #15556b"/>
-     <use xlink:href="#wave22_m2d619c9d58" x="420.9" y="57.233231" style="fill: #15556b"/>
-     <use xlink:href="#wave22_m2d619c9d58" x="427.8" y="64.864162" style="fill: #15556b"/>
-     <use xlink:href="#wave22_m2d619c9d58" x="434.7" y="67.568532" style="fill: #15556b"/>
-     <use xlink:href="#wave22_m2d619c9d58" x="441.6" y="86.244408" style="fill: #15556b"/>
-     <use xlink:href="#wave22_m2d619c9d58" x="448.5" y="98.961147" style="fill: #15556b"/>
-     <use xlink:href="#wave22_m2d619c9d58" x="455.4" y="115.578264" style="fill: #15556b"/>
-     <use xlink:href="#wave22_m2d619c9d58" x="462.3" y="136.228069" style="fill: #15556b"/>
-     <use xlink:href="#wave22_m2d619c9d58" x="469.2" y="146.605685" style="fill: #15556b"/>
-     <use xlink:href="#wave22_m2d619c9d58" x="476.1" y="153.696905" style="fill: #15556b"/>
-     <use xlink:href="#wave22_m2d619c9d58" x="483" y="159.274347" style="fill: #15556b"/>
-     <use xlink:href="#wave22_m2d619c9d58" x="489.9" y="154.924832" style="fill: #15556b"/>
-     <use xlink:href="#wave22_m2d619c9d58" x="496.8" y="156.988881" style="fill: #15556b"/>
-     <use xlink:href="#wave22_m2d619c9d58" x="503.7" y="158.436413" style="fill: #15556b"/>
-     <use xlink:href="#wave22_m2d619c9d58" x="510.6" y="163.841892" style="fill: #15556b"/>
-     <use xlink:href="#wave22_m2d619c9d58" x="517.5" y="166.76565" style="fill: #15556b"/>
-     <use xlink:href="#wave22_m2d619c9d58" x="524.4" y="176.010225" style="fill: #15556b"/>
-     <use xlink:href="#wave22_m2d619c9d58" x="531.3" y="184.504722" style="fill: #15556b"/>
-     <use xlink:href="#wave22_m2d619c9d58" x="538.2" y="193.945226" style="fill: #15556b"/>
-     <use xlink:href="#wave22_m2d619c9d58" x="545.1" y="200.151413" style="fill: #15556b"/>
-     <use xlink:href="#wave22_m2d619c9d58" x="552" y="196.219026" style="fill: #15556b"/>
-     <use xlink:href="#wave22_m2d619c9d58" x="558.9" y="191.613948" style="fill: #15556b"/>
-     <use xlink:href="#wave22_m2d619c9d58" x="565.8" y="180.312424" style="fill: #15556b"/>
-     <use xlink:href="#wave22_m2d619c9d58" x="572.7" y="164.762556" style="fill: #15556b"/>
-     <use xlink:href="#wave22_m2d619c9d58" x="579.6" y="149.651102" style="fill: #15556b"/>
-     <use xlink:href="#wave22_m2d619c9d58" x="586.5" y="131.890962" style="fill: #15556b"/>
-     <use xlink:href="#wave22_m2d619c9d58" x="593.4" y="118.876707" style="fill: #15556b"/>
-     <use xlink:href="#wave22_m2d619c9d58" x="600.3" y="110.388948" style="fill: #15556b"/>
-     <use xlink:href="#wave22_m2d619c9d58" x="607.2" y="105.515246" style="fill: #15556b"/>
-     <use xlink:href="#wave22_m2d619c9d58" x="614.1" y="107.202961" style="fill: #15556b"/>
-     <use xlink:href="#wave22_m2d619c9d58" x="621" y="107.476549" style="fill: #15556b"/>
+     <use xlink:href="#wave22_mc3dfc53d67" x="69" y="124.969785" style="fill: #003e80"/>
+     <use xlink:href="#wave22_mc3dfc53d67" x="75.9" y="112.584927" style="fill: #003e80"/>
+     <use xlink:href="#wave22_mc3dfc53d67" x="82.8" y="95.679949" style="fill: #003e80"/>
+     <use xlink:href="#wave22_mc3dfc53d67" x="89.7" y="85.695857" style="fill: #003e80"/>
+     <use xlink:href="#wave22_mc3dfc53d67" x="96.6" y="71.930727" style="fill: #003e80"/>
+     <use xlink:href="#wave22_mc3dfc53d67" x="103.5" y="73.617012" style="fill: #003e80"/>
+     <use xlink:href="#wave22_mc3dfc53d67" x="110.4" y="76.453221" style="fill: #003e80"/>
+     <use xlink:href="#wave22_mc3dfc53d67" x="117.3" y="78.465063" style="fill: #003e80"/>
+     <use xlink:href="#wave22_mc3dfc53d67" x="124.2" y="84.254267" style="fill: #003e80"/>
+     <use xlink:href="#wave22_mc3dfc53d67" x="131.1" y="84.105291" style="fill: #003e80"/>
+     <use xlink:href="#wave22_mc3dfc53d67" x="138" y="86.980284" style="fill: #003e80"/>
+     <use xlink:href="#wave22_mc3dfc53d67" x="144.9" y="79.486246" style="fill: #003e80"/>
+     <use xlink:href="#wave22_mc3dfc53d67" x="151.8" y="74.189311" style="fill: #003e80"/>
+     <use xlink:href="#wave22_mc3dfc53d67" x="158.7" y="70.696732" style="fill: #003e80"/>
+     <use xlink:href="#wave22_mc3dfc53d67" x="165.6" y="69.734694" style="fill: #003e80"/>
+     <use xlink:href="#wave22_mc3dfc53d67" x="172.5" y="74.009414" style="fill: #003e80"/>
+     <use xlink:href="#wave22_mc3dfc53d67" x="179.4" y="79.640874" style="fill: #003e80"/>
+     <use xlink:href="#wave22_mc3dfc53d67" x="186.3" y="99.109887" style="fill: #003e80"/>
+     <use xlink:href="#wave22_mc3dfc53d67" x="193.2" y="111.85349" style="fill: #003e80"/>
+     <use xlink:href="#wave22_mc3dfc53d67" x="200.1" y="129.050732" style="fill: #003e80"/>
+     <use xlink:href="#wave22_mc3dfc53d67" x="207" y="145.842402" style="fill: #003e80"/>
+     <use xlink:href="#wave22_mc3dfc53d67" x="213.9" y="157.550638" style="fill: #003e80"/>
+     <use xlink:href="#wave22_mc3dfc53d67" x="220.8" y="169.360498" style="fill: #003e80"/>
+     <use xlink:href="#wave22_mc3dfc53d67" x="227.7" y="171.529558" style="fill: #003e80"/>
+     <use xlink:href="#wave22_mc3dfc53d67" x="234.6" y="175.387584" style="fill: #003e80"/>
+     <use xlink:href="#wave22_mc3dfc53d67" x="241.5" y="169.587204" style="fill: #003e80"/>
+     <use xlink:href="#wave22_mc3dfc53d67" x="248.4" y="169.486757" style="fill: #003e80"/>
+     <use xlink:href="#wave22_mc3dfc53d67" x="255.3" y="166.5482" style="fill: #003e80"/>
+     <use xlink:href="#wave22_mc3dfc53d67" x="262.2" y="171.671958" style="fill: #003e80"/>
+     <use xlink:href="#wave22_mc3dfc53d67" x="269.1" y="179.483457" style="fill: #003e80"/>
+     <use xlink:href="#wave22_mc3dfc53d67" x="276" y="180.750059" style="fill: #003e80"/>
+     <use xlink:href="#wave22_mc3dfc53d67" x="282.9" y="189.780825" style="fill: #003e80"/>
+     <use xlink:href="#wave22_mc3dfc53d67" x="289.8" y="188.437761" style="fill: #003e80"/>
+     <use xlink:href="#wave22_mc3dfc53d67" x="296.7" y="189.16967" style="fill: #003e80"/>
+     <use xlink:href="#wave22_mc3dfc53d67" x="303.6" y="185.126257" style="fill: #003e80"/>
+     <use xlink:href="#wave22_mc3dfc53d67" x="310.5" y="170.364526" style="fill: #003e80"/>
+     <use xlink:href="#wave22_mc3dfc53d67" x="317.4" y="155.329461" style="fill: #003e80"/>
+     <use xlink:href="#wave22_mc3dfc53d67" x="324.3" y="136.437222" style="fill: #003e80"/>
+     <use xlink:href="#wave22_mc3dfc53d67" x="331.2" y="120.694251" style="fill: #003e80"/>
+     <use xlink:href="#wave22_mc3dfc53d67" x="338.1" y="104.192163" style="fill: #003e80"/>
+     <use xlink:href="#wave22_mc3dfc53d67" x="345" y="94.998345" style="fill: #003e80"/>
+     <use xlink:href="#wave22_mc3dfc53d67" x="351.9" y="89.121212" style="fill: #003e80"/>
+     <use xlink:href="#wave22_mc3dfc53d67" x="358.8" y="89.963784" style="fill: #003e80"/>
+     <use xlink:href="#wave22_mc3dfc53d67" x="365.7" y="85.600646" style="fill: #003e80"/>
+     <use xlink:href="#wave22_mc3dfc53d67" x="372.6" y="88.310668" style="fill: #003e80"/>
+     <use xlink:href="#wave22_mc3dfc53d67" x="379.5" y="88.562481" style="fill: #003e80"/>
+     <use xlink:href="#wave22_mc3dfc53d67" x="386.4" y="89.581943" style="fill: #003e80"/>
+     <use xlink:href="#wave22_mc3dfc53d67" x="393.3" y="79.888738" style="fill: #003e80"/>
+     <use xlink:href="#wave22_mc3dfc53d67" x="400.2" y="74.579014" style="fill: #003e80"/>
+     <use xlink:href="#wave22_mc3dfc53d67" x="407.1" y="66.491845" style="fill: #003e80"/>
+     <use xlink:href="#wave22_mc3dfc53d67" x="414" y="59.487902" style="fill: #003e80"/>
+     <use xlink:href="#wave22_mc3dfc53d67" x="420.9" y="57.233231" style="fill: #003e80"/>
+     <use xlink:href="#wave22_mc3dfc53d67" x="427.8" y="64.864162" style="fill: #003e80"/>
+     <use xlink:href="#wave22_mc3dfc53d67" x="434.7" y="67.568532" style="fill: #003e80"/>
+     <use xlink:href="#wave22_mc3dfc53d67" x="441.6" y="86.244408" style="fill: #003e80"/>
+     <use xlink:href="#wave22_mc3dfc53d67" x="448.5" y="98.961147" style="fill: #003e80"/>
+     <use xlink:href="#wave22_mc3dfc53d67" x="455.4" y="115.578264" style="fill: #003e80"/>
+     <use xlink:href="#wave22_mc3dfc53d67" x="462.3" y="136.228069" style="fill: #003e80"/>
+     <use xlink:href="#wave22_mc3dfc53d67" x="469.2" y="146.605685" style="fill: #003e80"/>
+     <use xlink:href="#wave22_mc3dfc53d67" x="476.1" y="153.696905" style="fill: #003e80"/>
+     <use xlink:href="#wave22_mc3dfc53d67" x="483" y="159.274347" style="fill: #003e80"/>
+     <use xlink:href="#wave22_mc3dfc53d67" x="489.9" y="154.924832" style="fill: #003e80"/>
+     <use xlink:href="#wave22_mc3dfc53d67" x="496.8" y="156.988881" style="fill: #003e80"/>
+     <use xlink:href="#wave22_mc3dfc53d67" x="503.7" y="158.436413" style="fill: #003e80"/>
+     <use xlink:href="#wave22_mc3dfc53d67" x="510.6" y="163.841892" style="fill: #003e80"/>
+     <use xlink:href="#wave22_mc3dfc53d67" x="517.5" y="166.76565" style="fill: #003e80"/>
+     <use xlink:href="#wave22_mc3dfc53d67" x="524.4" y="176.010225" style="fill: #003e80"/>
+     <use xlink:href="#wave22_mc3dfc53d67" x="531.3" y="184.504722" style="fill: #003e80"/>
+     <use xlink:href="#wave22_mc3dfc53d67" x="538.2" y="193.945226" style="fill: #003e80"/>
+     <use xlink:href="#wave22_mc3dfc53d67" x="545.1" y="200.151413" style="fill: #003e80"/>
+     <use xlink:href="#wave22_mc3dfc53d67" x="552" y="196.219026" style="fill: #003e80"/>
+     <use xlink:href="#wave22_mc3dfc53d67" x="558.9" y="191.613948" style="fill: #003e80"/>
+     <use xlink:href="#wave22_mc3dfc53d67" x="565.8" y="180.312424" style="fill: #003e80"/>
+     <use xlink:href="#wave22_mc3dfc53d67" x="572.7" y="164.762556" style="fill: #003e80"/>
+     <use xlink:href="#wave22_mc3dfc53d67" x="579.6" y="149.651102" style="fill: #003e80"/>
+     <use xlink:href="#wave22_mc3dfc53d67" x="586.5" y="131.890962" style="fill: #003e80"/>
+     <use xlink:href="#wave22_mc3dfc53d67" x="593.4" y="118.876707" style="fill: #003e80"/>
+     <use xlink:href="#wave22_mc3dfc53d67" x="600.3" y="110.388948" style="fill: #003e80"/>
+     <use xlink:href="#wave22_mc3dfc53d67" x="607.2" y="105.515246" style="fill: #003e80"/>
+     <use xlink:href="#wave22_mc3dfc53d67" x="614.1" y="107.202961" style="fill: #003e80"/>
+     <use xlink:href="#wave22_mc3dfc53d67" x="621" y="107.476549" style="fill: #003e80"/>
     </g>
    </g>
    <g id="wave22_line2d_47">
     <path d="M 69 46.345902
 L 138 46.345902
-" clip-path="url(#wave22_pbac18803f7)" style="fill: none; stroke: #b24b2e; stroke-width: 0.9; stroke-linecap: round"/>
+" clip-path="url(#wave22_pbac18803f7)" style="fill: none; stroke: #941d24; stroke-width: 0.9; stroke-linecap: round"/>
     <defs>
-     <path id="wave22_m127a9d2f61" d="M 0 4
+     <path id="wave22_m4bbde65de7" d="M 0 4
 L 0 -4
-" style="stroke: #b24b2e; stroke-width: 0.9"/>
+" style="stroke: #941d24; stroke-width: 0.9"/>
     </defs>
     <g clip-path="url(#wave22_pbac18803f7)">
-     <use xlink:href="#wave22_m127a9d2f61" x="69" y="46.345902" style="fill: #b24b2e; stroke: #b24b2e; stroke-width: 0.9"/>
-     <use xlink:href="#wave22_m127a9d2f61" x="138" y="46.345902" style="fill: #b24b2e; stroke: #b24b2e; stroke-width: 0.9"/>
+     <use xlink:href="#wave22_m4bbde65de7" x="69" y="46.345902" style="fill: #941d24; stroke: #941d24; stroke-width: 0.9"/>
+     <use xlink:href="#wave22_m4bbde65de7" x="138" y="46.345902" style="fill: #941d24; stroke: #941d24; stroke-width: 0.9"/>
     </g>
    </g>
    <g id="wave22_text_18">
     <!-- 10 个间隔 -->
-    <g style="fill: #b24b2e" transform="translate(74.526 38.722402) scale(0.132 -0.132)">
+    <g style="fill: #941d24" transform="translate(74.526 38.722402) scale(0.132 -0.132)">
      <defs>
       <path id="wave22_MicrosoftYaHei-4e2a" d="M 2913 3028
 L 3481 3028
@@ -1147,7 +1147,7 @@ z
    </g>
    <g id="wave22_text_19">
     <!-- 81 个样本 -->
-    <g style="fill: #596069" transform="translate(546.649 226.262296) scale(0.134 -0.134)">
+    <g style="fill: #303b47" transform="translate(546.649 226.262296) scale(0.134 -0.134)">
      <defs>
       <path id="wave22_MicrosoftYaHei-6837" d="M 2150 1197
 L 3981 1197

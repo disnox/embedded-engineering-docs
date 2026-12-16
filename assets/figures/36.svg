@@ -1,4 +1,4 @@
-<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="864" height="717.333" viewBox="0 0 648 538" xmlns="http://www.w3.org/2000/svg" version="1.1">
+<svg data-figure-kind="waveform" xmlns:xlink="http://www.w3.org/1999/xlink" width="864" height="717.333" viewBox="0 0 648 538" xmlns="http://www.w3.org/2000/svg" version="1.1">
  <title>d 轴和 q 轴电流的峰峰值均为 0.48 A</title>
  <metadata>
   <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
@@ -40,31 +40,31 @@ z
      <g id="wave36_line2d_1">
       <path d="M 59 213
 L 59 48
-" clip-path="url(#wave36_p9805cc2059)" style="fill: none; stroke-dasharray: 0.885,1.593; stroke-dashoffset: 0; stroke: #c2cbd0; stroke-opacity: 0.85; stroke-width: 0.59"/>
+" clip-path="url(#wave36_p9805cc2059)" style="fill: none; stroke: #bbc5cc; stroke-opacity: 0.77; stroke-width: 0.5; stroke-linecap: round"/>
      </g>
      <g id="wave36_line2d_2">
       <defs>
-       <path id="wave36_me160703cd6" d="M 0 0
+       <path id="wave36_m2f7261a3cd" d="M 0 0
 L 0 -3.6
-" style="stroke: #202327; stroke-width: 0.78"/>
+" style="stroke: #141d26; stroke-width: 0.92"/>
       </defs>
       <g>
-       <use xlink:href="#wave36_me160703cd6" x="59" y="213" style="fill: #202327; stroke: #202327; stroke-width: 0.78"/>
+       <use xlink:href="#wave36_m2f7261a3cd" x="59" y="213" style="fill: #141d26; stroke: #141d26; stroke-width: 0.92"/>
       </g>
      </g>
      <g id="wave36_line2d_3">
       <defs>
-       <path id="wave36_m2c93722f29" d="M 0 0
+       <path id="wave36_mfd39b90426" d="M 0 0
 L 0 3.6
-" style="stroke: #202327; stroke-width: 0.78"/>
+" style="stroke: #141d26; stroke-width: 0.92"/>
       </defs>
       <g>
-       <use xlink:href="#wave36_m2c93722f29" x="59" y="48" style="fill: #202327; stroke: #202327; stroke-width: 0.78"/>
+       <use xlink:href="#wave36_mfd39b90426" x="59" y="48" style="fill: #141d26; stroke: #141d26; stroke-width: 0.92"/>
       </g>
      </g>
      <g id="wave36_text_1">
       <!-- 0 -->
-      <g style="fill: #202327" transform="translate(55.329781 227.448312) scale(0.132 -0.132)">
+      <g style="fill: #141d26" transform="translate(55.329781 227.448312) scale(0.132 -0.132)">
        <defs>
         <path id="wave36_ArialMT-30" d="M 266 2259
 Q 266 3072 433 3567
@@ -100,21 +100,21 @@ z
      <g id="wave36_line2d_4">
       <path d="M 119.75 213
 L 119.75 48
-" clip-path="url(#wave36_p9805cc2059)" style="fill: none; stroke-dasharray: 0.885,1.593; stroke-dashoffset: 0; stroke: #c2cbd0; stroke-opacity: 0.85; stroke-width: 0.59"/>
+" clip-path="url(#wave36_p9805cc2059)" style="fill: none; stroke: #bbc5cc; stroke-opacity: 0.77; stroke-width: 0.5; stroke-linecap: round"/>
      </g>
      <g id="wave36_line2d_5">
       <g>
-       <use xlink:href="#wave36_me160703cd6" x="119.75" y="213" style="fill: #202327; stroke: #202327; stroke-width: 0.78"/>
+       <use xlink:href="#wave36_m2f7261a3cd" x="119.75" y="213" style="fill: #141d26; stroke: #141d26; stroke-width: 0.92"/>
       </g>
      </g>
      <g id="wave36_line2d_6">
       <g>
-       <use xlink:href="#wave36_m2c93722f29" x="119.75" y="48" style="fill: #202327; stroke: #202327; stroke-width: 0.78"/>
+       <use xlink:href="#wave36_mfd39b90426" x="119.75" y="48" style="fill: #141d26; stroke: #141d26; stroke-width: 0.92"/>
       </g>
      </g>
      <g id="wave36_text_2">
       <!-- 15 -->
-      <g style="fill: #202327" transform="translate(112.409562 227.448312) scale(0.132 -0.132)">
+      <g style="fill: #141d26" transform="translate(112.409562 227.448312) scale(0.132 -0.132)">
        <defs>
         <path id="wave36_ArialMT-31" d="M 2384 0
 L 1822 0
@@ -163,21 +163,21 @@ z
      <g id="wave36_line2d_7">
       <path d="M 180.5 213
 L 180.5 48
-" clip-path="url(#wave36_p9805cc2059)" style="fill: none; stroke-dasharray: 0.885,1.593; stroke-dashoffset: 0; stroke: #c2cbd0; stroke-opacity: 0.85; stroke-width: 0.59"/>
+" clip-path="url(#wave36_p9805cc2059)" style="fill: none; stroke: #bbc5cc; stroke-opacity: 0.77; stroke-width: 0.5; stroke-linecap: round"/>
      </g>
      <g id="wave36_line2d_8">
       <g>
-       <use xlink:href="#wave36_me160703cd6" x="180.5" y="213" style="fill: #202327; stroke: #202327; stroke-width: 0.78"/>
+       <use xlink:href="#wave36_m2f7261a3cd" x="180.5" y="213" style="fill: #141d26; stroke: #141d26; stroke-width: 0.92"/>
       </g>
      </g>
      <g id="wave36_line2d_9">
       <g>
-       <use xlink:href="#wave36_m2c93722f29" x="180.5" y="48" style="fill: #202327; stroke: #202327; stroke-width: 0.78"/>
+       <use xlink:href="#wave36_mfd39b90426" x="180.5" y="48" style="fill: #141d26; stroke: #141d26; stroke-width: 0.92"/>
       </g>
      </g>
      <g id="wave36_text_3">
       <!-- 30 -->
-      <g style="fill: #202327" transform="translate(173.159562 227.448312) scale(0.132 -0.132)">
+      <g style="fill: #141d26" transform="translate(173.159562 227.448312) scale(0.132 -0.132)">
        <defs>
         <path id="wave36_ArialMT-33" d="M 269 1209
 L 831 1284
@@ -222,21 +222,21 @@ z
      <g id="wave36_line2d_10">
       <path d="M 241.25 213
 L 241.25 48
-" clip-path="url(#wave36_p9805cc2059)" style="fill: none; stroke-dasharray: 0.885,1.593; stroke-dashoffset: 0; stroke: #c2cbd0; stroke-opacity: 0.85; stroke-width: 0.59"/>
+" clip-path="url(#wave36_p9805cc2059)" style="fill: none; stroke: #bbc5cc; stroke-opacity: 0.77; stroke-width: 0.5; stroke-linecap: round"/>
      </g>
      <g id="wave36_line2d_11">
       <g>
-       <use xlink:href="#wave36_me160703cd6" x="241.25" y="213" style="fill: #202327; stroke: #202327; stroke-width: 0.78"/>
+       <use xlink:href="#wave36_m2f7261a3cd" x="241.25" y="213" style="fill: #141d26; stroke: #141d26; stroke-width: 0.92"/>
       </g>
      </g>
      <g id="wave36_line2d_12">
       <g>
-       <use xlink:href="#wave36_m2c93722f29" x="241.25" y="48" style="fill: #202327; stroke: #202327; stroke-width: 0.78"/>
+       <use xlink:href="#wave36_mfd39b90426" x="241.25" y="48" style="fill: #141d26; stroke: #141d26; stroke-width: 0.92"/>
       </g>
      </g>
      <g id="wave36_text_4">
       <!-- 45 -->
-      <g style="fill: #202327" transform="translate(233.909562 227.448312) scale(0.132 -0.132)">
+      <g style="fill: #141d26" transform="translate(233.909562 227.448312) scale(0.132 -0.132)">
        <defs>
         <path id="wave36_ArialMT-34" d="M 2069 0
 L 2069 1097
@@ -267,21 +267,21 @@ z
      <g id="wave36_line2d_13">
       <path d="M 302 213
 L 302 48
-" clip-path="url(#wave36_p9805cc2059)" style="fill: none; stroke-dasharray: 0.885,1.593; stroke-dashoffset: 0; stroke: #c2cbd0; stroke-opacity: 0.85; stroke-width: 0.59"/>
+" clip-path="url(#wave36_p9805cc2059)" style="fill: none; stroke: #bbc5cc; stroke-opacity: 0.77; stroke-width: 0.5; stroke-linecap: round"/>
      </g>
      <g id="wave36_line2d_14">
       <g>
-       <use xlink:href="#wave36_me160703cd6" x="302" y="213" style="fill: #202327; stroke: #202327; stroke-width: 0.78"/>
+       <use xlink:href="#wave36_m2f7261a3cd" x="302" y="213" style="fill: #141d26; stroke: #141d26; stroke-width: 0.92"/>
       </g>
      </g>
      <g id="wave36_line2d_15">
       <g>
-       <use xlink:href="#wave36_m2c93722f29" x="302" y="48" style="fill: #202327; stroke: #202327; stroke-width: 0.78"/>
+       <use xlink:href="#wave36_mfd39b90426" x="302" y="48" style="fill: #141d26; stroke: #141d26; stroke-width: 0.92"/>
       </g>
      </g>
      <g id="wave36_text_5">
       <!-- 60 -->
-      <g style="fill: #202327" transform="translate(294.659562 227.448312) scale(0.132 -0.132)">
+      <g style="fill: #141d26" transform="translate(294.659562 227.448312) scale(0.132 -0.132)">
        <defs>
         <path id="wave36_ArialMT-36" d="M 3184 3459
 L 2625 3416
@@ -324,7 +324,7 @@ z
     </g>
     <g id="wave36_text_6">
      <!-- 时间 (ms) -->
-     <g style="fill: #202327" transform="translate(150.562969 246.713688) scale(0.14 -0.14)">
+     <g style="fill: #141d26" transform="translate(150.562969 246.713688) scale(0.14 -0.14)">
       <defs>
        <path id="wave36_MicrosoftYaHei-65f6" d="M 344 4728
 L 2500 4728
@@ -528,31 +528,31 @@ z
      <g id="wave36_line2d_16">
       <path d="M 59 189.428571
 L 302 189.428571
-" clip-path="url(#wave36_p9805cc2059)" style="fill: none; stroke-dasharray: 0.885,1.593; stroke-dashoffset: 0; stroke: #c2cbd0; stroke-opacity: 0.85; stroke-width: 0.59"/>
+" clip-path="url(#wave36_p9805cc2059)" style="fill: none; stroke: #bbc5cc; stroke-opacity: 0.77; stroke-width: 0.5; stroke-linecap: round"/>
      </g>
      <g id="wave36_line2d_17">
       <defs>
-       <path id="wave36_mb762612b67" d="M 0 0
+       <path id="wave36_me97d7c97e3" d="M 0 0
 L 3.6 0
-" style="stroke: #202327; stroke-width: 0.78"/>
+" style="stroke: #141d26; stroke-width: 0.92"/>
       </defs>
       <g>
-       <use xlink:href="#wave36_mb762612b67" x="59" y="189.428571" style="fill: #202327; stroke: #202327; stroke-width: 0.78"/>
+       <use xlink:href="#wave36_me97d7c97e3" x="59" y="189.428571" style="fill: #141d26; stroke: #141d26; stroke-width: 0.92"/>
       </g>
      </g>
      <g id="wave36_line2d_18">
       <defs>
-       <path id="wave36_m72170c5650" d="M 0 0
+       <path id="wave36_m5070e9ea18" d="M 0 0
 L -3.6 0
-" style="stroke: #202327; stroke-width: 0.78"/>
+" style="stroke: #141d26; stroke-width: 0.92"/>
       </defs>
       <g>
-       <use xlink:href="#wave36_m72170c5650" x="302" y="189.428571" style="fill: #202327; stroke: #202327; stroke-width: 0.78"/>
+       <use xlink:href="#wave36_m5070e9ea18" x="302" y="189.428571" style="fill: #141d26; stroke: #141d26; stroke-width: 0.92"/>
       </g>
      </g>
      <g id="wave36_text_7">
       <!-- −4 -->
-      <g style="fill: #202327" transform="translate(38.949937 194.152728) scale(0.132 -0.132)">
+      <g style="fill: #141d26" transform="translate(38.949937 194.152728) scale(0.132 -0.132)">
        <defs>
         <path id="wave36_ArialMT-2212" d="M 3381 1997
 L 356 1997
@@ -571,21 +571,21 @@ z
      <g id="wave36_line2d_19">
       <path d="M 59 159.964286
 L 302 159.964286
-" clip-path="url(#wave36_p9805cc2059)" style="fill: none; stroke-dasharray: 0.885,1.593; stroke-dashoffset: 0; stroke: #c2cbd0; stroke-opacity: 0.85; stroke-width: 0.59"/>
+" clip-path="url(#wave36_p9805cc2059)" style="fill: none; stroke: #bbc5cc; stroke-opacity: 0.77; stroke-width: 0.5; stroke-linecap: round"/>
      </g>
      <g id="wave36_line2d_20">
       <g>
-       <use xlink:href="#wave36_mb762612b67" x="59" y="159.964286" style="fill: #202327; stroke: #202327; stroke-width: 0.78"/>
+       <use xlink:href="#wave36_me97d7c97e3" x="59" y="159.964286" style="fill: #141d26; stroke: #141d26; stroke-width: 0.92"/>
       </g>
      </g>
      <g id="wave36_line2d_21">
       <g>
-       <use xlink:href="#wave36_m72170c5650" x="302" y="159.964286" style="fill: #202327; stroke: #202327; stroke-width: 0.78"/>
+       <use xlink:href="#wave36_m5070e9ea18" x="302" y="159.964286" style="fill: #141d26; stroke: #141d26; stroke-width: 0.92"/>
       </g>
      </g>
      <g id="wave36_text_8">
       <!-- −2 -->
-      <g style="fill: #202327" transform="translate(38.949937 164.688442) scale(0.132 -0.132)">
+      <g style="fill: #141d26" transform="translate(38.949937 164.688442) scale(0.132 -0.132)">
        <defs>
         <path id="wave36_ArialMT-32" d="M 3222 541
 L 3222 0
@@ -622,21 +622,21 @@ z
      <g id="wave36_line2d_22">
       <path d="M 59 130.5
 L 302 130.5
-" clip-path="url(#wave36_p9805cc2059)" style="fill: none; stroke-dasharray: 0.885,1.593; stroke-dashoffset: 0; stroke: #c2cbd0; stroke-opacity: 0.85; stroke-width: 0.59"/>
+" clip-path="url(#wave36_p9805cc2059)" style="fill: none; stroke: #bbc5cc; stroke-opacity: 0.77; stroke-width: 0.5; stroke-linecap: round"/>
      </g>
      <g id="wave36_line2d_23">
       <g>
-       <use xlink:href="#wave36_mb762612b67" x="59" y="130.5" style="fill: #202327; stroke: #202327; stroke-width: 0.78"/>
+       <use xlink:href="#wave36_me97d7c97e3" x="59" y="130.5" style="fill: #141d26; stroke: #141d26; stroke-width: 0.92"/>
       </g>
      </g>
      <g id="wave36_line2d_24">
       <g>
-       <use xlink:href="#wave36_m72170c5650" x="302" y="130.5" style="fill: #202327; stroke: #202327; stroke-width: 0.78"/>
+       <use xlink:href="#wave36_m5070e9ea18" x="302" y="130.5" style="fill: #141d26; stroke: #141d26; stroke-width: 0.92"/>
       </g>
      </g>
      <g id="wave36_text_9">
       <!-- 0 -->
-      <g style="fill: #202327" transform="translate(46.659562 135.224156) scale(0.132 -0.132)">
+      <g style="fill: #141d26" transform="translate(46.659562 135.224156) scale(0.132 -0.132)">
        <use xlink:href="#wave36_ArialMT-30"/>
       </g>
      </g>
@@ -645,21 +645,21 @@ L 302 130.5
      <g id="wave36_line2d_25">
       <path d="M 59 101.035714
 L 302 101.035714
-" clip-path="url(#wave36_p9805cc2059)" style="fill: none; stroke-dasharray: 0.885,1.593; stroke-dashoffset: 0; stroke: #c2cbd0; stroke-opacity: 0.85; stroke-width: 0.59"/>
+" clip-path="url(#wave36_p9805cc2059)" style="fill: none; stroke: #bbc5cc; stroke-opacity: 0.77; stroke-width: 0.5; stroke-linecap: round"/>
      </g>
      <g id="wave36_line2d_26">
       <g>
-       <use xlink:href="#wave36_mb762612b67" x="59" y="101.035714" style="fill: #202327; stroke: #202327; stroke-width: 0.78"/>
+       <use xlink:href="#wave36_me97d7c97e3" x="59" y="101.035714" style="fill: #141d26; stroke: #141d26; stroke-width: 0.92"/>
       </g>
      </g>
      <g id="wave36_line2d_27">
       <g>
-       <use xlink:href="#wave36_m72170c5650" x="302" y="101.035714" style="fill: #202327; stroke: #202327; stroke-width: 0.78"/>
+       <use xlink:href="#wave36_m5070e9ea18" x="302" y="101.035714" style="fill: #141d26; stroke: #141d26; stroke-width: 0.92"/>
       </g>
      </g>
      <g id="wave36_text_10">
       <!-- 2 -->
-      <g style="fill: #202327" transform="translate(46.659562 105.759871) scale(0.132 -0.132)">
+      <g style="fill: #141d26" transform="translate(46.659562 105.759871) scale(0.132 -0.132)">
        <use xlink:href="#wave36_ArialMT-32"/>
       </g>
      </g>
@@ -668,28 +668,28 @@ L 302 101.035714
      <g id="wave36_line2d_28">
       <path d="M 59 71.571429
 L 302 71.571429
-" clip-path="url(#wave36_p9805cc2059)" style="fill: none; stroke-dasharray: 0.885,1.593; stroke-dashoffset: 0; stroke: #c2cbd0; stroke-opacity: 0.85; stroke-width: 0.59"/>
+" clip-path="url(#wave36_p9805cc2059)" style="fill: none; stroke: #bbc5cc; stroke-opacity: 0.77; stroke-width: 0.5; stroke-linecap: round"/>
      </g>
      <g id="wave36_line2d_29">
       <g>
-       <use xlink:href="#wave36_mb762612b67" x="59" y="71.571429" style="fill: #202327; stroke: #202327; stroke-width: 0.78"/>
+       <use xlink:href="#wave36_me97d7c97e3" x="59" y="71.571429" style="fill: #141d26; stroke: #141d26; stroke-width: 0.92"/>
       </g>
      </g>
      <g id="wave36_line2d_30">
       <g>
-       <use xlink:href="#wave36_m72170c5650" x="302" y="71.571429" style="fill: #202327; stroke: #202327; stroke-width: 0.78"/>
+       <use xlink:href="#wave36_m5070e9ea18" x="302" y="71.571429" style="fill: #141d26; stroke: #141d26; stroke-width: 0.92"/>
       </g>
      </g>
      <g id="wave36_text_11">
       <!-- 4 -->
-      <g style="fill: #202327" transform="translate(46.659562 76.295585) scale(0.132 -0.132)">
+      <g style="fill: #141d26" transform="translate(46.659562 76.295585) scale(0.132 -0.132)">
        <use xlink:href="#wave36_ArialMT-34"/>
       </g>
      </g>
     </g>
     <g id="wave36_text_12">
      <!-- 相电流 (A) -->
-     <g style="fill: #202327" transform="translate(31.003375 162.775469) rotate(-90) scale(0.14 -0.14)">
+     <g style="fill: #141d26" transform="translate(31.003375 162.775469) rotate(-90) scale(0.14 -0.14)">
       <defs>
        <path id="wave36_MicrosoftYaHei-76f8" d="M 2738 4891
 L 6025 4891
@@ -895,22 +895,22 @@ z
    <g id="wave36_patch_3">
     <path d="M 59 213
 L 59 48
-" style="fill: none; stroke: #17191b; stroke-width: 0.83; stroke-linejoin: miter; stroke-linecap: square"/>
+" style="fill: none; stroke: #18222d; stroke-width: 0.95; stroke-linejoin: miter; stroke-linecap: square"/>
    </g>
    <g id="wave36_patch_4">
     <path d="M 302 213
 L 302 48
-" style="fill: none; stroke: #17191b; stroke-width: 0.83; stroke-linejoin: miter; stroke-linecap: square"/>
+" style="fill: none; stroke: #18222d; stroke-width: 0.95; stroke-linejoin: miter; stroke-linecap: square"/>
    </g>
    <g id="wave36_patch_5">
     <path d="M 59 213
 L 302 213
-" style="fill: none; stroke: #17191b; stroke-width: 0.83; stroke-linejoin: miter; stroke-linecap: square"/>
+" style="fill: none; stroke: #18222d; stroke-width: 0.95; stroke-linejoin: miter; stroke-linecap: square"/>
    </g>
    <g id="wave36_patch_6">
     <path d="M 59 48
 L 302 48
-" style="fill: none; stroke: #17191b; stroke-width: 0.83; stroke-linejoin: miter; stroke-linecap: square"/>
+" style="fill: none; stroke: #18222d; stroke-width: 0.95; stroke-linejoin: miter; stroke-linecap: square"/>
    </g>
    <g id="wave36_line2d_31">
     <path d="M 59 68.035714
@@ -2114,7 +2114,7 @@ L 301.3925 68.198824
 L 301.595 68.108323
 L 301.7975 68.053883
 L 302 68.035714
-" clip-path="url(#wave36_p9805cc2059)" style="fill: none; stroke: #15556b; stroke-width: 1.7; stroke-linecap: round"/>
+" clip-path="url(#wave36_p9805cc2059)" style="fill: none; stroke: #003e80; stroke-width: 1.9; stroke-linecap: round"/>
    </g>
    <g id="wave36_line2d_32">
     <path d="M 59 161.732143
@@ -3318,7 +3318,7 @@ L 301.3925 163.339788
 L 301.595 162.819839
 L 301.7975 162.284417
 L 302 161.732143
-" clip-path="url(#wave36_p9805cc2059)" style="fill: none; stroke-dasharray: 6.75,3.375; stroke-dashoffset: 0; stroke: #b24b2e; stroke-width: 1.35"/>
+" clip-path="url(#wave36_p9805cc2059)" style="fill: none; stroke-dasharray: 7.5,3.75; stroke-dashoffset: 0; stroke: #941d24; stroke-width: 1.5"/>
    </g>
    <g id="wave36_line2d_33">
     <path d="M 59 161.732143
@@ -4522,7 +4522,7 @@ L 301.3925 159.961388
 L 301.595 160.571839
 L 301.7975 161.1617
 L 302 161.732143
-" clip-path="url(#wave36_p9805cc2059)" style="fill: none; stroke-dasharray: 7.8,2.6,1.82,2.6; stroke-dashoffset: 0; stroke: #596069; stroke-width: 1.3"/>
+" clip-path="url(#wave36_p9805cc2059)" style="fill: none; stroke-dasharray: 8.736,2.912,2.0384,2.912; stroke-dashoffset: 0; stroke: #303b47; stroke-width: 1.456"/>
    </g>
   </g>
   <g id="wave36_axes_2">
@@ -4539,21 +4539,21 @@ z
      <g id="wave36_line2d_34">
       <path d="M 381 213
 L 381 48
-" clip-path="url(#wave36_p1a9fc2895e)" style="fill: none; stroke-dasharray: 0.885,1.593; stroke-dashoffset: 0; stroke: #c2cbd0; stroke-opacity: 0.85; stroke-width: 0.59"/>
+" clip-path="url(#wave36_p1a9fc2895e)" style="fill: none; stroke: #bbc5cc; stroke-opacity: 0.77; stroke-width: 0.5; stroke-linecap: round"/>
      </g>
      <g id="wave36_line2d_35">
       <g>
-       <use xlink:href="#wave36_me160703cd6" x="381" y="213" style="fill: #202327; stroke: #202327; stroke-width: 0.78"/>
+       <use xlink:href="#wave36_m2f7261a3cd" x="381" y="213" style="fill: #141d26; stroke: #141d26; stroke-width: 0.92"/>
       </g>
      </g>
      <g id="wave36_line2d_36">
       <g>
-       <use xlink:href="#wave36_m2c93722f29" x="381" y="48" style="fill: #202327; stroke: #202327; stroke-width: 0.78"/>
+       <use xlink:href="#wave36_mfd39b90426" x="381" y="48" style="fill: #141d26; stroke: #141d26; stroke-width: 0.92"/>
       </g>
      </g>
      <g id="wave36_text_13">
       <!-- 0 -->
-      <g style="fill: #202327" transform="translate(377.329781 227.448312) scale(0.132 -0.132)">
+      <g style="fill: #141d26" transform="translate(377.329781 227.448312) scale(0.132 -0.132)">
        <use xlink:href="#wave36_ArialMT-30"/>
       </g>
      </g>
@@ -4562,21 +4562,21 @@ L 381 48
      <g id="wave36_line2d_37">
       <path d="M 441.75 213
 L 441.75 48
-" clip-path="url(#wave36_p1a9fc2895e)" style="fill: none; stroke-dasharray: 0.885,1.593; stroke-dashoffset: 0; stroke: #c2cbd0; stroke-opacity: 0.85; stroke-width: 0.59"/>
+" clip-path="url(#wave36_p1a9fc2895e)" style="fill: none; stroke: #bbc5cc; stroke-opacity: 0.77; stroke-width: 0.5; stroke-linecap: round"/>
      </g>
      <g id="wave36_line2d_38">
       <g>
-       <use xlink:href="#wave36_me160703cd6" x="441.75" y="213" style="fill: #202327; stroke: #202327; stroke-width: 0.78"/>
+       <use xlink:href="#wave36_m2f7261a3cd" x="441.75" y="213" style="fill: #141d26; stroke: #141d26; stroke-width: 0.92"/>
       </g>
      </g>
      <g id="wave36_line2d_39">
       <g>
-       <use xlink:href="#wave36_m2c93722f29" x="441.75" y="48" style="fill: #202327; stroke: #202327; stroke-width: 0.78"/>
+       <use xlink:href="#wave36_mfd39b90426" x="441.75" y="48" style="fill: #141d26; stroke: #141d26; stroke-width: 0.92"/>
       </g>
      </g>
      <g id="wave36_text_14">
       <!-- 15 -->
-      <g style="fill: #202327" transform="translate(434.409562 227.448312) scale(0.132 -0.132)">
+      <g style="fill: #141d26" transform="translate(434.409562 227.448312) scale(0.132 -0.132)">
        <use xlink:href="#wave36_ArialMT-31"/>
        <use xlink:href="#wave36_ArialMT-35" transform="translate(55.615234 0)"/>
       </g>
@@ -4586,21 +4586,21 @@ L 441.75 48
      <g id="wave36_line2d_40">
       <path d="M 502.5 213
 L 502.5 48
-" clip-path="url(#wave36_p1a9fc2895e)" style="fill: none; stroke-dasharray: 0.885,1.593; stroke-dashoffset: 0; stroke: #c2cbd0; stroke-opacity: 0.85; stroke-width: 0.59"/>
+" clip-path="url(#wave36_p1a9fc2895e)" style="fill: none; stroke: #bbc5cc; stroke-opacity: 0.77; stroke-width: 0.5; stroke-linecap: round"/>
      </g>
      <g id="wave36_line2d_41">
       <g>
-       <use xlink:href="#wave36_me160703cd6" x="502.5" y="213" style="fill: #202327; stroke: #202327; stroke-width: 0.78"/>
+       <use xlink:href="#wave36_m2f7261a3cd" x="502.5" y="213" style="fill: #141d26; stroke: #141d26; stroke-width: 0.92"/>
       </g>
      </g>
      <g id="wave36_line2d_42">
       <g>
-       <use xlink:href="#wave36_m2c93722f29" x="502.5" y="48" style="fill: #202327; stroke: #202327; stroke-width: 0.78"/>
+       <use xlink:href="#wave36_mfd39b90426" x="502.5" y="48" style="fill: #141d26; stroke: #141d26; stroke-width: 0.92"/>
       </g>
      </g>
      <g id="wave36_text_15">
       <!-- 30 -->
-      <g style="fill: #202327" transform="translate(495.159562 227.448312) scale(0.132 -0.132)">
+      <g style="fill: #141d26" transform="translate(495.159562 227.448312) scale(0.132 -0.132)">
        <use xlink:href="#wave36_ArialMT-33"/>
        <use xlink:href="#wave36_ArialMT-30" transform="translate(55.615234 0)"/>
       </g>
@@ -4610,21 +4610,21 @@ L 502.5 48
      <g id="wave36_line2d_43">
       <path d="M 563.25 213
 L 563.25 48
-" clip-path="url(#wave36_p1a9fc2895e)" style="fill: none; stroke-dasharray: 0.885,1.593; stroke-dashoffset: 0; stroke: #c2cbd0; stroke-opacity: 0.85; stroke-width: 0.59"/>
+" clip-path="url(#wave36_p1a9fc2895e)" style="fill: none; stroke: #bbc5cc; stroke-opacity: 0.77; stroke-width: 0.5; stroke-linecap: round"/>
      </g>
      <g id="wave36_line2d_44">
       <g>
-       <use xlink:href="#wave36_me160703cd6" x="563.25" y="213" style="fill: #202327; stroke: #202327; stroke-width: 0.78"/>
+       <use xlink:href="#wave36_m2f7261a3cd" x="563.25" y="213" style="fill: #141d26; stroke: #141d26; stroke-width: 0.92"/>
       </g>
      </g>
      <g id="wave36_line2d_45">
       <g>
-       <use xlink:href="#wave36_m2c93722f29" x="563.25" y="48" style="fill: #202327; stroke: #202327; stroke-width: 0.78"/>
+       <use xlink:href="#wave36_mfd39b90426" x="563.25" y="48" style="fill: #141d26; stroke: #141d26; stroke-width: 0.92"/>
       </g>
      </g>
      <g id="wave36_text_16">
       <!-- 45 -->
-      <g style="fill: #202327" transform="translate(555.909562 227.448312) scale(0.132 -0.132)">
+      <g style="fill: #141d26" transform="translate(555.909562 227.448312) scale(0.132 -0.132)">
        <use xlink:href="#wave36_ArialMT-34"/>
        <use xlink:href="#wave36_ArialMT-35" transform="translate(55.615234 0)"/>
       </g>
@@ -4634,21 +4634,21 @@ L 563.25 48
      <g id="wave36_line2d_46">
       <path d="M 624 213
 L 624 48
-" clip-path="url(#wave36_p1a9fc2895e)" style="fill: none; stroke-dasharray: 0.885,1.593; stroke-dashoffset: 0; stroke: #c2cbd0; stroke-opacity: 0.85; stroke-width: 0.59"/>
+" clip-path="url(#wave36_p1a9fc2895e)" style="fill: none; stroke: #bbc5cc; stroke-opacity: 0.77; stroke-width: 0.5; stroke-linecap: round"/>
      </g>
      <g id="wave36_line2d_47">
       <g>
-       <use xlink:href="#wave36_me160703cd6" x="624" y="213" style="fill: #202327; stroke: #202327; stroke-width: 0.78"/>
+       <use xlink:href="#wave36_m2f7261a3cd" x="624" y="213" style="fill: #141d26; stroke: #141d26; stroke-width: 0.92"/>
       </g>
      </g>
      <g id="wave36_line2d_48">
       <g>
-       <use xlink:href="#wave36_m2c93722f29" x="624" y="48" style="fill: #202327; stroke: #202327; stroke-width: 0.78"/>
+       <use xlink:href="#wave36_mfd39b90426" x="624" y="48" style="fill: #141d26; stroke: #141d26; stroke-width: 0.92"/>
       </g>
      </g>
      <g id="wave36_text_17">
       <!-- 60 -->
-      <g style="fill: #202327" transform="translate(616.659562 227.448312) scale(0.132 -0.132)">
+      <g style="fill: #141d26" transform="translate(616.659562 227.448312) scale(0.132 -0.132)">
        <use xlink:href="#wave36_ArialMT-36"/>
        <use xlink:href="#wave36_ArialMT-30" transform="translate(55.615234 0)"/>
       </g>
@@ -4656,7 +4656,7 @@ L 624 48
     </g>
     <g id="wave36_text_18">
      <!-- 时间 (ms) -->
-     <g style="fill: #202327" transform="translate(472.562969 246.713688) scale(0.14 -0.14)">
+     <g style="fill: #141d26" transform="translate(472.562969 246.713688) scale(0.14 -0.14)">
       <use xlink:href="#wave36_MicrosoftYaHei-65f6"/>
       <use xlink:href="#wave36_MicrosoftYaHei-95f4" transform="translate(100 0)"/>
       <use xlink:href="#wave36_ArialMT-20" transform="translate(200 0)"/>
@@ -4672,21 +4672,21 @@ L 624 48
      <g id="wave36_line2d_49">
       <path d="M 381 185.5
 L 624 185.5
-" clip-path="url(#wave36_p1a9fc2895e)" style="fill: none; stroke-dasharray: 0.885,1.593; stroke-dashoffset: 0; stroke: #c2cbd0; stroke-opacity: 0.85; stroke-width: 0.59"/>
+" clip-path="url(#wave36_p1a9fc2895e)" style="fill: none; stroke: #bbc5cc; stroke-opacity: 0.77; stroke-width: 0.5; stroke-linecap: round"/>
      </g>
      <g id="wave36_line2d_50">
       <g>
-       <use xlink:href="#wave36_mb762612b67" x="381" y="185.5" style="fill: #202327; stroke: #202327; stroke-width: 0.78"/>
+       <use xlink:href="#wave36_me97d7c97e3" x="381" y="185.5" style="fill: #141d26; stroke: #141d26; stroke-width: 0.92"/>
       </g>
      </g>
      <g id="wave36_line2d_51">
       <g>
-       <use xlink:href="#wave36_m72170c5650" x="624" y="185.5" style="fill: #202327; stroke: #202327; stroke-width: 0.78"/>
+       <use xlink:href="#wave36_m5070e9ea18" x="624" y="185.5" style="fill: #141d26; stroke: #141d26; stroke-width: 0.92"/>
       </g>
      </g>
      <g id="wave36_text_19">
       <!-- 0 -->
-      <g style="fill: #202327" transform="translate(368.659562 190.224156) scale(0.132 -0.132)">
+      <g style="fill: #141d26" transform="translate(368.659562 190.224156) scale(0.132 -0.132)">
        <use xlink:href="#wave36_ArialMT-30"/>
       </g>
      </g>
@@ -4695,21 +4695,21 @@ L 624 185.5
      <g id="wave36_line2d_52">
       <path d="M 381 130.5
 L 624 130.5
-" clip-path="url(#wave36_p1a9fc2895e)" style="fill: none; stroke-dasharray: 0.885,1.593; stroke-dashoffset: 0; stroke: #c2cbd0; stroke-opacity: 0.85; stroke-width: 0.59"/>
+" clip-path="url(#wave36_p1a9fc2895e)" style="fill: none; stroke: #bbc5cc; stroke-opacity: 0.77; stroke-width: 0.5; stroke-linecap: round"/>
      </g>
      <g id="wave36_line2d_53">
       <g>
-       <use xlink:href="#wave36_mb762612b67" x="381" y="130.5" style="fill: #202327; stroke: #202327; stroke-width: 0.78"/>
+       <use xlink:href="#wave36_me97d7c97e3" x="381" y="130.5" style="fill: #141d26; stroke: #141d26; stroke-width: 0.92"/>
       </g>
      </g>
      <g id="wave36_line2d_54">
       <g>
-       <use xlink:href="#wave36_m72170c5650" x="624" y="130.5" style="fill: #202327; stroke: #202327; stroke-width: 0.78"/>
+       <use xlink:href="#wave36_m5070e9ea18" x="624" y="130.5" style="fill: #141d26; stroke: #141d26; stroke-width: 0.92"/>
       </g>
      </g>
      <g id="wave36_text_20">
       <!-- 2 -->
-      <g style="fill: #202327" transform="translate(368.659562 135.224156) scale(0.132 -0.132)">
+      <g style="fill: #141d26" transform="translate(368.659562 135.224156) scale(0.132 -0.132)">
        <use xlink:href="#wave36_ArialMT-32"/>
       </g>
      </g>
@@ -4718,28 +4718,28 @@ L 624 130.5
      <g id="wave36_line2d_55">
       <path d="M 381 75.5
 L 624 75.5
-" clip-path="url(#wave36_p1a9fc2895e)" style="fill: none; stroke-dasharray: 0.885,1.593; stroke-dashoffset: 0; stroke: #c2cbd0; stroke-opacity: 0.85; stroke-width: 0.59"/>
+" clip-path="url(#wave36_p1a9fc2895e)" style="fill: none; stroke: #bbc5cc; stroke-opacity: 0.77; stroke-width: 0.5; stroke-linecap: round"/>
      </g>
      <g id="wave36_line2d_56">
       <g>
-       <use xlink:href="#wave36_mb762612b67" x="381" y="75.5" style="fill: #202327; stroke: #202327; stroke-width: 0.78"/>
+       <use xlink:href="#wave36_me97d7c97e3" x="381" y="75.5" style="fill: #141d26; stroke: #141d26; stroke-width: 0.92"/>
       </g>
      </g>
      <g id="wave36_line2d_57">
       <g>
-       <use xlink:href="#wave36_m72170c5650" x="624" y="75.5" style="fill: #202327; stroke: #202327; stroke-width: 0.78"/>
+       <use xlink:href="#wave36_m5070e9ea18" x="624" y="75.5" style="fill: #141d26; stroke: #141d26; stroke-width: 0.92"/>
       </g>
      </g>
      <g id="wave36_text_21">
       <!-- 4 -->
-      <g style="fill: #202327" transform="translate(368.659562 80.224156) scale(0.132 -0.132)">
+      <g style="fill: #141d26" transform="translate(368.659562 80.224156) scale(0.132 -0.132)">
        <use xlink:href="#wave36_ArialMT-34"/>
       </g>
      </g>
     </g>
     <g id="wave36_text_22">
      <!-- 电流 (A) -->
-     <g style="fill: #202327" transform="translate(360.713 155.775469) rotate(-90) scale(0.14 -0.14)">
+     <g style="fill: #141d26" transform="translate(360.713 155.775469) rotate(-90) scale(0.14 -0.14)">
       <use xlink:href="#wave36_MicrosoftYaHei-7535"/>
       <use xlink:href="#wave36_MicrosoftYaHei-6d41" transform="translate(100 0)"/>
       <use xlink:href="#wave36_ArialMT-20" transform="translate(200 0)"/>
@@ -4752,22 +4752,22 @@ L 624 75.5
    <g id="wave36_patch_8">
     <path d="M 381 213
 L 381 48
-" style="fill: none; stroke: #17191b; stroke-width: 0.83; stroke-linejoin: miter; stroke-linecap: square"/>
+" style="fill: none; stroke: #18222d; stroke-width: 0.95; stroke-linejoin: miter; stroke-linecap: square"/>
    </g>
    <g id="wave36_patch_9">
     <path d="M 624 213
 L 624 48
-" style="fill: none; stroke: #17191b; stroke-width: 0.83; stroke-linejoin: miter; stroke-linecap: square"/>
+" style="fill: none; stroke: #18222d; stroke-width: 0.95; stroke-linejoin: miter; stroke-linecap: square"/>
    </g>
    <g id="wave36_patch_10">
     <path d="M 381 213
 L 624 213
-" style="fill: none; stroke: #17191b; stroke-width: 0.83; stroke-linejoin: miter; stroke-linecap: square"/>
+" style="fill: none; stroke: #18222d; stroke-width: 0.95; stroke-linejoin: miter; stroke-linecap: square"/>
    </g>
    <g id="wave36_patch_11">
     <path d="M 381 48
 L 624 48
-" style="fill: none; stroke: #17191b; stroke-width: 0.83; stroke-linejoin: miter; stroke-linecap: square"/>
+" style="fill: none; stroke: #18222d; stroke-width: 0.95; stroke-linejoin: miter; stroke-linecap: square"/>
    </g>
    <g id="wave36_line2d_58">
     <path d="M 381 68.9
@@ -5971,7 +5971,7 @@ L 623.3925 69.162061
 L 623.595 69.016905
 L 623.7975 68.92929
 L 624 68.9
-" clip-path="url(#wave36_p1a9fc2895e)" style="fill: none; stroke: #15556b; stroke-width: 1.4; stroke-linecap: round"/>
+" clip-path="url(#wave36_p1a9fc2895e)" style="fill: none; stroke: #003e80; stroke-width: 1.694; stroke-linecap: round"/>
    </g>
    <g id="wave36_line2d_59">
     <path d="M 381 185.5
@@ -7175,7 +7175,7 @@ L 623.3925 183.658659
 L 623.595 184.263283
 L 623.7975 184.878885
 L 624 185.5
-" clip-path="url(#wave36_p1a9fc2895e)" style="fill: none; stroke-dasharray: 4.96,2.356; stroke-dashoffset: 0; stroke: #b24b2e; stroke-width: 1.24"/>
+" clip-path="url(#wave36_p1a9fc2895e)" style="fill: none; stroke-dasharray: 5.8528,2.78008; stroke-dashoffset: 0; stroke: #941d24; stroke-width: 1.4632"/>
    </g>
   </g>
   <g id="wave36_axes_3">
@@ -7192,21 +7192,21 @@ z
      <g id="wave36_line2d_60">
       <path d="M 59 484
 L 59 310
-" clip-path="url(#wave36_p69a8c939a5)" style="fill: none; stroke-dasharray: 0.885,1.593; stroke-dashoffset: 0; stroke: #c2cbd0; stroke-opacity: 0.85; stroke-width: 0.59"/>
+" clip-path="url(#wave36_p69a8c939a5)" style="fill: none; stroke: #bbc5cc; stroke-opacity: 0.77; stroke-width: 0.5; stroke-linecap: round"/>
      </g>
      <g id="wave36_line2d_61">
       <g>
-       <use xlink:href="#wave36_me160703cd6" x="59" y="484" style="fill: #202327; stroke: #202327; stroke-width: 0.78"/>
+       <use xlink:href="#wave36_m2f7261a3cd" x="59" y="484" style="fill: #141d26; stroke: #141d26; stroke-width: 0.92"/>
       </g>
      </g>
      <g id="wave36_line2d_62">
       <g>
-       <use xlink:href="#wave36_m2c93722f29" x="59" y="310" style="fill: #202327; stroke: #202327; stroke-width: 0.78"/>
+       <use xlink:href="#wave36_mfd39b90426" x="59" y="310" style="fill: #141d26; stroke: #141d26; stroke-width: 0.92"/>
       </g>
      </g>
      <g id="wave36_text_23">
       <!-- 0 -->
-      <g style="fill: #202327" transform="translate(55.329781 498.448312) scale(0.132 -0.132)">
+      <g style="fill: #141d26" transform="translate(55.329781 498.448312) scale(0.132 -0.132)">
        <use xlink:href="#wave36_ArialMT-30"/>
       </g>
      </g>
@@ -7215,21 +7215,21 @@ L 59 310
      <g id="wave36_line2d_63">
       <path d="M 119.75 484
 L 119.75 310
-" clip-path="url(#wave36_p69a8c939a5)" style="fill: none; stroke-dasharray: 0.885,1.593; stroke-dashoffset: 0; stroke: #c2cbd0; stroke-opacity: 0.85; stroke-width: 0.59"/>
+" clip-path="url(#wave36_p69a8c939a5)" style="fill: none; stroke: #bbc5cc; stroke-opacity: 0.77; stroke-width: 0.5; stroke-linecap: round"/>
      </g>
      <g id="wave36_line2d_64">
       <g>
-       <use xlink:href="#wave36_me160703cd6" x="119.75" y="484" style="fill: #202327; stroke: #202327; stroke-width: 0.78"/>
+       <use xlink:href="#wave36_m2f7261a3cd" x="119.75" y="484" style="fill: #141d26; stroke: #141d26; stroke-width: 0.92"/>
       </g>
      </g>
      <g id="wave36_line2d_65">
       <g>
-       <use xlink:href="#wave36_m2c93722f29" x="119.75" y="310" style="fill: #202327; stroke: #202327; stroke-width: 0.78"/>
+       <use xlink:href="#wave36_mfd39b90426" x="119.75" y="310" style="fill: #141d26; stroke: #141d26; stroke-width: 0.92"/>
       </g>
      </g>
      <g id="wave36_text_24">
       <!-- 15 -->
-      <g style="fill: #202327" transform="translate(112.409562 498.448312) scale(0.132 -0.132)">
+      <g style="fill: #141d26" transform="translate(112.409562 498.448312) scale(0.132 -0.132)">
        <use xlink:href="#wave36_ArialMT-31"/>
        <use xlink:href="#wave36_ArialMT-35" transform="translate(55.615234 0)"/>
       </g>
@@ -7239,21 +7239,21 @@ L 119.75 310
      <g id="wave36_line2d_66">
       <path d="M 180.5 484
 L 180.5 310
-" clip-path="url(#wave36_p69a8c939a5)" style="fill: none; stroke-dasharray: 0.885,1.593; stroke-dashoffset: 0; stroke: #c2cbd0; stroke-opacity: 0.85; stroke-width: 0.59"/>
+" clip-path="url(#wave36_p69a8c939a5)" style="fill: none; stroke: #bbc5cc; stroke-opacity: 0.77; stroke-width: 0.5; stroke-linecap: round"/>
      </g>
      <g id="wave36_line2d_67">
       <g>
-       <use xlink:href="#wave36_me160703cd6" x="180.5" y="484" style="fill: #202327; stroke: #202327; stroke-width: 0.78"/>
+       <use xlink:href="#wave36_m2f7261a3cd" x="180.5" y="484" style="fill: #141d26; stroke: #141d26; stroke-width: 0.92"/>
       </g>
      </g>
      <g id="wave36_line2d_68">
       <g>
-       <use xlink:href="#wave36_m2c93722f29" x="180.5" y="310" style="fill: #202327; stroke: #202327; stroke-width: 0.78"/>
+       <use xlink:href="#wave36_mfd39b90426" x="180.5" y="310" style="fill: #141d26; stroke: #141d26; stroke-width: 0.92"/>
       </g>
      </g>
      <g id="wave36_text_25">
       <!-- 30 -->
-      <g style="fill: #202327" transform="translate(173.159562 498.448312) scale(0.132 -0.132)">
+      <g style="fill: #141d26" transform="translate(173.159562 498.448312) scale(0.132 -0.132)">
        <use xlink:href="#wave36_ArialMT-33"/>
        <use xlink:href="#wave36_ArialMT-30" transform="translate(55.615234 0)"/>
       </g>
@@ -7263,21 +7263,21 @@ L 180.5 310
      <g id="wave36_line2d_69">
       <path d="M 241.25 484
 L 241.25 310
-" clip-path="url(#wave36_p69a8c939a5)" style="fill: none; stroke-dasharray: 0.885,1.593; stroke-dashoffset: 0; stroke: #c2cbd0; stroke-opacity: 0.85; stroke-width: 0.59"/>
+" clip-path="url(#wave36_p69a8c939a5)" style="fill: none; stroke: #bbc5cc; stroke-opacity: 0.77; stroke-width: 0.5; stroke-linecap: round"/>
      </g>
      <g id="wave36_line2d_70">
       <g>
-       <use xlink:href="#wave36_me160703cd6" x="241.25" y="484" style="fill: #202327; stroke: #202327; stroke-width: 0.78"/>
+       <use xlink:href="#wave36_m2f7261a3cd" x="241.25" y="484" style="fill: #141d26; stroke: #141d26; stroke-width: 0.92"/>
       </g>
      </g>
      <g id="wave36_line2d_71">
       <g>
-       <use xlink:href="#wave36_m2c93722f29" x="241.25" y="310" style="fill: #202327; stroke: #202327; stroke-width: 0.78"/>
+       <use xlink:href="#wave36_mfd39b90426" x="241.25" y="310" style="fill: #141d26; stroke: #141d26; stroke-width: 0.92"/>
       </g>
      </g>
      <g id="wave36_text_26">
       <!-- 45 -->
-      <g style="fill: #202327" transform="translate(233.909562 498.448312) scale(0.132 -0.132)">
+      <g style="fill: #141d26" transform="translate(233.909562 498.448312) scale(0.132 -0.132)">
        <use xlink:href="#wave36_ArialMT-34"/>
        <use xlink:href="#wave36_ArialMT-35" transform="translate(55.615234 0)"/>
       </g>
@@ -7287,21 +7287,21 @@ L 241.25 310
      <g id="wave36_line2d_72">
       <path d="M 302 484
 L 302 310
-" clip-path="url(#wave36_p69a8c939a5)" style="fill: none; stroke-dasharray: 0.885,1.593; stroke-dashoffset: 0; stroke: #c2cbd0; stroke-opacity: 0.85; stroke-width: 0.59"/>
+" clip-path="url(#wave36_p69a8c939a5)" style="fill: none; stroke: #bbc5cc; stroke-opacity: 0.77; stroke-width: 0.5; stroke-linecap: round"/>
      </g>
      <g id="wave36_line2d_73">
       <g>
-       <use xlink:href="#wave36_me160703cd6" x="302" y="484" style="fill: #202327; stroke: #202327; stroke-width: 0.78"/>
+       <use xlink:href="#wave36_m2f7261a3cd" x="302" y="484" style="fill: #141d26; stroke: #141d26; stroke-width: 0.92"/>
       </g>
      </g>
      <g id="wave36_line2d_74">
       <g>
-       <use xlink:href="#wave36_m2c93722f29" x="302" y="310" style="fill: #202327; stroke: #202327; stroke-width: 0.78"/>
+       <use xlink:href="#wave36_mfd39b90426" x="302" y="310" style="fill: #141d26; stroke: #141d26; stroke-width: 0.92"/>
       </g>
      </g>
      <g id="wave36_text_27">
       <!-- 60 -->
-      <g style="fill: #202327" transform="translate(294.659562 498.448312) scale(0.132 -0.132)">
+      <g style="fill: #141d26" transform="translate(294.659562 498.448312) scale(0.132 -0.132)">
        <use xlink:href="#wave36_ArialMT-36"/>
        <use xlink:href="#wave36_ArialMT-30" transform="translate(55.615234 0)"/>
       </g>
@@ -7309,7 +7309,7 @@ L 302 310
     </g>
     <g id="wave36_text_28">
      <!-- 时间 (ms) -->
-     <g style="fill: #202327" transform="translate(150.562969 517.713687) scale(0.14 -0.14)">
+     <g style="fill: #141d26" transform="translate(150.562969 517.713687) scale(0.14 -0.14)">
       <use xlink:href="#wave36_MicrosoftYaHei-65f6"/>
       <use xlink:href="#wave36_MicrosoftYaHei-95f4" transform="translate(100 0)"/>
       <use xlink:href="#wave36_ArialMT-20" transform="translate(200 0)"/>
@@ -7325,21 +7325,21 @@ L 302 310
      <g id="wave36_line2d_75">
       <path d="M 59 469.124656
 L 302 469.124656
-" clip-path="url(#wave36_p69a8c939a5)" style="fill: none; stroke-dasharray: 0.885,1.593; stroke-dashoffset: 0; stroke: #c2cbd0; stroke-opacity: 0.85; stroke-width: 0.59"/>
+" clip-path="url(#wave36_p69a8c939a5)" style="fill: none; stroke: #bbc5cc; stroke-opacity: 0.77; stroke-width: 0.5; stroke-linecap: round"/>
      </g>
      <g id="wave36_line2d_76">
       <g>
-       <use xlink:href="#wave36_mb762612b67" x="59" y="469.124656" style="fill: #202327; stroke: #202327; stroke-width: 0.78"/>
+       <use xlink:href="#wave36_me97d7c97e3" x="59" y="469.124656" style="fill: #141d26; stroke: #141d26; stroke-width: 0.92"/>
       </g>
      </g>
      <g id="wave36_line2d_77">
       <g>
-       <use xlink:href="#wave36_m72170c5650" x="302" y="469.124656" style="fill: #202327; stroke: #202327; stroke-width: 0.78"/>
+       <use xlink:href="#wave36_m5070e9ea18" x="302" y="469.124656" style="fill: #141d26; stroke: #141d26; stroke-width: 0.92"/>
       </g>
      </g>
      <g id="wave36_text_29">
       <!-- 0 -->
-      <g style="fill: #202327" transform="translate(46.659562 473.848812) scale(0.132 -0.132)">
+      <g style="fill: #141d26" transform="translate(46.659562 473.848812) scale(0.132 -0.132)">
        <use xlink:href="#wave36_ArialMT-30"/>
       </g>
      </g>
@@ -7348,21 +7348,21 @@ L 302 469.124656
      <g id="wave36_line2d_78">
       <path d="M 59 397.228851
 L 302 397.228851
-" clip-path="url(#wave36_p69a8c939a5)" style="fill: none; stroke-dasharray: 0.885,1.593; stroke-dashoffset: 0; stroke: #c2cbd0; stroke-opacity: 0.85; stroke-width: 0.59"/>
+" clip-path="url(#wave36_p69a8c939a5)" style="fill: none; stroke: #bbc5cc; stroke-opacity: 0.77; stroke-width: 0.5; stroke-linecap: round"/>
      </g>
      <g id="wave36_line2d_79">
       <g>
-       <use xlink:href="#wave36_mb762612b67" x="59" y="397.228851" style="fill: #202327; stroke: #202327; stroke-width: 0.78"/>
+       <use xlink:href="#wave36_me97d7c97e3" x="59" y="397.228851" style="fill: #141d26; stroke: #141d26; stroke-width: 0.92"/>
       </g>
      </g>
      <g id="wave36_line2d_80">
       <g>
-       <use xlink:href="#wave36_m72170c5650" x="302" y="397.228851" style="fill: #202327; stroke: #202327; stroke-width: 0.78"/>
+       <use xlink:href="#wave36_m5070e9ea18" x="302" y="397.228851" style="fill: #141d26; stroke: #141d26; stroke-width: 0.92"/>
       </g>
      </g>
      <g id="wave36_text_30">
       <!-- π -->
-      <g style="fill: #202327" transform="translate(44.892 401.953008) scale(0.132 -0.132)">
+      <g style="fill: #141d26" transform="translate(44.892 401.953008) scale(0.132 -0.132)">
        <defs>
         <path id="wave36_ArialMT-3c0" d="M 1578 2863
 L 1578 0
@@ -7388,21 +7388,21 @@ z
      <g id="wave36_line2d_81">
       <path d="M 59 325.333047
 L 302 325.333047
-" clip-path="url(#wave36_p69a8c939a5)" style="fill: none; stroke-dasharray: 0.885,1.593; stroke-dashoffset: 0; stroke: #c2cbd0; stroke-opacity: 0.85; stroke-width: 0.59"/>
+" clip-path="url(#wave36_p69a8c939a5)" style="fill: none; stroke: #bbc5cc; stroke-opacity: 0.77; stroke-width: 0.5; stroke-linecap: round"/>
      </g>
      <g id="wave36_line2d_82">
       <g>
-       <use xlink:href="#wave36_mb762612b67" x="59" y="325.333047" style="fill: #202327; stroke: #202327; stroke-width: 0.78"/>
+       <use xlink:href="#wave36_me97d7c97e3" x="59" y="325.333047" style="fill: #141d26; stroke: #141d26; stroke-width: 0.92"/>
       </g>
      </g>
      <g id="wave36_line2d_83">
       <g>
-       <use xlink:href="#wave36_m72170c5650" x="302" y="325.333047" style="fill: #202327; stroke: #202327; stroke-width: 0.78"/>
+       <use xlink:href="#wave36_m5070e9ea18" x="302" y="325.333047" style="fill: #141d26; stroke: #141d26; stroke-width: 0.92"/>
       </g>
      </g>
      <g id="wave36_text_31">
       <!-- 2π -->
-      <g style="fill: #202327" transform="translate(37.551563 330.057204) scale(0.132 -0.132)">
+      <g style="fill: #141d26" transform="translate(37.551563 330.057204) scale(0.132 -0.132)">
        <use xlink:href="#wave36_ArialMT-32"/>
        <use xlink:href="#wave36_ArialMT-3c0" transform="translate(55.615234 0)"/>
       </g>
@@ -7410,7 +7410,7 @@ L 302 325.333047
     </g>
     <g id="wave36_text_32">
      <!-- 电角度 (rad) -->
-     <g style="fill: #202327" transform="translate(29.605 434.722344) rotate(-90) scale(0.14 -0.14)">
+     <g style="fill: #141d26" transform="translate(29.605 434.722344) rotate(-90) scale(0.14 -0.14)">
       <defs>
        <path id="wave36_MicrosoftYaHei-89d2" d="M 94 3266
 Q 1263 4153 1981 5384
@@ -7633,22 +7633,22 @@ z
    <g id="wave36_patch_13">
     <path d="M 59 484
 L 59 310
-" style="fill: none; stroke: #17191b; stroke-width: 0.83; stroke-linejoin: miter; stroke-linecap: square"/>
+" style="fill: none; stroke: #18222d; stroke-width: 0.95; stroke-linejoin: miter; stroke-linecap: square"/>
    </g>
    <g id="wave36_patch_14">
     <path d="M 302 484
 L 302 310
-" style="fill: none; stroke: #17191b; stroke-width: 0.83; stroke-linejoin: miter; stroke-linecap: square"/>
+" style="fill: none; stroke: #18222d; stroke-width: 0.95; stroke-linejoin: miter; stroke-linecap: square"/>
    </g>
    <g id="wave36_patch_15">
     <path d="M 59 484
 L 302 484
-" style="fill: none; stroke: #17191b; stroke-width: 0.83; stroke-linejoin: miter; stroke-linecap: square"/>
+" style="fill: none; stroke: #18222d; stroke-width: 0.95; stroke-linejoin: miter; stroke-linecap: square"/>
    </g>
    <g id="wave36_patch_16">
     <path d="M 59 310
 L 302 310
-" style="fill: none; stroke: #17191b; stroke-width: 0.83; stroke-linejoin: miter; stroke-linecap: square"/>
+" style="fill: none; stroke: #18222d; stroke-width: 0.95; stroke-linejoin: miter; stroke-linecap: square"/>
    </g>
    <g id="wave36_line2d_84">
     <path d="M 59 458.82634
@@ -8855,26 +8855,26 @@ L 301.3925 459.904777
 L 301.595 459.545298
 L 301.7975 459.185819
 L 302 458.82634
-" clip-path="url(#wave36_p69a8c939a5)" style="fill: none; stroke: #15556b; stroke-width: 1.5; stroke-linecap: round"/>
+" clip-path="url(#wave36_p69a8c939a5)" style="fill: none; stroke: #003e80; stroke-width: 1.815; stroke-linecap: round"/>
    </g>
    <g id="wave36_line2d_85">
     <defs>
-     <path id="wave36_mae9077936d" d="M 0 2.35
-C 0.623227 2.35 1.221013 2.102389 1.661701 1.661701
-C 2.102389 1.221013 2.35 0.623227 2.35 0
-C 2.35 -0.623227 2.102389 -1.221013 1.661701 -1.661701
-C 1.221013 -2.102389 0.623227 -2.35 0 -2.35
-C -0.623227 -2.35 -1.221013 -2.102389 -1.661701 -1.661701
-C -2.102389 -1.221013 -2.35 -0.623227 -2.35 0
-C -2.35 0.623227 -2.102389 1.221013 -1.661701 1.661701
-C -1.221013 2.102389 -0.623227 2.35 0 2.35
+     <path id="wave36_m7e0204498c" d="M 0 2.65
+C 0.702788 2.65 1.376887 2.370779 1.873833 1.873833
+C 2.370779 1.376887 2.65 0.702788 2.65 0
+C 2.65 -0.702788 2.370779 -1.376887 1.873833 -1.873833
+C 1.376887 -2.370779 0.702788 -2.65 0 -2.65
+C -0.702788 -2.65 -1.376887 -2.370779 -1.873833 -1.873833
+C -2.370779 -1.376887 -2.65 -0.702788 -2.65 0
+C -2.65 0.702788 -2.370779 1.376887 -1.873833 1.873833
+C -1.376887 2.370779 -0.702788 2.65 0 2.65
 z
-" style="stroke: #b24b2e; stroke-width: 1.25"/>
+" style="stroke: #941d24; stroke-width: 1.55"/>
     </defs>
     <g>
-     <use xlink:href="#wave36_mae9077936d" x="134.33" y="468.891753" style="fill: #ffffff; stroke: #b24b2e; stroke-width: 1.25"/>
-     <use xlink:href="#wave36_mae9077936d" x="215.33" y="468.891753" style="fill: #ffffff; stroke: #b24b2e; stroke-width: 1.25"/>
-     <use xlink:href="#wave36_mae9077936d" x="296.33" y="468.891753" style="fill: #ffffff; stroke: #b24b2e; stroke-width: 1.25"/>
+     <use xlink:href="#wave36_m7e0204498c" x="134.33" y="468.891753" style="fill: #ffffff; stroke: #941d24; stroke-width: 1.55"/>
+     <use xlink:href="#wave36_m7e0204498c" x="215.33" y="468.891753" style="fill: #ffffff; stroke: #941d24; stroke-width: 1.55"/>
+     <use xlink:href="#wave36_m7e0204498c" x="296.33" y="468.891753" style="fill: #ffffff; stroke: #941d24; stroke-width: 1.55"/>
     </g>
    </g>
   </g>
@@ -8892,21 +8892,21 @@ z
      <g id="wave36_line2d_86">
       <path d="M 430.747423 484
 L 430.747423 310
-" clip-path="url(#wave36_pefcc71ab02)" style="fill: none; stroke-dasharray: 0.885,1.593; stroke-dashoffset: 0; stroke: #c2cbd0; stroke-opacity: 0.85; stroke-width: 0.59"/>
+" clip-path="url(#wave36_pefcc71ab02)" style="fill: none; stroke: #bbc5cc; stroke-opacity: 0.77; stroke-width: 0.5; stroke-linecap: round"/>
      </g>
      <g id="wave36_line2d_87">
       <g>
-       <use xlink:href="#wave36_me160703cd6" x="430.747423" y="484" style="fill: #202327; stroke: #202327; stroke-width: 0.78"/>
+       <use xlink:href="#wave36_m2f7261a3cd" x="430.747423" y="484" style="fill: #141d26; stroke: #141d26; stroke-width: 0.92"/>
       </g>
      </g>
      <g id="wave36_line2d_88">
       <g>
-       <use xlink:href="#wave36_m2c93722f29" x="430.747423" y="310" style="fill: #202327; stroke: #202327; stroke-width: 0.78"/>
+       <use xlink:href="#wave36_mfd39b90426" x="430.747423" y="310" style="fill: #141d26; stroke: #141d26; stroke-width: 0.92"/>
       </g>
      </g>
      <g id="wave36_text_33">
       <!-- −4 -->
-      <g style="fill: #202327" transform="translate(423.222391 498.448312) scale(0.132 -0.132)">
+      <g style="fill: #141d26" transform="translate(423.222391 498.448312) scale(0.132 -0.132)">
        <use xlink:href="#wave36_ArialMT-2212"/>
        <use xlink:href="#wave36_ArialMT-34" transform="translate(58.398438 0)"/>
       </g>
@@ -8916,21 +8916,21 @@ L 430.747423 310
      <g id="wave36_line2d_89">
       <path d="M 466.623711 484
 L 466.623711 310
-" clip-path="url(#wave36_pefcc71ab02)" style="fill: none; stroke-dasharray: 0.885,1.593; stroke-dashoffset: 0; stroke: #c2cbd0; stroke-opacity: 0.85; stroke-width: 0.59"/>
+" clip-path="url(#wave36_pefcc71ab02)" style="fill: none; stroke: #bbc5cc; stroke-opacity: 0.77; stroke-width: 0.5; stroke-linecap: round"/>
      </g>
      <g id="wave36_line2d_90">
       <g>
-       <use xlink:href="#wave36_me160703cd6" x="466.623711" y="484" style="fill: #202327; stroke: #202327; stroke-width: 0.78"/>
+       <use xlink:href="#wave36_m2f7261a3cd" x="466.623711" y="484" style="fill: #141d26; stroke: #141d26; stroke-width: 0.92"/>
       </g>
      </g>
      <g id="wave36_line2d_91">
       <g>
-       <use xlink:href="#wave36_m2c93722f29" x="466.623711" y="310" style="fill: #202327; stroke: #202327; stroke-width: 0.78"/>
+       <use xlink:href="#wave36_mfd39b90426" x="466.623711" y="310" style="fill: #141d26; stroke: #141d26; stroke-width: 0.92"/>
       </g>
      </g>
      <g id="wave36_text_34">
       <!-- −2 -->
-      <g style="fill: #202327" transform="translate(459.09868 498.448312) scale(0.132 -0.132)">
+      <g style="fill: #141d26" transform="translate(459.09868 498.448312) scale(0.132 -0.132)">
        <use xlink:href="#wave36_ArialMT-2212"/>
        <use xlink:href="#wave36_ArialMT-32" transform="translate(58.398438 0)"/>
       </g>
@@ -8940,21 +8940,21 @@ L 466.623711 310
      <g id="wave36_line2d_92">
       <path d="M 502.5 484
 L 502.5 310
-" clip-path="url(#wave36_pefcc71ab02)" style="fill: none; stroke-dasharray: 0.885,1.593; stroke-dashoffset: 0; stroke: #c2cbd0; stroke-opacity: 0.85; stroke-width: 0.59"/>
+" clip-path="url(#wave36_pefcc71ab02)" style="fill: none; stroke: #bbc5cc; stroke-opacity: 0.77; stroke-width: 0.5; stroke-linecap: round"/>
      </g>
      <g id="wave36_line2d_93">
       <g>
-       <use xlink:href="#wave36_me160703cd6" x="502.5" y="484" style="fill: #202327; stroke: #202327; stroke-width: 0.78"/>
+       <use xlink:href="#wave36_m2f7261a3cd" x="502.5" y="484" style="fill: #141d26; stroke: #141d26; stroke-width: 0.92"/>
       </g>
      </g>
      <g id="wave36_line2d_94">
       <g>
-       <use xlink:href="#wave36_m2c93722f29" x="502.5" y="310" style="fill: #202327; stroke: #202327; stroke-width: 0.78"/>
+       <use xlink:href="#wave36_mfd39b90426" x="502.5" y="310" style="fill: #141d26; stroke: #141d26; stroke-width: 0.92"/>
       </g>
      </g>
      <g id="wave36_text_35">
       <!-- 0 -->
-      <g style="fill: #202327" transform="translate(498.829781 498.448312) scale(0.132 -0.132)">
+      <g style="fill: #141d26" transform="translate(498.829781 498.448312) scale(0.132 -0.132)">
        <use xlink:href="#wave36_ArialMT-30"/>
       </g>
      </g>
@@ -8963,21 +8963,21 @@ L 502.5 310
      <g id="wave36_line2d_95">
       <path d="M 538.376289 484
 L 538.376289 310
-" clip-path="url(#wave36_pefcc71ab02)" style="fill: none; stroke-dasharray: 0.885,1.593; stroke-dashoffset: 0; stroke: #c2cbd0; stroke-opacity: 0.85; stroke-width: 0.59"/>
+" clip-path="url(#wave36_pefcc71ab02)" style="fill: none; stroke: #bbc5cc; stroke-opacity: 0.77; stroke-width: 0.5; stroke-linecap: round"/>
      </g>
      <g id="wave36_line2d_96">
       <g>
-       <use xlink:href="#wave36_me160703cd6" x="538.376289" y="484" style="fill: #202327; stroke: #202327; stroke-width: 0.78"/>
+       <use xlink:href="#wave36_m2f7261a3cd" x="538.376289" y="484" style="fill: #141d26; stroke: #141d26; stroke-width: 0.92"/>
       </g>
      </g>
      <g id="wave36_line2d_97">
       <g>
-       <use xlink:href="#wave36_m2c93722f29" x="538.376289" y="310" style="fill: #202327; stroke: #202327; stroke-width: 0.78"/>
+       <use xlink:href="#wave36_mfd39b90426" x="538.376289" y="310" style="fill: #141d26; stroke: #141d26; stroke-width: 0.92"/>
       </g>
      </g>
      <g id="wave36_text_36">
       <!-- 2 -->
-      <g style="fill: #202327" transform="translate(534.70607 498.448312) scale(0.132 -0.132)">
+      <g style="fill: #141d26" transform="translate(534.70607 498.448312) scale(0.132 -0.132)">
        <use xlink:href="#wave36_ArialMT-32"/>
       </g>
      </g>
@@ -8986,28 +8986,28 @@ L 538.376289 310
      <g id="wave36_line2d_98">
       <path d="M 574.252577 484
 L 574.252577 310
-" clip-path="url(#wave36_pefcc71ab02)" style="fill: none; stroke-dasharray: 0.885,1.593; stroke-dashoffset: 0; stroke: #c2cbd0; stroke-opacity: 0.85; stroke-width: 0.59"/>
+" clip-path="url(#wave36_pefcc71ab02)" style="fill: none; stroke: #bbc5cc; stroke-opacity: 0.77; stroke-width: 0.5; stroke-linecap: round"/>
      </g>
      <g id="wave36_line2d_99">
       <g>
-       <use xlink:href="#wave36_me160703cd6" x="574.252577" y="484" style="fill: #202327; stroke: #202327; stroke-width: 0.78"/>
+       <use xlink:href="#wave36_m2f7261a3cd" x="574.252577" y="484" style="fill: #141d26; stroke: #141d26; stroke-width: 0.92"/>
       </g>
      </g>
      <g id="wave36_line2d_100">
       <g>
-       <use xlink:href="#wave36_m2c93722f29" x="574.252577" y="310" style="fill: #202327; stroke: #202327; stroke-width: 0.78"/>
+       <use xlink:href="#wave36_mfd39b90426" x="574.252577" y="310" style="fill: #141d26; stroke: #141d26; stroke-width: 0.92"/>
       </g>
      </g>
      <g id="wave36_text_37">
       <!-- 4 -->
-      <g style="fill: #202327" transform="translate(570.582359 498.448312) scale(0.132 -0.132)">
+      <g style="fill: #141d26" transform="translate(570.582359 498.448312) scale(0.132 -0.132)">
        <use xlink:href="#wave36_ArialMT-34"/>
       </g>
      </g>
     </g>
     <g id="wave36_text_38">
      <!-- α 轴电流 (A) -->
-     <g style="fill: #202327" transform="translate(464.232969 517.932437) scale(0.14 -0.14)">
+     <g style="fill: #141d26" transform="translate(464.232969 517.932437) scale(0.14 -0.14)">
       <defs>
        <path id="wave36_ArialMT-3b1" d="M 2884 3319
 L 3459 3319
@@ -9125,21 +9125,21 @@ z
      <g id="wave36_line2d_101">
       <path d="M 415.5 468.752577
 L 589.5 468.752577
-" clip-path="url(#wave36_pefcc71ab02)" style="fill: none; stroke-dasharray: 0.885,1.593; stroke-dashoffset: 0; stroke: #c2cbd0; stroke-opacity: 0.85; stroke-width: 0.59"/>
+" clip-path="url(#wave36_pefcc71ab02)" style="fill: none; stroke: #bbc5cc; stroke-opacity: 0.77; stroke-width: 0.5; stroke-linecap: round"/>
      </g>
      <g id="wave36_line2d_102">
       <g>
-       <use xlink:href="#wave36_mb762612b67" x="415.5" y="468.752577" style="fill: #202327; stroke: #202327; stroke-width: 0.78"/>
+       <use xlink:href="#wave36_me97d7c97e3" x="415.5" y="468.752577" style="fill: #141d26; stroke: #141d26; stroke-width: 0.92"/>
       </g>
      </g>
      <g id="wave36_line2d_103">
       <g>
-       <use xlink:href="#wave36_m72170c5650" x="589.5" y="468.752577" style="fill: #202327; stroke: #202327; stroke-width: 0.78"/>
+       <use xlink:href="#wave36_m5070e9ea18" x="589.5" y="468.752577" style="fill: #141d26; stroke: #141d26; stroke-width: 0.92"/>
       </g>
      </g>
      <g id="wave36_text_39">
       <!-- −4 -->
-      <g style="fill: #202327" transform="translate(395.449937 473.476734) scale(0.132 -0.132)">
+      <g style="fill: #141d26" transform="translate(395.449937 473.476734) scale(0.132 -0.132)">
        <use xlink:href="#wave36_ArialMT-2212"/>
        <use xlink:href="#wave36_ArialMT-34" transform="translate(58.398438 0)"/>
       </g>
@@ -9149,21 +9149,21 @@ L 589.5 468.752577
      <g id="wave36_line2d_104">
       <path d="M 415.5 432.876289
 L 589.5 432.876289
-" clip-path="url(#wave36_pefcc71ab02)" style="fill: none; stroke-dasharray: 0.885,1.593; stroke-dashoffset: 0; stroke: #c2cbd0; stroke-opacity: 0.85; stroke-width: 0.59"/>
+" clip-path="url(#wave36_pefcc71ab02)" style="fill: none; stroke: #bbc5cc; stroke-opacity: 0.77; stroke-width: 0.5; stroke-linecap: round"/>
      </g>
      <g id="wave36_line2d_105">
       <g>
-       <use xlink:href="#wave36_mb762612b67" x="415.5" y="432.876289" style="fill: #202327; stroke: #202327; stroke-width: 0.78"/>
+       <use xlink:href="#wave36_me97d7c97e3" x="415.5" y="432.876289" style="fill: #141d26; stroke: #141d26; stroke-width: 0.92"/>
       </g>
      </g>
      <g id="wave36_line2d_106">
       <g>
-       <use xlink:href="#wave36_m72170c5650" x="589.5" y="432.876289" style="fill: #202327; stroke: #202327; stroke-width: 0.78"/>
+       <use xlink:href="#wave36_m5070e9ea18" x="589.5" y="432.876289" style="fill: #141d26; stroke: #141d26; stroke-width: 0.92"/>
       </g>
      </g>
      <g id="wave36_text_40">
       <!-- −2 -->
-      <g style="fill: #202327" transform="translate(395.449937 437.600445) scale(0.132 -0.132)">
+      <g style="fill: #141d26" transform="translate(395.449937 437.600445) scale(0.132 -0.132)">
        <use xlink:href="#wave36_ArialMT-2212"/>
        <use xlink:href="#wave36_ArialMT-32" transform="translate(58.398438 0)"/>
       </g>
@@ -9173,21 +9173,21 @@ L 589.5 432.876289
      <g id="wave36_line2d_107">
       <path d="M 415.5 397
 L 589.5 397
-" clip-path="url(#wave36_pefcc71ab02)" style="fill: none; stroke-dasharray: 0.885,1.593; stroke-dashoffset: 0; stroke: #c2cbd0; stroke-opacity: 0.85; stroke-width: 0.59"/>
+" clip-path="url(#wave36_pefcc71ab02)" style="fill: none; stroke: #bbc5cc; stroke-opacity: 0.77; stroke-width: 0.5; stroke-linecap: round"/>
      </g>
      <g id="wave36_line2d_108">
       <g>
-       <use xlink:href="#wave36_mb762612b67" x="415.5" y="397" style="fill: #202327; stroke: #202327; stroke-width: 0.78"/>
+       <use xlink:href="#wave36_me97d7c97e3" x="415.5" y="397" style="fill: #141d26; stroke: #141d26; stroke-width: 0.92"/>
       </g>
      </g>
      <g id="wave36_line2d_109">
       <g>
-       <use xlink:href="#wave36_m72170c5650" x="589.5" y="397" style="fill: #202327; stroke: #202327; stroke-width: 0.78"/>
+       <use xlink:href="#wave36_m5070e9ea18" x="589.5" y="397" style="fill: #141d26; stroke: #141d26; stroke-width: 0.92"/>
       </g>
      </g>
      <g id="wave36_text_41">
       <!-- 0 -->
-      <g style="fill: #202327" transform="translate(403.159562 401.724156) scale(0.132 -0.132)">
+      <g style="fill: #141d26" transform="translate(403.159562 401.724156) scale(0.132 -0.132)">
        <use xlink:href="#wave36_ArialMT-30"/>
       </g>
      </g>
@@ -9196,21 +9196,21 @@ L 589.5 397
      <g id="wave36_line2d_110">
       <path d="M 415.5 361.123711
 L 589.5 361.123711
-" clip-path="url(#wave36_pefcc71ab02)" style="fill: none; stroke-dasharray: 0.885,1.593; stroke-dashoffset: 0; stroke: #c2cbd0; stroke-opacity: 0.85; stroke-width: 0.59"/>
+" clip-path="url(#wave36_pefcc71ab02)" style="fill: none; stroke: #bbc5cc; stroke-opacity: 0.77; stroke-width: 0.5; stroke-linecap: round"/>
      </g>
      <g id="wave36_line2d_111">
       <g>
-       <use xlink:href="#wave36_mb762612b67" x="415.5" y="361.123711" style="fill: #202327; stroke: #202327; stroke-width: 0.78"/>
+       <use xlink:href="#wave36_me97d7c97e3" x="415.5" y="361.123711" style="fill: #141d26; stroke: #141d26; stroke-width: 0.92"/>
       </g>
      </g>
      <g id="wave36_line2d_112">
       <g>
-       <use xlink:href="#wave36_m72170c5650" x="589.5" y="361.123711" style="fill: #202327; stroke: #202327; stroke-width: 0.78"/>
+       <use xlink:href="#wave36_m5070e9ea18" x="589.5" y="361.123711" style="fill: #141d26; stroke: #141d26; stroke-width: 0.92"/>
       </g>
      </g>
      <g id="wave36_text_42">
       <!-- 2 -->
-      <g style="fill: #202327" transform="translate(403.159562 365.847868) scale(0.132 -0.132)">
+      <g style="fill: #141d26" transform="translate(403.159562 365.847868) scale(0.132 -0.132)">
        <use xlink:href="#wave36_ArialMT-32"/>
       </g>
      </g>
@@ -9219,28 +9219,28 @@ L 589.5 361.123711
      <g id="wave36_line2d_113">
       <path d="M 415.5 325.247423
 L 589.5 325.247423
-" clip-path="url(#wave36_pefcc71ab02)" style="fill: none; stroke-dasharray: 0.885,1.593; stroke-dashoffset: 0; stroke: #c2cbd0; stroke-opacity: 0.85; stroke-width: 0.59"/>
+" clip-path="url(#wave36_pefcc71ab02)" style="fill: none; stroke: #bbc5cc; stroke-opacity: 0.77; stroke-width: 0.5; stroke-linecap: round"/>
      </g>
      <g id="wave36_line2d_114">
       <g>
-       <use xlink:href="#wave36_mb762612b67" x="415.5" y="325.247423" style="fill: #202327; stroke: #202327; stroke-width: 0.78"/>
+       <use xlink:href="#wave36_me97d7c97e3" x="415.5" y="325.247423" style="fill: #141d26; stroke: #141d26; stroke-width: 0.92"/>
       </g>
      </g>
      <g id="wave36_line2d_115">
       <g>
-       <use xlink:href="#wave36_m72170c5650" x="589.5" y="325.247423" style="fill: #202327; stroke: #202327; stroke-width: 0.78"/>
+       <use xlink:href="#wave36_m5070e9ea18" x="589.5" y="325.247423" style="fill: #141d26; stroke: #141d26; stroke-width: 0.92"/>
       </g>
      </g>
      <g id="wave36_text_43">
       <!-- 4 -->
-      <g style="fill: #202327" transform="translate(403.159562 329.971579) scale(0.132 -0.132)">
+      <g style="fill: #141d26" transform="translate(403.159562 329.971579) scale(0.132 -0.132)">
        <use xlink:href="#wave36_ArialMT-34"/>
       </g>
      </g>
     </g>
     <g id="wave36_text_44">
      <!-- β 轴电流 (A) -->
-     <g style="fill: #202327" transform="translate(387.503375 435.24625) rotate(-90) scale(0.14 -0.14)">
+     <g style="fill: #141d26" transform="translate(387.503375 435.24625) rotate(-90) scale(0.14 -0.14)">
       <defs>
        <path id="wave36_ArialMT-3b2" d="M 997 422
 L 997 -1272
@@ -9296,22 +9296,22 @@ z
    <g id="wave36_patch_18">
     <path d="M 415.5 484
 L 415.5 310
-" style="fill: none; stroke: #17191b; stroke-width: 0.83; stroke-linejoin: miter; stroke-linecap: square"/>
+" style="fill: none; stroke: #18222d; stroke-width: 0.95; stroke-linejoin: miter; stroke-linecap: square"/>
    </g>
    <g id="wave36_patch_19">
     <path d="M 589.5 484
 L 589.5 310
-" style="fill: none; stroke: #17191b; stroke-width: 0.83; stroke-linejoin: miter; stroke-linecap: square"/>
+" style="fill: none; stroke: #18222d; stroke-width: 0.95; stroke-linejoin: miter; stroke-linecap: square"/>
    </g>
    <g id="wave36_patch_20">
     <path d="M 415.5 484
 L 589.5 484
-" style="fill: none; stroke: #17191b; stroke-width: 0.83; stroke-linejoin: miter; stroke-linecap: square"/>
+" style="fill: none; stroke: #18222d; stroke-width: 0.95; stroke-linejoin: miter; stroke-linecap: square"/>
    </g>
    <g id="wave36_patch_21">
     <path d="M 415.5 310
 L 589.5 310
-" style="fill: none; stroke: #17191b; stroke-width: 0.83; stroke-linejoin: miter; stroke-linecap: square"/>
+" style="fill: none; stroke: #18222d; stroke-width: 0.95; stroke-linejoin: miter; stroke-linecap: square"/>
    </g>
    <g id="wave36_line2d_116">
     <path d="M 574.252577 397
@@ -10515,7 +10515,7 @@ L 574.172923 400.380009
 L 574.217171 399.253803
 L 574.243725 398.12704
 L 574.252577 397
-" clip-path="url(#wave36_pefcc71ab02)" style="fill: none; stroke-dasharray: 4.52,3.277; stroke-dashoffset: 0; stroke: #596069; stroke-width: 1.13"/>
+" clip-path="url(#wave36_pefcc71ab02)" style="fill: none; stroke-dasharray: 5.0624,3.67024; stroke-dashoffset: 0; stroke: #303b47; stroke-width: 1.2656"/>
    </g>
    <g id="wave36_line2d_117">
     <path d="M 578.557732 397
@@ -11719,12 +11719,12 @@ L 578.359126 399.374991
 L 578.469322 398.580328
 L 578.535609 397.789262
 L 578.557732 397
-" clip-path="url(#wave36_pefcc71ab02)" style="fill: none; stroke: #15556b; stroke-width: 1.7; stroke-linecap: round"/>
+" clip-path="url(#wave36_pefcc71ab02)" style="fill: none; stroke: #003e80; stroke-width: 1.9; stroke-linecap: round"/>
    </g>
   </g>
   <g id="wave36_text_45">
    <!-- (a)  三相电流 -->
-   <g style="fill: #202327" transform="translate(140.923055 15.361523) scale(0.137 -0.137)">
+   <g style="fill: #141d26" transform="translate(140.923055 15.361523) scale(0.137 -0.137)">
     <defs>
      <path id="wave36_MicrosoftYaHei-4e09" d="M 575 4691
 L 5813 4691
@@ -11759,7 +11759,7 @@ z
   </g>
   <g id="wave36_text_46">
    <!-- (b)  旋转坐标系电流 -->
-   <g style="fill: #202327" transform="translate(442.373055 15.361523) scale(0.137 -0.137)">
+   <g style="fill: #141d26" transform="translate(442.373055 15.361523) scale(0.137 -0.137)">
     <defs>
      <path id="wave36_ArialMT-62" d="M 941 0
 L 419 0
@@ -12079,7 +12079,7 @@ z
   </g>
   <g id="wave36_text_47">
    <!-- (c)  正向电角度 -->
-   <g style="fill: #202327" transform="translate(134.457297 288.328344) scale(0.137 -0.137)">
+   <g style="fill: #141d26" transform="translate(134.457297 288.328344) scale(0.137 -0.137)">
     <defs>
      <path id="wave36_ArialMT-63" d="M 2588 1216
 L 3141 1144
@@ -12174,7 +12174,7 @@ z
   </g>
   <g id="wave36_text_48">
    <!-- (d)  电流矢量轨迹 -->
-   <g style="fill: #202327" transform="translate(449.223055 281.361523) scale(0.137 -0.137)">
+   <g style="fill: #141d26" transform="translate(449.223055 281.361523) scale(0.137 -0.137)">
     <defs>
      <path id="wave36_MicrosoftYaHei-77e2" d="M 75 -384
 Q 2453 331 2872 1966
@@ -12421,11 +12421,11 @@ z
     <path d="M 85.620313 31.764961
 L 100.807813 31.764961
 L 115.995313 31.764961
-" style="fill: none; stroke: #15556b; stroke-width: 1.7; stroke-linecap: round"/>
+" style="fill: none; stroke: #003e80; stroke-width: 1.9; stroke-linecap: round"/>
    </g>
    <g id="wave36_text_49">
     <!-- A -->
-    <g style="fill: #202327" transform="translate(123.420313 36.489961) scale(0.135 -0.135)">
+    <g style="fill: #141d26" transform="translate(123.420313 36.489961) scale(0.135 -0.135)">
      <use xlink:href="#wave36_ArialMT-41"/>
     </g>
    </g>
@@ -12433,11 +12433,11 @@ L 115.995313 31.764961
     <path d="M 156.725234 31.764961
 L 171.912734 31.764961
 L 187.100234 31.764961
-" style="fill: none; stroke-dasharray: 6.75,3.375; stroke-dashoffset: 0; stroke: #b24b2e; stroke-width: 1.35"/>
+" style="fill: none; stroke-dasharray: 7.5,3.75; stroke-dashoffset: 0; stroke: #941d24; stroke-width: 1.5"/>
    </g>
    <g id="wave36_text_50">
     <!-- B -->
-    <g style="fill: #202327" transform="translate(194.525234 36.489961) scale(0.135 -0.135)">
+    <g style="fill: #141d26" transform="translate(194.525234 36.489961) scale(0.135 -0.135)">
      <defs>
       <path id="wave36_ArialMT-42" d="M 469 0
 L 469 4581
@@ -12487,11 +12487,11 @@ z
     <path d="M 227.830156 31.764961
 L 243.017656 31.764961
 L 258.205156 31.764961
-" style="fill: none; stroke-dasharray: 7.8,2.6,1.82,2.6; stroke-dashoffset: 0; stroke: #596069; stroke-width: 1.3"/>
+" style="fill: none; stroke-dasharray: 8.736,2.912,2.0384,2.912; stroke-dashoffset: 0; stroke: #303b47; stroke-width: 1.456"/>
    </g>
    <g id="wave36_text_51">
     <!-- C -->
-    <g style="fill: #202327" transform="translate(265.630156 36.489961) scale(0.135 -0.135)">
+    <g style="fill: #141d26" transform="translate(265.630156 36.489961) scale(0.135 -0.135)">
      <defs>
       <path id="wave36_ArialMT-43" d="M 3763 1606
 L 4369 1453
@@ -12528,11 +12528,11 @@ z
     <path d="M 427.792266 32.572852
 L 442.979766 32.572852
 L 458.167266 32.572852
-" style="fill: none; stroke: #15556b; stroke-width: 1.4; stroke-linecap: round"/>
+" style="fill: none; stroke: #003e80; stroke-width: 1.694; stroke-linecap: round"/>
    </g>
    <g id="wave36_text_52">
     <!-- d 轴 -->
-    <g style="fill: #202327" transform="translate(465.592266 37.297852) scale(0.135 -0.135)">
+    <g style="fill: #141d26" transform="translate(465.592266 37.297852) scale(0.135 -0.135)">
      <use xlink:href="#wave36_ArialMT-64"/>
      <use xlink:href="#wave36_ArialMT-20" transform="translate(55.615234 0)"/>
      <use xlink:href="#wave36_MicrosoftYaHei-8f74" transform="translate(83.398438 0)"/>
@@ -12542,11 +12542,11 @@ L 458.167266 32.572852
     <path d="M 514.65 32.572852
 L 529.8375 32.572852
 L 545.025 32.572852
-" style="fill: none; stroke-dasharray: 4.96,2.356; stroke-dashoffset: 0; stroke: #b24b2e; stroke-width: 1.24"/>
+" style="fill: none; stroke-dasharray: 5.8528,2.78008; stroke-dashoffset: 0; stroke: #941d24; stroke-width: 1.4632"/>
    </g>
    <g id="wave36_text_53">
     <!-- q 轴 -->
-    <g style="fill: #202327" transform="translate(552.45 37.297852) scale(0.135 -0.135)">
+    <g style="fill: #141d26" transform="translate(552.45 37.297852) scale(0.135 -0.135)">
      <defs>
       <path id="wave36_ArialMT-71" d="M 2538 -1272
 L 2538 353
@@ -12586,11 +12586,11 @@ z
     <path d="M 412.05 295.130937
 L 427.2375 295.130937
 L 442.425 295.130937
-" style="fill: none; stroke: #15556b; stroke-width: 1.7; stroke-linecap: round"/>
+" style="fill: none; stroke: #003e80; stroke-width: 1.9; stroke-linecap: round"/>
    </g>
    <g id="wave36_text_54">
     <!-- 含谐波 -->
-    <g style="fill: #202327" transform="translate(449.85 299.855937) scale(0.135 -0.135)">
+    <g style="fill: #141d26" transform="translate(449.85 299.855937) scale(0.135 -0.135)">
      <defs>
       <path id="wave36_MicrosoftYaHei-542b" d="M 975 1572
 L 5438 1572
@@ -12779,11 +12779,11 @@ z
     <path d="M 514.65 295.130937
 L 529.8375 295.130937
 L 545.025 295.130937
-" style="fill: none; stroke-dasharray: 4.52,3.277; stroke-dashoffset: 0; stroke: #596069; stroke-width: 1.13"/>
+" style="fill: none; stroke-dasharray: 5.0624,3.67024; stroke-dashoffset: 0; stroke: #303b47; stroke-width: 1.2656"/>
    </g>
    <g id="wave36_text_55">
     <!-- 理想圆 -->
-    <g style="fill: #202327" transform="translate(552.45 299.855937) scale(0.135 -0.135)">
+    <g style="fill: #141d26" transform="translate(552.45 299.855937) scale(0.135 -0.135)">
      <defs>
       <path id="wave36_MicrosoftYaHei-7406" d="M 2031 -166
 L 3988 -166
