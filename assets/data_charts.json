@@ -1,6 +1,6 @@
 [
   {
-    "kind": "categorical", "title": "候选版的平均绝对误差最小",
+    "kind": "categorical", "title": "固件版本与转速误差",
     "source": "构造示例 · 独立的版本对比，未实测", "metric": "平均绝对误差", "unit": "r/min",
     "domain": [0, 100], "rows": ["历史版", "基线版", "候选版"], "values": [78, 56, 42], "focus": "候选版"
   },

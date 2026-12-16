@@ -65,32 +65,43 @@
   "guide": "#66717A",
   "waveform_layout": {
     "frame": "four-sided-inward-ticks",
-    "legend": "shared-for-comparable-traces",
+    "legend": "inside-clear-corner",
     "single_series_legend": false,
-    "label": "measured-point-or-interval-with-unit",
+    "label": "quantity / unit",
     "wrap": "explicit-per-plot",
     "gap_rendering": "clean-break-no-shading",
     "time_channels": "linked-x-independent-y",
-    "markers": "characteristics-or-explicit-samples",
+    "markers": "sample-density",
+    "padding": [0.10, 0.18],
+    "sampling": {"dense_edge": 10, "dense_window": 80, "sparse_edge": 5, "marker_pt": 3},
+    "dpi": 300,
+    "size_cm": {
+      "single": [16, 9], "stacked": [16, 13.5],
+      "paired": [22, 9], "quad": [22, 13.5]
+    },
     "width_pt": {
-      "primary": 1.9,
-      "secondary": 1.5,
-      "reference": 1.2,
-      "guide": 1.0,
-      "axis": 0.95,
-      "grid": 0.5
+      "primary": 1.7,
+      "secondary": 1.4,
+      "tertiary": 1.3,
+      "context": 1.05,
+      "reference": 1.05,
+      "axis": 0.8,
+      "grid": 0.5,
+      "legend": 0.6,
+      "trial": 0.85
     }
   },
-  "quantitative": {
-    "focus": "#15556B"
-  },
   "waveform": {
-    "axis": "#18222D",
-    "text": "#141D26",
-    "reference": "#303B47",
-    "guide": "#526473",
-    "grid": "#BBC5CC",
-    "primary": "#003E80",
-    "event": "#941D24"
+    "axis": "#262626",
+    "text": "#262626",
+    "reference": "#595959",
+    "context": "#94A3B8",
+    "grid": "#E5E7EB",
+    "legend": "#D1D5DB",
+    "primary": "#0072BD",
+    "secondary": "#A2142F",
+    "tertiary": "#2E7D4F",
+    "fourth": "#C86D1F",
+    "fifth": "#6B4C9A"
   }
 }

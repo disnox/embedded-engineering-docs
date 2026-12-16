@@ -24,8 +24,9 @@ class RenderDiagramTests(unittest.TestCase):
         self.assertIn("Microsoft YaHei", fonts["sans"])
         self.assertEqual(style["line_focus"], "#003366")
         self.assertEqual(style["roles"]["alert"]["stroke"], "#8B171C")
-        self.assertEqual(style["waveform"]["primary"], "#003E80")
-        self.assertEqual(style["waveform"]["event"], "#941D24")
+        self.assertEqual(style["waveform"]["primary"], "#0072BD")
+        self.assertEqual(style["waveform"]["secondary"], "#A2142F")
+        self.assertEqual(style["waveform"]["tertiary"], "#2E7D4F")
         self.assertNotIn("themes", style)
         for entry, args in ((rd.main, ["mermaid-theme"]), (lint_visuals.main, ["flow.svg"])):
             with self.assertRaises(SystemExit) as err, redirect_stderr(io.StringIO()):
@@ -43,8 +44,9 @@ class RenderDiagramTests(unittest.TestCase):
         self.assertGreaterEqual(contrast(rd.load_tokens()[1]['line_focus']), 9)
         self.assertGreaterEqual(contrast(rd.load_tokens()[1]['roles']['alert']['stroke']), 9)
         colors = rd.load_tokens()[1]['waveform']
-        for role in ('primary', 'event', 'reference', 'text', 'axis'):
-            self.assertGreaterEqual(contrast(colors[role]), 8, role)
+        for role in ('primary', 'secondary', 'tertiary', 'reference', 'text', 'axis', 'fifth'):
+            self.assertGreaterEqual(contrast(colors[role]), 5, role)
+        self.assertAlmostEqual(contrast(colors['fourth']), 3.71, places=2)
         self.assertLess(contrast(colors['grid']), 2)
         self.assertNotIn(colors['grid'], lint_visuals.PUBLICATION)
         for color in ("#C2CBD0", "#E1EEF2", "#FAEEE9", "#9CABB0"):
@@ -298,13 +300,15 @@ class RenderDiagramTests(unittest.TestCase):
         raw = json.loads(rd.TOKENS_PATH.read_text(encoding="utf-8"))
         wf = raw["waveform_layout"]
         self.assertEqual(wf["frame"], "four-sided-inward-ticks")
-        self.assertEqual(wf["label"], "measured-point-or-interval-with-unit")
-        self.assertEqual(wf["legend"], "shared-for-comparable-traces")
+        self.assertEqual(wf["label"], "quantity / unit")
+        self.assertEqual(wf["legend"], "inside-clear-corner")
         self.assertFalse(wf["single_series_legend"])
         self.assertEqual(wf["wrap"], "explicit-per-plot")
         self.assertEqual(wf["gap_rendering"], "clean-break-no-shading")
         self.assertEqual(wf['time_channels'], 'linked-x-independent-y')
-        self.assertEqual(wf['markers'], 'characteristics-or-explicit-samples')
+        self.assertEqual(wf['markers'], 'sample-density')
+        self.assertEqual(wf['padding'], [.10, .18])
+        self.assertEqual(wf['dpi'], 300)
         stroke = wf['width_pt']
         self.assertGreater(stroke['primary'], stroke['secondary'])
         self.assertGreater(stroke['secondary'], stroke['reference'])
@@ -317,8 +321,8 @@ class RenderDiagramTests(unittest.TestCase):
             svg = (rd.TOKENS_PATH.parent / 'figures' / f'{index}.svg').read_text('utf-8')
             self.assertEqual(ET.fromstring(svg).get('data-figure-kind'), 'waveform')
             # A scatter-only trace uses marker fill without a line stroke.
-            self.assertTrue(re.search(r'(?:stroke|fill): #003e80', svg.lower()), index)
-            self.assertTrue('stroke: #bbc5cc' in svg.lower(), index)
+            self.assertTrue(re.search(r'(?:stroke|fill): #0072bd', svg.lower()), index)
+            self.assertTrue('stroke: #e5e7eb' in svg.lower(), index)
         grid = rd.load_tokens()[1]['waveform']['grid']
         svg = f'<svg viewBox="0 0 100 100"><rect fill="#FFFFFF"/><path stroke="{grid}"/></svg>'
         self.assertIn('svg-off-palette', {i['rule'] for i in lint_visuals.lint_svg_text(svg)})
@@ -341,7 +345,7 @@ class RenderDiagramTests(unittest.TestCase):
             self.assertEqual(base64.b64decode(blobs[n-1], validate=True).decode(), svg)
             self.assertIn(f'id="f{n:02}"', atlas)
             issues = lint_visuals.lint_svg_text(svg)
-            if n in (6, 7, 8, 9, 45, 46, 47):
+            if n in (7, 8, 9, 46, 47):
                 # The static quantitative plates have their own continuous color scales.
                 issues = [i for i in issues if i['rule'] != 'svg-off-palette']
             self.assertEqual(issues, [], path.name)

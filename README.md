@@ -22,7 +22,9 @@
 
 打开 [48 张 SVG 与逐图说明](assets/figures/README.md)，或下载[离线工程图册](assets/atlas.html)后用浏览器查看。图册支持按图号跳转、放大、灰度预览及打印，附八份参考资料的具体图号。图 21 至 44 使用模拟波形，全部定量示例均不代表实板结果。
 
-所有新图使用同一套[工程出版规范](references/visuals/diagram-selection.md)。图 11 展示缓冲区的读写位置，图 12 将处理时间与覆盖时刻对齐，图 39 在两个上升沿间标出延迟。绘制项目文档时换用项目自己的定义和数据。
+所有新图使用同一套[工程出版规范](references/visuals/diagram-selection.md)。图 11 展示缓冲区的读写位置，图 12 将处理时间与覆盖时刻对齐，图 39 用两条竖线对齐采样和中断上升沿。绘制项目文档时换用项目自己的定义和数据。
+
+[MATLAB 与 Matplotlib 绘图示例](references/visuals/waveforms.md)使用同一份采样记录和[出版配置](assets/publication.json)。先核对边沿点数，再选折线、带点折线或表格。图 27 比较两套阶跃参数，[图 37](assets/figures/37.svg)用上下两幅图对齐电压和电流。仅在绘图时需要相应环境，静态校验仍只用 Python 标准库。
 
 ![图 12　双缓冲算例中，读完 A 区后还剩 0.28 ms](assets/figures/12.svg)
 

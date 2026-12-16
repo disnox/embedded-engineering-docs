@@ -27,7 +27,7 @@ TOKENS_PATH = Path(__file__).resolve().parent.parent / "assets" / "publication.j
 
 # Keep waveform colors out of the palette for structural diagrams and Mermaid.
 _STYLE = json.loads(TOKENS_PATH.read_text(encoding="utf-8"))
-_STRUCTURE = {k: v for k, v in _STYLE.items() if k not in ("waveform", "quantitative")}
+_STRUCTURE = {k: v for k, v in _STYLE.items() if k not in ("waveform", "waveform_layout")}
 PUBLICATION = frozenset(hx.upper() for hx in HEX_COLOR_RE.findall(json.dumps(_STRUCTURE)))
 WAVEFORM = frozenset(_STYLE["waveform"].values()) | {_STYLE["bg"]}
 
@@ -80,9 +80,7 @@ def lint_svg_text(svg_text: str, label: str = "<inline-svg>", *, scales=None) ->
             issues.append({'severity': 'error', 'rule': 'data-chart-invalid', 'target': label, 'message': str(exc)})
     off_palette: set[str] = set()
     has_white_bg = False
-    waveform = root.get("data-figure-kind") == "waveform" or any(
-        re.fullmatch(r"wave\d+_figure_\d+", g.get("id", "")) for g in root.findall("{*}g")
-    )
+    waveform = root.get("data-figure-kind") == "waveform"
     allowed = WAVEFORM if waveform else PUBLICATION
 
     for elem in root.iter():
@@ -116,7 +114,7 @@ def lint_svg_text(svg_text: str, label: str = "<inline-svg>", *, scales=None) ->
     if not has_white_bg:
         issues.append({"severity": "warning", "rule": "svg-missing-white-bg", "target": label, "message": "建议显式包含白色背景，防止暗色 IDE 下透明失真"})
     if off_palette:
-        issues.append({"severity": "warning", "rule": "svg-off-palette", "target": label, "message": f"检测到出版色板以外的颜色：{', '.join(sorted(off_palette))}"})
+        issues.append({"severity": "error" if waveform else "warning", "rule": "svg-off-palette", "target": label, "message": f"检测到出版色板以外的颜色：{', '.join(sorted(off_palette))}"})
     return issues
 
 

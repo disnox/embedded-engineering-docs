@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import argparse
+from html import escape
 import json
 import math
 from pathlib import Path
@@ -10,13 +11,19 @@ import sys
 import unicodedata
 import xml.etree.ElementTree as ET
 
+if __package__:
+    from .waveform_style import COLORS, WIDTH, check_label, check_title
+else:
+    from waveform_style import COLORS, WIDTH, check_label, check_title
+
 ASSETS = Path(__file__).resolve().parents[1] / 'assets'
 PALETTES = json.loads((ASSETS / 'data_palettes.json').read_text(encoding='utf-8'))
 MARKER = 'data-engineering-chart'
 VERSION = 'v2'
 METADATA = '{http://www.w3.org/2000/svg}metadata'
 STYLE = json.loads((ASSETS / 'publication.json').read_text(encoding='utf-8'))
-INK, MUTED, BLUE = STYLE['ink'], STYLE['ink_sub'], STYLE['quantitative']['focus']
+INK, MUTED = STYLE['ink'], STYLE['ink_sub']
+PALETTES['categorical']['colors'] = [COLORS[k] for k in PALETTES['categorical']['roles']]
 
 
 def require(ok, message):
@@ -74,8 +81,9 @@ def validate(spec):
     labels(rows, 'rows')
     require(isinstance(data, list) and len(data) == len(rows), '行数与 values 不匹配')
     if kind == 'categorical':
+        check_title(spec['title'])
         require(lo == 0, '分组横条以 0 为起点')
-        require(len(rows) <= len(palette['colors']) or 'focus' in spec, '等权分组超过色板容量，请分图或指定 focus')
+        require(len(rows) <= len(palette['colors']), '单格最多三组方案，请按同一横轴范围分面')
         require('focus' not in spec or spec['focus'] in rows, 'focus 必须对应一个组名')
         data = [[x] for x in data]
     else:
@@ -160,8 +168,10 @@ def render_svg(spec):
 
     title = spec['title']
     subtitle = f"{spec['metric']} ({spec['unit']})   /   {palette['name']}"
-    if 'focus' in spec:
-        subtitle = f"{spec['metric']} ({spec['unit']})   /   重点组 {spec['focus']}"
+    if bars:
+        unit = '无量纲' if spec['unit'] == '1' else spec['unit']
+        subtitle = f"{spec['metric']} / {unit}"
+        check_label(subtitle)
     if kind == 'sequential':
         subtitle += '    低值深，高值亮'
     note = '来源  ' + spec['source']
@@ -194,12 +204,22 @@ def render_svg(spec):
         ET.SubElement(root, 'rect', dict(x=str(x), y=str(y), width=str(dx), height=str(dy), fill=fill))
 
     def text(x, y, label, color=INK, anchor='start', font=15, weight=400):
+        if bars:
+            color, weight = COLORS['text'], 400
         ET.SubElement(root, 'text', {'x': str(x), 'y': str(y), 'fill': color, 'text-anchor': anchor,
                                      'font-size': str(font), 'font-weight': str(weight)}).text = label
 
     rect(0, 0, w, h, '#FFFFFF')
     text(24, 43, title, font=21, weight=700)
     text(24, 70, subtitle, MUTED, font=14)
+    if bars:
+        # The scale and ticks stay behind every group, including missing values.
+        for k in (1, 2, 3):
+            x = left + k*area/4
+            ET.SubElement(root, 'path', {'d': f'M{x} {top} V{bottom}', 'stroke': COLORS['grid'],
+                                         'stroke-width': f"{WIDTH['grid']}pt", 'stroke-dasharray': '1 3'})
+            tick = hi * (k/4)
+            text(x, bottom+39, fmt(int(tick) if tick.is_integer() else tick), anchor='middle', font=14)
     step = area / max(1, len(cols))
     for j, label in enumerate(cols):
         text(left + (j+.5)*step, top-12, label, MUTED, 'middle', 14)
@@ -209,25 +229,28 @@ def render_svg(spec):
         for j, value in enumerate(values):
             x = left + j*step
             if value is None:
-                rect(x, y, step-2, 43, '#F1F4F5')
+                rect(x, y, step-2, 43, '#FFFFFF' if bars else '#F1F4F5')
                 for k in range(0, int(step)-23, 10):
-                    ET.SubElement(root, 'path', {'d': f'M{x+k} {y+43} l20 -43', 'fill': 'none', 'stroke': '#CBD5D8'})
+                    ET.SubElement(root, 'path', {'d': f'M{x+k} {y+43} l20 -43', 'fill': 'none', 'stroke': COLORS['grid'] if bars else '#CBD5D8'})
                 text(x+step/2, y+26, '缺测', INK, 'middle', weight=700)
                 continue
             frac = (value-lo)/(hi-lo)
             if bars:
                 if 'focus' in spec:
-                    fill = BLUE if label == spec['focus'] else '#B0B5BA'
+                    fill = COLORS['primary'] if label == spec['focus'] else COLORS['context']
                 else:
                     fill = palette['colors'][i]
                 rect(x, y+10, area*frac, 22, fill)
-                text(left+area*frac+10, y+26, reading(value), weight=600)
             else:
                 fill = ramp(kind, frac)
                 rect(x, y, step-2, 43, fill)
                 text(x+step/2, y+26, reading(value), '#000000' if luminance(fill) > .179 else '#FFFFFF', 'middle', weight=600)
     if bars:
-        rect(left, bottom+9, area, 1, MUTED)
+        frame = {'fill': 'none', 'stroke': COLORS['axis'], 'stroke-width': f"{WIDTH['axis']}pt"}
+        ET.SubElement(root, 'rect', dict(frame, x=str(left), y=str(top), width=str(area), height=str(bottom-top)))
+        for k in (1, 2, 3):
+            x = left + k*area/4
+            ET.SubElement(root, 'path', dict(frame, d=f'M{x} {top} v5 M{x} {bottom} v-5'))
     else:
         for k in range(101):
             rect(left+round(k*area/101), bottom+6, round((k+1)*area/101)-round(k*area/101), 10, ramp(kind, k/100))
@@ -235,7 +258,7 @@ def render_svg(spec):
     text(left+area, bottom+39, scale_labels[-1], MUTED, 'end', 14)
     if len(scale_labels) == 3:
         text(left+area/2, bottom+39, scale_labels[1], MUTED, 'middle', 14)
-    rect(24, bottom+54, w-48, 1, '#CBD5D8')
+    rect(24, bottom+54, w-48, 1, COLORS['grid'] if bars else '#CBD5D8')
     text(24, bottom+80, note, MUTED, font=14)
     return ET.tostring(root, encoding='unicode')
 
@@ -255,12 +278,20 @@ def render_html(specs):
         svg = render_svg(spec)
         record_scale(spec, scales)
         panel_width = int(ET.fromstring(svg).get('viewBox').split()[2])
-        panels.append(f'<figure><div style="min-width:{math.ceil(panel_width * .9)}px">{svg}</div></figure>')
+        table = ''
+        if spec['kind'] == 'categorical':
+            unit = '无量纲' if spec['unit'] == '1' else escape(spec['unit'])
+            rows = ''.join(f'<tr><th scope="row">{escape(label)}</th><td>{value if value is not None else "缺测"}</td></tr>'
+                           for label, value in zip(spec['rows'], spec['values']))
+            table = (f'<table><thead><tr><th>方案</th><th>{escape(spec["metric"])} / {unit}</th></tr></thead>'
+                     f'<tbody>{rows}</tbody></table>')
+        panels.append(f'<figure><div style="min-width:{math.ceil(panel_width * .9)}px">{svg}</div>{table}</figure>')
     return '''<!doctype html><html lang="zh-CN"><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1"><title>工程数据图</title>
 <style>body{margin:0;color:#17222a;font:16px/1.6 "Microsoft YaHei",sans-serif}
 main{max-width:900px;margin:auto;padding:20px 12px}h1{font-size:22px;color:#15556b}
 figure{margin:22px 0;overflow-x:auto;break-inside:avoid}figure svg{display:block;width:100%}label{margin-right:12px}
+table{width:100%;border-collapse:collapse;color:#262626}th,td{font-weight:400;text-align:right;border-bottom:1px solid #e5e7eb;padding:4px 12px}th:first-child{text-align:left}
 #gray:checked~figure{filter:grayscale(1)}#deutan:checked~figure{filter:url(#green-weak)}
 @media print{label,input{display:none}figure>div{min-width:0!important}figure{overflow:visible}}</style>
 <main><h1>工程数据图</h1>

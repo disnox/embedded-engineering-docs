@@ -39,12 +39,20 @@ class ChartTests(unittest.TestCase):
 
     def test_categorical_focus_and_equal_groups(self):
         svg = dc.render_svg(self.groups)
-        self.assertEqual(svg.count('fill="#B0B5BA"'), 2)
+        self.assertEqual(svg.count('fill="#94A3B8"'), 2)
+        self.assertIn('平均绝对误差 / r/min', svg)
+        self.assertNotIn('42', texts(svg))
+        self.assertIn('<td>42</td>', dc.render_html([self.groups]))
+        self.assertIn('stroke-width="0.8pt"', svg)
+        with self.assertRaisesRegex(ValueError, '单位'):
+            dc.render_svg(dict(self.groups, unit='(r/min)'))
+        with self.assertRaisesRegex(ValueError, '分面'):
+            dc.render_svg(dict(self.groups, rows=[*self.groups['rows'], '再版'], values=[*self.groups['values'], 43]))
         self.assertIn('候选版', texts(svg))
         del self.groups['focus']
         for color in dc.PALETTES['categorical']['colors'][:3]:
             self.assertIn(color, dc.render_svg(self.groups))
-        self.assertEqual(dc.render_svg(self.groups).count('fill="#B0B5BA"'), 0)
+        self.assertEqual(dc.render_svg(self.groups).count('fill="#94A3B8"'), 0)
         for kwargs in ({'focus': '未登记'}, {'domain': [1, 100]}, {'rows': list('abcdefghi'), 'values': [9]*9}):
             with self.assertRaises(ValueError):
                 dc.render_svg(dict(self.groups, **kwargs))

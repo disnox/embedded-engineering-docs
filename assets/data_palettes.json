@@ -1,7 +1,7 @@
 {
   "categorical": {
-    "name": "Okabe-Ito",
-    "colors": ["#0072B2", "#D55E00", "#009E73", "#CC79A7", "#E69F00", "#56B4E9", "#000000", "#F0E442"]
+    "name": "分组对比",
+    "roles": ["primary", "secondary", "tertiary"]
   },
   "sequential": {
     "name": "Viridis",
